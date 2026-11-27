@@ -17,16 +17,17 @@ internal class TaskSelectionTest {
   private val tasks = agent as Agent
 
   @Test
-  internal fun `a narrowing rejects distinct matching tasks`() {
+  internal fun `a narrowing prefers the more specific task`() {
     tasks.addTasks("Plant?")
     tasks.addTasks("StandardResource?")
 
-    shouldThrow<TaskException> { agent.doTask("Plant!") }
+    agent.doTask("Plant!")
+
+    agent.count("Plant") shouldBe 1
 
     game.tasks
         .extract { it.instruction.toString() }
         .shouldContainExactly(
-            "Plant<Player1>?",
             "StandardResource<Player1>?",
         )
   }

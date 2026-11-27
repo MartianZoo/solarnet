@@ -378,8 +378,11 @@ internal class ArchiveDraftTest {
         snapshot(roundTrip.agents.world.reader, roundTrip.agents.world.tasks),
     )
 
-    for (replacement in
-        listOf("Animal<Pets>", "Animal<Pets> VIA ResearchOutpost", "Plant VIA Pets")) {
+    val unqualified = importer(text.replaceFirst("Animal<Pets> VIA Pets", "Animal<Pets>"))
+    unqualified.run()
+    assertEquals(2, unqualified.agents[greenActor].count("Animal<Pets>"))
+
+    for (replacement in listOf("Animal<Pets> VIA ResearchOutpost", "Plant VIA Pets")) {
       val invalid = importer(text.replaceFirst("Animal<Pets> VIA Pets", replacement))
       assertFailsWith<IllegalStateException> { invalid.run() }
       assertEquals(0, invalid.agents[greenActor].count("Animal<Pets>"))

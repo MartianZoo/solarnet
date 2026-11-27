@@ -210,9 +210,9 @@ internal class DoTasksTest {
 
   @Test
   internal fun doesNotResolveAnAmbiguousMatchByCombiningIt() {
-    val game = Engine.newGame(testGamePremise("CLASS Coin"))
+    val game = Engine.newGame(testGamePremise("CLASS Coin\nCLASS Marker\nCLASS Other"))
     val player = Agents(game)[PLAYER1].also { it.autoExecPolicy = NONE }
-    player.addTasks("2! Coin, 2? Coin")
+    player.addTasks("(2 Coin OR Marker), (2 Coin OR Other)")
     val before = game.events.nextOrdinal
 
     shouldThrow<TaskException> { player.continueOperation { doTasks("2 Coin") } }

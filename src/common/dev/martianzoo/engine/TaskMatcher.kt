@@ -33,8 +33,9 @@ import dev.martianzoo.state.Task.TaskId
 /**
  * Identifies an Actor's requested work without selecting, executing, or changing the World. Uses
  * the same instruction interpretation as execution. Results describe current permissions, not proof
- * that their effects can execute successfully, and must be recomputed after changes. Distinct
- * compatible alternatives, including paths through containers, are errors.
+ * that their effects can execute successfully, and must be recomputed after changes. A strictly
+ * narrower offer is preferred when the matched work, preparations, and other task behavior agree.
+ * Remaining distinct compatible alternatives, including paths through containers, are errors.
  */
 public class TaskMatcher(private val world: GameWorld) {
   private val reader = world.reader
@@ -139,16 +140,32 @@ public class TaskMatcher(private val world: GameWorld) {
           }
     }
     if (matches.isNotEmpty()) {
-      val first = matches.first()
+      // Preserve the broader offer's choices only when the requested work and all other
+      // task behavior agree. In particular, a different continuation is still ambiguous.
+      val preferred = matches.filterNot { broad ->
+        matches.any { narrow ->
+          narrow.copy(
+              task =
+                  narrow.task.copy(
+                      id = broad.task.id,
+                      cause = broad.task.cause,
+                      instruction = broad.task.instruction,
+                  )
+          ) == broad &&
+              narrow.task.instruction.narrows(broad.task.instruction, reader) &&
+              !broad.task.instruction.narrows(narrow.task.instruction, reader)
+        }
+      }
+      val first = preferred.first()
       if (
-          matches
+          preferred
               .map { it.copy(task = it.task.copy(id = first.task.id, cause = first.task.cause)) }
               .distinct()
               .size != 1
       )
           throw TaskException(
-              "ambiguous request `$narrowing`: ${matches.size} matching task paths\n" +
-                  matches.joinToString("\n") {
+              "ambiguous request `$narrowing`: ${preferred.size} matching task paths\n" +
+                  preferred.joinToString("\n") {
                     "${it.task.id}: ${it.preparations + it.instruction}"
                   }
           )

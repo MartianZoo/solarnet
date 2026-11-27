@@ -8,6 +8,20 @@ import io.kotest.assertions.throwables.shouldThrow
 import kotlin.test.Test
 
 internal class ViralEnhancersTest : TfmSandboxTest() {
+  @Test
+  internal fun `Taking Pets animal leaves the Viral Enhancers plant choice available`() {
+    newTestGame()
+    kim.exMachina("$ViralEnhancers")
+    kim.inTurn {
+      doTasks(
+          *playCardTasks("$Pets"),
+          "10 Pay<> FROM MC",
+          "Animal<$Pets>",
+          "Plant",
+      )
+    }
+  }
+
   // Resolved FAQ: the uncollectible animal option permits taking nothing on a microbe card.
   @Test
   internal fun `Can choose the animal option to take nothing on a microbe collector`() {

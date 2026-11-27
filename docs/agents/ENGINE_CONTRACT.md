@@ -93,6 +93,10 @@ Several matching tasks are interchangeable only when their functional data agree
 continuation, assignee, selection, and deferral. IDs and originating causes do not distinguish
 otherwise equivalent tasks; the executed task's actual cause remains in history. Different
 continuations require disambiguation even when the immediate reward is identical.
+When matching offers differ only in their instruction, prefer a strictly narrower offer if the
+matched instruction and preparation steps agree. This uses Pets narrowing without executing
+candidates. For example, taking Pets' animal preserves Viral Enhancers' plant-or-animal choice.
+Incomparable offers and different continuations still require disambiguation.
 
 `TaskMatcher` supplies the same read-only matching to execution and archive rendering. A request
 can identify work inside EACH, an OR arm, or a group. It must identify a unique structural path

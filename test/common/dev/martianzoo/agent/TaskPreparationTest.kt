@@ -21,6 +21,54 @@ internal class TaskPreparationTest {
       }
 
   @Test
+  fun narrowerTaskPreservesTheOtherTasksChoice() {
+    val p = agents()[PLAYER1]
+    p.addTasks("Coin OR Marker, Coin")
+    p.doTasks("Coin", "Marker")
+    p.count("Coin") shouldBe 1
+    p.count("Marker") shouldBe 1
+    p.tasks.isEmpty() shouldBe true
+  }
+
+  @Test
+  fun narrowerTaskPreferenceDoesNotDependOnInsertionOrder() {
+    val p = agents()[PLAYER1]
+    p.addTasks("Coin, Coin OR Marker")
+    p.doTasks("Coin", "Marker")
+    p.count("Coin") shouldBe 1
+    p.count("Marker") shouldBe 1
+    p.tasks.isEmpty() shouldBe true
+  }
+
+  @Test
+  fun narrowerAlternativePreservesTheBroaderAlternative() {
+    val p = agents()[PLAYER1]
+    p.addTasks("Coin OR Marker OR Other, Coin OR Marker")
+    p.doTasks("Coin", "Other")
+    p.count("Coin") shouldBe 1
+    p.count("Other") shouldBe 1
+    p.tasks.isEmpty() shouldBe true
+  }
+
+  @Test
+  fun narrowerTaskWithADifferentContinuationStillRequiresDisambiguation() {
+    val a = agents()
+    val p = a[PLAYER1]
+    val fixed = p.addTasks("Coin THEN Marker").single()
+    p.addTasks("(Coin OR Marker) THEN (Marker OR Other)")
+    val before = a.world.events.nextOrdinal
+    shouldThrow<TaskException> { p.doTask("Coin") }
+    a.world.events.nextOrdinal shouldBe before
+    p.count("Coin") shouldBe 0
+    p.doTask("Coin", fixed)
+    p.doTasks("Coin", "Marker", "Other")
+    p.count("Coin") shouldBe 2
+    p.count("Marker") shouldBe 1
+    p.count("Other") shouldBe 1
+    p.tasks.isEmpty() shouldBe true
+  }
+
+  @Test
   fun opensOnlyTheEachNeededByTheRequest() {
     val a = agents()
     val p = a[PLAYER1]
