@@ -191,6 +191,63 @@ internal class ArchiveDraftTest {
   }
 
   @Test
+  fun stagedProjectSourceSurvivesExportAndImport() {
+    val source = File(requireNotNull(System.getProperty("archive.file"))).readText()
+    val original =
+        importer(
+            source.substringBefore("Green: playCard(ResearchOutpost)") +
+                """
+                Green: exMachina(SelfReplicatingRobots)
+                Green: useAction1(SelfReplicatingRobots) {
+                    StageForReplicatedProject<Class<Mine>>
+                    ProjectCard<StagedProject<Class<Mine>> FROM Hand>
+                    2 RobotUnit<StagedProject<Class<Mine>>>
+                }
+                """
+                    .trimIndent()
+        )
+    original.run()
+    val world = original.agents.world
+    val green = original.agents[world.actors.filterIsInstance<Player>().first()]
+    val config = OtbGame20261111Test().apply { commonSetup() }.config
+
+    fun roundTrip(): String {
+      val text = GameArchiveExporter(world.recording(), config).export()
+      val restored = importer(text).also { it.run() }
+      assertEquals(
+          snapshot(world.reader, world.tasks),
+          snapshot(restored.agents.world.reader, restored.agents.world.tasks),
+      )
+      assertEquals(
+          text,
+          GameArchiveExporter(restored.agents.world.recording(), config).export(),
+      )
+      return text
+    }
+
+    assertEquals(1, green.count("ProjectCard<StagedProject<Class<Mine>>>"))
+    assertEquals(2, green.count("RobotUnit<StagedProject<Class<Mine>>>"))
+    assertEquals(4, green.count("ProjectCard<Hand>"))
+    roundTrip()
+
+    green.doRoutine("playCard", "Mine", "StagedProject<Class<Mine>>")
+    assertEquals(1, green.count("ProjectCard<StagedProject<Class<Mine>>>"))
+    assertEquals(2, green.count("Owed"))
+    green.doRoutine("pay", "2 MC")
+    green.doTasks("PROD[Steel]", "Steel") // Manutech gains steel when its production increases.
+
+    assertEquals(1, green.count("Mine"))
+    assertEquals(0, green.count("StagedProject"))
+    assertEquals(0, green.count("RobotUnit"))
+    assertEquals(0, green.count("Owed"))
+    assertEquals(4, green.count("ProjectCard<Hand>"))
+    assertEquals(21, green.count("MC"))
+    assertEquals(2, green.count("PROD[Steel]"))
+    val text = roundTrip()
+    assertTrue("playCard(Mine, StagedProject<Green, Class<Mine>>)" in text, text)
+  }
+
+  @Test
   fun nestedCardPlayLeavesPaymentAndEffectsInTheEnclosingBody() {
     val source = File(requireNotNull(System.getProperty("archive.file"))).readText()
     val imported =

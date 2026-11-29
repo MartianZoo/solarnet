@@ -24,8 +24,6 @@ Delete entries when they are done. Static-language and English work lives in [Pe
 
 - Prune the `:engine` tests. Keep distinct engine contract checks and remove cases that repeat
   coverage already provided by other tests.
-- Investigate why the `:tools:test` Gradle task was open for about two minutes while its three
-  test cases took about one second combined. Measure worker wait separately from test execution.
 - Investigate why the `:pets:pets:jvmTest` Gradle task was open for about two minutes while its
   JVM test cases took about ten seconds combined. Measure worker wait and test execution separately.
 - Substantially reduce routine testing for `:pets:search`. Review how much distinct coverage its
@@ -61,8 +59,6 @@ imports and fresh export/re-import. See [archive verification](docs/agents/EXPOR
   never archive-only conveniences. Typed zeros in the current draft already work unchanged.
 - Cover source-qualified recipient responses: the exporter can emit a recipient-prefixed line
   with `VIA`, which the importer currently rejects. Resolve this through the shared matching contract.
-- Add a direct archive round-trip for Self-Replicating Robots' staged card source. Tracked games,
-  plays from Selecting, and card-held payments now have replay coverage.
 - Resolve how an archive should state the actual zero outcome of `4* Microbe`: changing its limit
   to `0 Microbe` currently fails shared task matching. Do not hide this with an importer-only rule.
 - Leave AUTO unimplemented until it can prove identical outcomes across all allowed execution

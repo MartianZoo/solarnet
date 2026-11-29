@@ -50,6 +50,11 @@ research grouping. `TfmRoutinesTest` and `RoutineCommandTest` cover the shared o
 REPL dispatch. Their sources and current runs establish coverage; historical suite counts do not
 describe the current checkout.
 
+`ArchiveDraftTest.stagedProjectSourceSurvivesExportAndImport` checks Self-Replicating Robots
+with Mine still stored and after its discounted play. Both positions preserve inventory and pending
+tasks through export/import and produce the same text when exported again. The played-card entry
+retains its stored source rather than defaulting to Hand.
+
 The combined archive/replay verification command is:
 `./gradlew :tfm-tests:archiveDraftTest :tfm-tests:replayTest :tfm-tests:archivedReplayTest -PreplayExports`.
 `GameArchiveAssertionTest` separately exercises in-file observations and their failure behavior.

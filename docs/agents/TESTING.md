@@ -147,6 +147,12 @@ the aggregate test heap budget at 2 GiB per Gradle invocation. The separate
 `org.gradle.jvmargs=-Xmx4g` setting controls the build daemon, not test workers. Concurrent Gradle
 invocations each have their own budget; avoid overlapping verification runs on the same host.
 
+A JVM test task can start and then wait for shared worker capacity before launching its test JVM.
+When profiling, separate task elapsed time, time until the test process launches, and actual test
+execution; a long task interval alone does not establish slow tests. The
+[Tools timing investigation](../../_local/performance/gradle-tools-test-2026-11-28/README.md)
+reproduced this scheduling delay and captured the worker wait directly.
+
 Scope configuration-matrix fixtures to test instances so their Catalogs can be collected before
 unrelated suites run. Deliberately shared common card-test premises retain their immutable class
 models per worker. Do not use worker recycling or a larger build-daemon heap to hide unintended
