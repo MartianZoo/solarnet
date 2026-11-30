@@ -1,6 +1,9 @@
 # TODO
 
 Delete entries when they are done. Static-language and English work lives in [Pets TODO](pets/TODO.md).
+The owner's current targets and proposed order of work live in
+[the milestone report](docs/MILESTONES.md); entries here are bounded follow-ups, not a competing
+priority list. Derived icons and polished UI work remain deferred under that update.
 
 - Convert Distant Isotope Link and Stable Silicon Point into source-backed replay tests,
   including export/import verification. Prepared sources: `_local/replays/Game20261112/`

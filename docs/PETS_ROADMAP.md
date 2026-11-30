@@ -10,8 +10,14 @@ tests. That machinery is outside this document, but it changes how work here is 
 API, generated hierarchy, adapter, or derived representation is valuable only if it lets consumers
 delete more permanent machinery than it adds. A cleaner-looking extra layer is not progress.
 
-The next step below is the selected repo-split work. The remaining sections describe longer-term
-directions, not prerequisites for that step or a release schedule.
+The owner's November 29 priorities and the proposed work order are recorded in
+[MILESTONES.md](MILESTONES.md). Architectural clarity is the strongest target, with dependable
+rule composition and an approachable first hour also selected. Derived iconography is postponed;
+small improvements to English, semantic browsing, and fan authoring are candidates only when
+they round out existing capabilities simply. These priorities supersede older ordering here.
+
+Build separation below is implemented. Hosted releases and the Git split remain future work.
+The remaining sections describe broader directions, not a release schedule.
 “Active” means substantial unfinished work exists. “Selected” means the direction has been
 chosen but the design may remain open. “Exploratory” means the idea still has to justify its
 conceptual cost.
@@ -161,19 +167,21 @@ implementation experiment and the treatment of structural `NOT` remain undecided
 
 ## Derived applications of the static model
 
-1. **Finish and integrate derived English.** **Active.** The `english` branch is substantial
-   unfinished strategic work, not a prototype to restart. Preserve its typed, visible refusals and
+1. **Refine the implemented derived English.** **Active.** Substantial English generation and
+   its tests are already in the Pets build. Preserve its typed, visible refusals and
    sparse inherited vocabulary. Reduce semantic decompilation of operational Pets, make recognizer
    outcomes clearer, expose structured diagnostics, and complete the English syntax tree only where
    it improves correctness or reusable composition. Published text is evidence, never the stored
    answer.
 
-2. **Reach the card trifecta after the foundations can support it.** Bring roughly 300 cards to
+2. **Reach the card trifecta after the foundations can support it.** **Longer-term; icon generation
+   postponed as of November 29.** Bring roughly 300 cards to
    correct modeled meaning, strong derived English, and strong derived iconography from the same
    declarations. This is an integrating proof of the design, not the current top cleanup priority
    and not a coverage contest.
 
-3. **Develop iconographic rendering as a real derived view.** The physical card grammar is central
+3. **Develop iconographic rendering as a real derived view.** **Postponed, not abandoned.**
+   This is not a requirement for the current milestones. The physical card grammar is central
    to Pets' notation, but icon generation is still aspirational. Begin with a representative corpus
    and explicit refusals, using the same semantic structures as English where they genuinely share
    meaning without forcing a common presentation model.
@@ -201,4 +209,5 @@ implementation experiment and the treatment of structural `NOT` remain undecided
 This roadmap synthesizes the current priorities in
 [`VALUES.md`](agents/VALUES.md), [`TODO.md`](../TODO.md), the
 [Pets introduction](../pets/README.md), recent mainline
-work, the active `english` branch, and the exploratory `codegen` module.
+work, the implemented English tools, the exploratory `codegen` module, and the owner's
+[November 29 target update](MILESTONES.md#what-is-decided-and-what-is-proposed).
