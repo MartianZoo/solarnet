@@ -15,11 +15,25 @@ player action follows a small, intelligible path through ordinary rules and gene
 semantics. A new helper, stage, identity, or facade is progress only when it lets the project delete
 more permanent machinery than it adds.
 
-Sections and items are ordered by current best judgment, not by an agreed implementation schedule.
-The owner and project still need a dedicated priority discussion. **Active** means substantial work
-exists on a development branch or in a preserved experiment and is still intended for integration
-after review. **Selected** means the direction is chosen while some design remains open.
-**Exploratory** means the idea still has to justify its lasting conceptual cost.
+## Current priorities
+
+The owner's November 29 assessment responses are recorded in
+[MILESTONES.md](MILESTONES.md#what-is-decided-and-what-is-proposed). They supersede older priority
+statements: architecture should strongly exceed expectations; rules fidelity should exceed them;
+choice guidance, onboarding, basic post-game analysis, and computer-player experiments should
+reach dependable, useful first versions. Creating and sharing rules puzzles is a near-term goal.
+A bare-bones interface that exposes engine interaction is acceptable. Derived icons are postponed.
+
+The [ranked milestones](MILESTONES.md#ranked-work) propose a concrete order and completion criteria.
+The targets are owner-selected; the ranking and implementation scopes remain recommendations.
+This roadmap retains the broader directions and their owning technical notes. Existing high-rated
+capabilities should receive only [bounded finishing work](MILESTONES.md#m8-close-a-few-small-gaps-in-capabilities-already-rated-highly)
+where it improves their usefulness without another large project.
+
+**Active** means substantial work exists on a development branch or in a preserved experiment
+and is still intended for integration after review. **Selected** means the direction is chosen
+while some design remains open. **Exploratory** means the idea still has to justify its lasting
+conceptual cost.
 
 ## Internal design and game execution
 
@@ -132,21 +146,21 @@ with timing and current differences from the interaction contract.
 
 ## Applications that need Solarnet
 
-1. **Make Mars Playground the showpiece.** **Selected.** Build the
-   [interactive rules laboratory](PLAYGROUND.md) in Compose Multiplatform for desktop and tablet
-   browsers. A user configures or directly constructs a scenario, manipulates cards, resource piles,
-   tiles, and spaces on a zoomable tabletop, then enters play mode and steps through real pending
-   tasks while watching the event log. Game World remains the source of game facts; presentation
-   owns camera, windows, selection, and animation continuity. Begin with a complete tile
-   interaction, a resource pile, and a card. History browsing belongs in the initial experience;
-   scenario files and shareable URLs come later.
+1. **Make the workbench expose the engine clearly.** **Selected; priority clarified November 29.**
+   The [interactive rules laboratory](PLAYGROUND.md) can remain bare-bones. A user should see
+   pending decisions, submit choices, inspect consequences, and navigate history. Preserve the
+   separation of Game World facts and presentation state. A tactile zoomable tabletop remains a
+   possible later expression of this goal; polished manipulation and animation are not acceptance
+   requirements for the near-term work. Scenario sharing is now selected below; hosted URLs can wait.
 
 2. **Turn replay viewing and reconstruction into a compelling way to explore games.** Use Mars
    Playground to browse exact recordings, coherent history positions, useful queries, and trustworthy
    provenance. Use human-readable archives to reconstruct a game and its choices alongside the
-   resulting in-memory history. Broader causal analytics remain
-   conditional on being derived cheaply from these foundations; see the exploratory
-   [card attribution and learning research](agents/ATTRIBUTION.md).
+   resulting in-memory history. A modest report about actual card costs, payouts, timing, and
+   activating decisions is now a selected near-term outcome, with a target of meeting expectations.
+   See [M6](MILESTONES.md#m6-a-modest-trustworthy-report-about-a-cards-actual-contribution) and the
+   owning [attribution note](agents/ATTRIBUTION.md). Comprehensive strategic valuation and learning
+   research remain beyond this first report.
 
 3. **Continue the dual-engine parity experiment.** **Active exploratory branch.** The
    `heroku-experiment` branch proves a Kotlin/JS facade that can accept semantic moves, drive a
@@ -163,10 +177,23 @@ with timing and current differences from the interaction contract.
    integrity, and state exploration—without mistaking terminal polish or the low-priority `list`
    command for a major product program.
 
+5. **Make a rules puzzle shareable and runnable.** **Selected outcome.** A recipient should load
+   supplied files, understand the starting position and challenge, try legal continuations, reset,
+   and share an attempt. Prefer the existing archive and history capabilities.
+   [M4](MILESTONES.md#m4-a-rules-puzzle-another-person-can-load-and-try) proposes a bounded acceptance
+   scope; it does not select a new file format or require a hosted service.
+
+6. **Make a basic computer-player experiment work.** **Selected outcome; target meets expectations.**
+   A simple policy should complete real games through the same interaction facilities as a human
+   client, with application-owned dealing and inspectable, reproducible records.
+   [M7](MILESTONES.md#m7-a-simple-computer-player-completes-real-games) proposes the first scope.
+   Competitive strength and reinforcement learning are separate research goals.
+
 ## Shared outcomes with Pets
 
-- **Reach the single-source card trifecta.** Pets must provide correct modeled meaning, strong
-  derived English, and strong iconography for roughly 300 cards; Solarnet must execute that same
+- **Reach the single-source card trifecta in the longer term.** **Icon generation postponed.**
+  The near-term milestones do not depend on this whole result. Pets must provide correct modeled
+  meaning, strong derived English, and strong iconography for roughly 300 cards; Solarnet must execute that same
   meaning correctly through realistic interactions and whole games. Neither side completes the
   milestone alone. See
   [Pets roadmap: Derived applications](PETS_ROADMAP.md#derived-applications-of-the-static-model).
@@ -178,7 +205,9 @@ with timing and current differences from the interaction contract.
   release/source selection, independent worktree pairings, IDE editing across both builds, and
   familiar combined checks and application startup before separating Git repositories. The same
   plan owns the lightweight release workflow and coordination of changes spanning both projects.
-- **Let independent builders succeed.** Pets supplies an understandable semantic library;
+- **Let independent builders succeed.** A welcoming first hour now has an explicit target of at
+  least meeting expectations; [M5](MILESTONES.md#m5-a-newcomer-succeeds-in-the-first-hour) proposes
+  a runnable tutorial and a fresh-user check. Pets supplies an understandable semantic library;
   Solarnet supplies a trustworthy executable World and game-playing surface. Mars Playground,
   parity work, and future outside clients should pressure those contracts constructively without
   turning hypothetical consumers into frameworks.
@@ -192,7 +221,8 @@ with timing and current differences from the interaction contract.
 - Full deck simulation, hidden-information security, drafting, and saving unfinished games are not
   prerequisites for the selected gameplay and export directions.
 - Broad official-content coverage, support for every awkward card, and a polished owner-built
-  player product remain lower priority than a small coherent model and the Playground showpiece.
+  player product remain lower priority than a small coherent model and an understandable workbench.
+  This does not defer the selected puzzle, basic report, or simple computer-player use cases.
 - A separate optimized engine, comprehensive causal-analytics product, speculative support for
   unrelated games, and small performance improvements remain conditional.
 - Pets-only syntax, type-system, Canon, English, iconography, and Almanac work belongs in

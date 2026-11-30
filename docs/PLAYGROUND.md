@@ -4,6 +4,19 @@ Agreed product direction for a new Solarnet-backed web app: an interactive rules
 Construct a scenario, enter gameplay mode, and try a move to see how the rules resolve it. The user
 is omniscient and controls every player. Solarnet supplies the game rules.
 
+## Near-term priority update — November 29, 2026
+
+The owner accepts a bare-bones playing experience rated 2 or 3 in the project assessment.
+The workbench should expose what interacting with the engine is like, rather than pave over it.
+Clear choices should solidly meet expectations; a polished player UI is not the goal.
+A working create/share/try rules-puzzle use case is now a near-term priority.
+See [the target record and proposed milestones](MILESTONES.md).
+
+The physical tabletop ideas below remain possible later presentation work. They must not become
+prerequisites for a useful task window, scenario sharing, or engine improvements. Existing
+Playground branch work should be inspected for reuse and current compatibility; this document
+does not claim that it is integrated into main.
+
 ## Technology and experience
 
 - Use **Compose Multiplatform**, with Kotlin as the UI implementation language. This choice is
@@ -12,9 +25,9 @@ is omniscient and controls every player. Solarnet supplies the game rules.
   version might be useful later, but is not a current requirement.
 - Run Solarnet locally in the browser. Offline use is desirable; application and asset caching
   will need attention. Server-side game execution is not needed for the initial app.
-- Aim for a freely zoomable tabletop with tool windows the user can move and resize. Physicality
-  matters: the app should feel like manipulating the contents of an ever-changing Game World as
-  tangible objects, including continuity as pieces move between places.
+- Longer-term presentation idea: a freely zoomable tabletop with movable tool windows and tangible
+  cards, piles, and tiles. Physical continuity can make exploration pleasant, but it is not a
+  completion condition for the near-term engine workbench.
 - Ordinary browser conventions are not a design priority. A shareable URL that restores the same
   view is a later feature; its precise contents remain to be decided.
 - The code itself is part of the product. Clear ownership, expressive Kotlin, and the pleasure of
@@ -73,9 +86,10 @@ Examples of the desired change boundaries:
 | Interpret a greenery drop differently in sandbox and gameplay | Mode-dependent interaction using existing game operations |
 | Start the task window beside the board | Workspace arrangement |
 
-A promising first design exercise is one complete tile interaction, one resource pile, and one
-card. Judge their application code by whether human-level changes stay above the mechanics. New
-kinds of interaction can require lower-level work, but implement those mechanics once and expose
+If the physical interaction work resumes, a promising bounded design exercise is a complete tile
+interaction, a resource pile, and a card. Judge their application code by whether human-level
+changes stay above the mechanics. New kinds of interaction can require lower-level work,
+but implement those mechanics once and expose
 them through a meaningful vocabulary. Stable visual identity across transmutation, movement, and
 history navigation still needs design; do not assume Compose provides that mapping automatically.
 
@@ -112,7 +126,10 @@ history navigation still needs design; do not assume Compose provides that mappi
 - In gameplay mode, freely browse backward and forward through history at appropriate boundaries,
   never stopping inside indivisible work such as double-colon effects.
 - Reset to return to sandbox and start over.
-- Saving and reloading scenarios is desirable later, but not required initially.
+- Sharing and loading a rules-puzzle scenario is now required for the selected near-term use case.
+  [M4](MILESTONES.md#m4-a-rules-puzzle-another-person-can-load-and-try) proposes acceptance using
+  existing archives and supported history positions. A local file bundle is sufficient;
+  hosted URLs and arbitrary mid-action save/resume remain later work.
 
 ## Open questions
 

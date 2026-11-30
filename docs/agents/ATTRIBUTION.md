@@ -5,8 +5,11 @@
 > **Read when:** investigating card payoffs, shared causes, decision-quality explanations,
 > discount accounting, or payoff information as reinforcement-learning training data.
 >
-> **Status:** the purpose and exclusions below are agreed scope. Reporting designs and learning
-> experiments are proposals, not implemented features or approved implementation plans.
+> **Status:** the purpose and exclusions below are agreed scope. As of November 29, a modest
+> post-game report is a selected near-term outcome, targeting "meets expectations." Detailed
+> reporting designs and learning experiments remain proposals, not implemented features.
+> [M6](../MILESTONES.md#m6-a-modest-trustworthy-report-about-a-cards-actual-contribution) proposes
+> concrete completion criteria; it does not select a new accounting or engine model.
 >
 > **Evidence checked:** 2026-11-14 on work5 at `f0f9a76d0`, following the 2026-11-12 investigation.
 > The focused replay and its export/reimport check passed again.
@@ -17,6 +20,11 @@ The human goal is to help a player understand **how good or bad a decision it wa
 at all**. The software can supply evidence without producing a complete judgment. Timing,
 uncertainty, other uses of the resources, and the player's plans remain relevant even when they
 cannot be assigned reliable numerical values.
+
+The November 29 target update promotes useful first-version reporting from a possibility to a
+near-term goal. It retains the exclusions below, especially the rejection of comprehensive
+counterfactual analysis. The separate basic computer-player milestone does not require this
+report or an RL experiment.
 
 The related research question is whether the same payoff information can help an RL player learn
 faster or win more often against other AI players. This is plausible, but no competitive improvement from this
@@ -580,7 +588,9 @@ Refactoring an engine operation into more task events must not create more attri
 ## Open questions and deferred work
 
 The existing deferred implementation issue is the Advanced Alloys attribution item in
-[TODO.md](../../TODO.md). The following are unresolved research choices, not scheduled changes:
+[TODO.md](../../TODO.md). The modest report now has a selected outcome and proposed completion
+criteria in M6. The following remain unresolved choices; resolve only those needed for that
+bounded report, while broader attribution and learning research stay deferred:
 
 - Which useful payoff quantities can be derived reliably without additional engine metadata?
 - How should accumulated production be associated with earlier investments, especially after

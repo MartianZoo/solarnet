@@ -11,6 +11,15 @@ priorities, and mandatory Admin handling. This document owns the agent's client-
 responsibilities and its configuration of standing engine policies. The detailed completion and
 choice-analysis rules remain in [DECISION_GRAPH.md](DECISION_GRAPH.md).
 
+## Near-term target
+
+The owner's November 29 update targets guidance that **solidly meets expectations**, with a
+bare-bones client that exposes engine interaction. [M3](../MILESTONES.md#m3-useful-honest-guidance-through-ordinary-decisions)
+proposes a finite completion scope under the existing rules below. The newly selected
+[computer-player use case](../MILESTONES.md#m7-a-simple-computer-player-completes-real-games)
+will be a concrete client of these facilities; it does not require moving strategy into the
+generic Agent or selecting broader Player autoexecution.
+
 ## Agent responsibilities: four buckets
 
 **Selected organization — October 28, 2026.** Separate helping the client choose, optional

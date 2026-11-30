@@ -2,23 +2,31 @@
 
 ### What are the goals of this engine?
 
-The goals fall into tiers rather than a strict ranking within each tier.
+The [November 29 target record and proposed milestones](MILESTONES.md) capture the current
+priorities. The owner-selected targets supersede older priority statements; the suggested work
+order and detailed completion criteria are recommendations.
 
 The defining tier is exceptional software and language design: a small, precise semantic model;
 ordinary game meaning expressed through Pets rather than card-specific orchestration; and one source
 capable of driving execution, natural language, iconography, and analysis. Exact source-backed
-replays are indispensable evidence that this model actually works across a whole game. Making
-actions and payments one intelligible lifecycle remains important; the overall work sequence is
-not settled.
+replays are indispensable evidence that this model actually works across a whole game.
+Architecture should strongly exceed expectations, and rules fidelity should exceed them.
+Making actions and payments an intelligible lifecycle is the proposed first area of work.
+Derived iconography remains a longer-term goal and is postponed for now.
 
-I also value an independent executable conformance suite, excellent diagnostics for incorrect Pets,
-generative testing, material performance improvements, and a polished explanation of the project.
-These are not where I intend to spend substantial time now.
+Choice guidance and the newcomer's first hour should at least meet expectations. Creating and
+sharing a rules puzzle should work. Basic post-game analysis and simple computer-player experiments
+are also near-term goals, each aiming to meet expectations. The playing interface can remain
+bare-bones and expose the engine's actual interactions.
 
-Broad official-card completeness, general reuse, fan material, and a comprehensive analytics
-product would all be nice. I do not care enough about them to distort the core design or make them
-current projects. End-to-end solo play, by a human or a computer using the same game-playing
-capabilities, is a desirable goal; its place in the work schedule is unsettled.
+An independent executable conformance suite, excellent diagnostics for incorrect Pets, generative
+testing, and material performance improvements remain valuable broader directions. Small, simple
+finishing improvements to capabilities already rated highly are worthwhile.
+
+Broad official-card completeness, general reuse, fan material, and comprehensive strategic
+analytics should not distort the core design. Useful first versions of the selected puzzle,
+analysis, and computer-player use cases are sufficient; they do not imply a polished game service
+or a sophisticated AI program.
 
 The REgo PLastics command-line interface is intentionally just a way to interact with the
 low-level engine; turning it into a polished player interface is not a goal.
@@ -52,8 +60,9 @@ See the [Pets FAQ](../pets/docs/faq.md#could-i-add-my-own-fan-cards).
 
 ### What could potentially get built around this?
 
-_Who knows!?_ I can't wait to be surprised. The first item is central to Solarnet itself; the rest
-are lower-priority possibilities around it.
+The shared semantic source is central to Solarnet. The current milestones select a modest
+post-game report, runnable shared puzzles, and a simple computer-player experiment; the broader
+possibilities below remain longer-term directions.
 
 * The same semantic source should drive execution, icon grammar, natural language, and analysis.
   This single-sourcing was what initially drew me into all this. It would be cool if from looking at

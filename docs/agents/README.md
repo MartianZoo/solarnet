@@ -12,7 +12,11 @@ they are read; they must label findings from a different branch explicitly.
 The human-facing
 [`SOLARNET_ROADMAP.md`](../SOLARNET_ROADMAP.md) and
 [`PETS_ROADMAP.md`](../PETS_ROADMAP.md) index those notes and summarize priorities and status;
-they should not own detailed design decisions. Bounded loose work lives in [`TODO.md`](../../TODO.md).
+they should not own detailed design decisions.
+[Current targets and ranked milestones](../MILESTONES.md) records the owner's November 29 priority
+update and separately labels proposed order and completion criteria. Use it for planning and
+milestone review; its targets supersede conflicting older priorities, not technical contracts.
+Bounded loose work lives in [`TODO.md`](../../TODO.md).
 
 ## Behavior and architecture
 
