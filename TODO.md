@@ -5,11 +5,13 @@ The owner's current targets and proposed order of work live in
 [the milestone report](docs/MILESTONES.md); entries here are bounded follow-ups, not a competing
 priority list. Derived icons and polished UI work remain deferred under that update.
 
-- Convert Distant Isotope Link and Stable Silicon Point into source-backed replay tests,
-  including export/import verification. Prepared sources: `_local/replays/Game20261112/`
-  and `_local/replays/Game20261112/pab280e66a6e5/`, respectively; read each archive README.
-  Stable Silicon Point is missing intermediate save 232, but its complete log and final
-  state are preserved. Neither conversion has started.
+- Convert Distant Isotope Link, Stable Silicon Point, and Isolated Hydrogen State into
+  source-backed replay tests, including export/import verification. Prepared sources:
+  `_local/replays/Game20261112/`, `_local/replays/Game20261112/pab280e66a6e5/`, and
+  `_local/replays/Game20261130/`, respectively; read each archive README.
+  Stable Silicon Point is missing intermediate save 232. Isolated Hydrogen State retains
+  500 database saves with 186 absent IDs documented in its archive. Complete logs and
+  final states are preserved for all three games. None of these conversions has started.
 
 ## Game20261111 replay follow-ups
 
