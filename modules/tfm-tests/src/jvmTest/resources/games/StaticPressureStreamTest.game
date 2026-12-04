@@ -1,3 +1,4 @@
+// track-cards: Hand, Selecting
 // Replay: StaticPressureStreamTest
 // Kotlin scenario: test/jvm/dev/martianzoo/tfm/tests/replays/StaticPressureStreamTest.kt
 // Comments retain the source replay's evidence, corrections, and uncertainties.
@@ -17,259 +18,30 @@ Config {
 GlobalEventDeck {
 }
 
-Cards {
+Nor: Setup {
+    20 TerraformRating
     // Source save 0: Nor also saw Mons Insurance and Point Luna; Vin also saw CrediCor
     // and Sagitta Frontier Services.
     // Source save 0 and the final Research drafts in saves 17, 46, 74, 116, 159, 200, 245,
     // 292, 356, and 416 identify every modeled ProjectCard Selecting offer in this replay.
-    +CorporationCard<Nor, Hand>: Ecoline, MiningGuild
-    -CorporationCard<Nor, Hand>: MiningGuild
-    -CorporationCard<Nor, Hand>: Ecoline
+    2 CorporationCard // cards: Ecoline, MiningGuild
+    -CorporationCard // cards: MiningGuild
     // Setup
-    +ProjectCard<Nor, Selecting>: Insulation, DesignedMicroorganisms, ResearchOutpost, RedShips, UndergroundCity, ExtractorBalloons, Supermarkets, FoodFactory, AquiferPumping, PowerSupplyConsortium
-    // Generation 2
-    +ProjectCard<Nor, Selecting>: EquatorialMagnetizer, AerialMappers, AerosportTournament, StaticHarvesting
-    // Generation 3
-    +ProjectCard<Nor, Selecting>: Research, LocalShading, PublicPlans, Satellites
-    // Generation 4
-    +ProjectCard<Nor, Selecting>: StratosphericExpedition, Comet, ResearchCoordination, AdaptationTechnology
-    // Generation 5
-    +ProjectCard<Nor, Selecting>: RobotPollinators, InterplanetaryTrade, Plantation, Shuttles
-    // Generation 6
-    +ProjectCard<Nor, Selecting>: IshtarMining, Greenhouses, LavaFlows, Zeppelins
-    // Generation 7
-    +ProjectCard<Nor, Selecting>: ProjectInspection, VestaShipyard, VenusSoils, HermeticOrderOfMars
-    // Generation 8
-    +ProjectCard<Nor, Selecting>: Trees, MoholeArea, RoverConstruction, IceCapMelting
-    // Generation 9
-    +ProjectCard<Nor, Selecting>: IndenturedWorkers, GiantSolarShade, SelfReplicatingRobots, DomedCrater
-    // Generation 10
-    +ProjectCard<Nor, Selecting>: FakeFloydContinuum, RadSuits, DeepWellHeating, LandClaim
-    // Generation 11
-    +ProjectCard<Nor, Selecting>: OlympusConference, GhgProducingBacteria, FloatingHabs, ColonizerTrainingCamp
-    +PreludeCard<Nor, Hand>: ProjectEden, EcologyExperts, AlbedoPlants, AppliedScience
-    -PreludeCard<Nor, Hand>: EcologyExperts, AppliedScience
-    -PreludeCard<Nor, Hand>: AlbedoPlants
-    -PreludeCard<Nor, Hand>: ProjectEden
-    +CorporationCard<Vin, Hand>: CheungShingMars, Viron
-    -CorporationCard<Vin, Hand>: Viron
-    -CorporationCard<Vin, Hand>: CheungShingMars
-    // Setup
-    +ProjectCard<Vin, Selecting>: Decomposers, CarbonateProcessing, StJosephOfCupertinoMission, OptimalAerobraking, CloudTourism, FuelFactory, BreathingFilters, IoSulphurResearch, OrbitalCleanup, Tardigrades
-    // Generation 2
-    +ProjectCard<Vin, Selecting>: VenusShuttles, LightningHarvest, Omnicourt, OpenCity
-    // Generation 3
-    +ProjectCard<Vin, Selecting>: RoboticWorkforce, SoilEnrichment, SmallAnimals, Meltworks
-    // Generation 4
-    +ProjectCard<Vin, Selecting>: NuclearZone, MarsUniversity, SpinInducingAsteroid, Bushes
-    // Generation 5
-    +ProjectCard<Vin, Selecting>: Cartel, MethaneFromTitan, CloudSeeding, LuxuryFoods
-    // Generation 6
-    +ProjectCard<Vin, Selecting>: InterstellarColonyShip, SolarLogistics, Sabotage, NaturalPreserve
-    // Generation 7
-    +ProjectCard<Vin, Selecting>: Thermophiles, GeneRepair, MagneticFieldGeneratorsPromo, OreProcessor
-    // Generation 8
-    +ProjectCard<Vin, Selecting>: VenusianAnimals, TundraFarming, PowerGrid, Hospitals
-    // Generation 9
-    +ProjectCard<Vin, Selecting>: AtalantaPlanitiaLab, MiningArea, CrashSiteCleanup, ArtificialLake
-    // Generation 10
-    +ProjectCard<Vin, Selecting>: InventorsGuild, SpaceStation, CallistoPenalMines, ProtectedGrowth
-    // Generation 11
-    +ProjectCard<Vin, Selecting>: IshtarExpedition, AdvancedAlloys, BlackPolarDust, Advertising
-    +PreludeCard<Vin, Hand>: GalileanMining, Supplier, ResearchNetwork, FloatingTradeHub
-    -PreludeCard<Vin, Hand>: GalileanMining, FloatingTradeHub
-    -PreludeCard<Vin, Hand>: Supplier
-    -PreludeCard<Vin, Hand>: ResearchNetwork
-    // Setup
-    -ProjectCard<Nor, Selecting>: Insulation, RedShips, FoodFactory, PowerSupplyConsortium
-    -ProjectCard<Nor, Selecting>: DesignedMicroorganisms, ResearchOutpost, AquiferPumping, UndergroundCity, ExtractorBalloons, Supermarkets
-    // Generation 2
-    -ProjectCard<Nor, Selecting>: EquatorialMagnetizer, AerosportTournament
-    -ProjectCard<Nor, Selecting>: StaticHarvesting, AerialMappers
-    // Generation 3
-    -ProjectCard<Nor, Selecting>: PublicPlans, Satellites
-    -ProjectCard<Nor, Selecting>: LocalShading, Research
-    // Generation 4
-    -ProjectCard<Nor, Selecting>: StratosphericExpedition, Comet, AdaptationTechnology
-    -ProjectCard<Nor, Selecting>: ResearchCoordination
-    // Generation 5
-    -ProjectCard<Nor, Selecting>: Shuttles
-    -ProjectCard<Nor, Selecting>: RobotPollinators, Plantation, InterplanetaryTrade
-    // Generation 6
-    -ProjectCard<Nor, Selecting>: LavaFlows, Zeppelins
-    -ProjectCard<Nor, Selecting>: IshtarMining, Greenhouses
-    // Generation 7
-    -ProjectCard<Nor, Selecting>: ProjectInspection, VestaShipyard, VenusSoils, HermeticOrderOfMars
-    // Generation 8
-    -ProjectCard<Nor, Selecting>: MoholeArea, IceCapMelting
-    -ProjectCard<Nor, Selecting>: RoverConstruction, Trees
-    // Generation 9
-    -ProjectCard<Nor, Selecting>: SelfReplicatingRobots, DomedCrater
-    -ProjectCard<Nor, Selecting>: IndenturedWorkers, GiantSolarShade
-    -ProjectCard<Nor, Selecting>: LandClaim, FakeFloydContinuum, RadSuits, DeepWellHeating
-    // Generation 11
-    -ProjectCard<Nor, Selecting>: FloatingHabs, ColonizerTrainingCamp
-    -ProjectCard<Nor, Selecting>: GhgProducingBacteria, OlympusConference
-    // Setup
-    -ProjectCard<Vin, Selecting>: Decomposers, StJosephOfCupertinoMission, BreathingFilters, IoSulphurResearch, OrbitalCleanup, Tardigrades
-    -ProjectCard<Vin, Selecting>: FuelFactory, CarbonateProcessing, OptimalAerobraking, CloudTourism
-    // Generation 2
-    -ProjectCard<Vin, Selecting>: LightningHarvest, OpenCity
-    -ProjectCard<Vin, Selecting>: Omnicourt, VenusShuttles
-    // Generation 3
-    -ProjectCard<Vin, Selecting>: SoilEnrichment, Meltworks
-    -ProjectCard<Vin, Selecting>: RoboticWorkforce, SmallAnimals
-    -ProjectCard<Vin, Selecting>: NuclearZone, MarsUniversity, SpinInducingAsteroid, Bushes
-    // Generation 5
-    -ProjectCard<Vin, Selecting>: LuxuryFoods
-    -ProjectCard<Vin, Selecting>: Cartel, MethaneFromTitan, CloudSeeding
-    // Generation 6
-    -ProjectCard<Vin, Selecting>: NaturalPreserve
-    -ProjectCard<Vin, Selecting>: SolarLogistics, InterstellarColonyShip, Sabotage
-    // Generation 7
-    -ProjectCard<Vin, Selecting>: MagneticFieldGeneratorsPromo, OreProcessor
-    -ProjectCard<Vin, Selecting>: GeneRepair, Thermophiles
-    // Generation 8
-    -ProjectCard<Vin, Selecting>: PowerGrid, Hospitals
-    -ProjectCard<Vin, Selecting>: TundraFarming, VenusianAnimals
-    // Generation 9
-    -ProjectCard<Vin, Selecting>: MiningArea, CrashSiteCleanup, ArtificialLake
-    -ProjectCard<Vin, Selecting>: AtalantaPlanitiaLab
-    // Generation 10
-    -ProjectCard<Vin, Selecting>: SpaceStation, CallistoPenalMines, ProtectedGrowth
-    -ProjectCard<Vin, Selecting>: InventorsGuild
-    // Generation 11
-    -ProjectCard<Vin, Selecting>: BlackPolarDust, Advertising
-    -ProjectCard<Vin, Selecting>: IshtarExpedition, AdvancedAlloys
-    +ProjectCard<Nor, Hand>: DesignedMicroorganisms, ResearchOutpost, AquiferPumping, UndergroundCity, ExtractorBalloons, Supermarkets
-    +ProjectCard<Nor, Hand>: SfMemorial, EcologicalZone
-    +ProjectCard<Nor, Hand>: StaticHarvesting, AerialMappers
-    +ProjectCard<Nor, Hand>: LocalShading, Research
-    +ProjectCard<Nor, Hand>: ResearchCoordination
-    +ProjectCard<Nor, Hand>: RobotPollinators, Plantation, InterplanetaryTrade
-    +ProjectCard<Nor, Hand>: IshtarMining, Greenhouses
-    +ProjectCard<Nor, Hand>: TitaniumMine
-    +ProjectCard<Nor, Hand>: RoverConstruction, Trees
-    +ProjectCard<Nor, Hand>: StanfordTorus, PowerPlant
-    +ProjectCard<Nor, Hand>: IndenturedWorkers, GiantSolarShade
-    +ProjectCard<Nor, Hand>: DuskLaserMining
-    +ProjectCard<Nor, Hand>: HeatTrappers
-    +ProjectCard<Nor, Hand>: LandClaim, FakeFloydContinuum, RadSuits, DeepWellHeating
-    +ProjectCard<Nor, Hand>: GhgProducingBacteria, OlympusConference
-    +ProjectCard<Nor, Hand>: WeatherBalloons
-    +ProjectCard<Nor, Hand>: MoholeLake
-    +ProjectCard<Nor, Hand>: GiantIceAsteroid
-    +ProjectCard<Vin, Hand>: FuelFactory, CarbonateProcessing, OptimalAerobraking, CloudTourism
-    +ProjectCard<Vin, Hand>: ProtectedHabitats, SisterPlanetSupport, PhysicsComplex
-    +ProjectCard<Vin, Hand>: Omnicourt, VenusShuttles
-    +ProjectCard<Vin, Hand>: RoboticWorkforce, SmallAnimals
-    +ProjectCard<Vin, Hand>: NuclearZone, MarsUniversity, SpinInducingAsteroid, Bushes
-    +ProjectCard<Vin, Hand>: EnergyTapping
-    +ProjectCard<Vin, Hand>: Cartel, MethaneFromTitan, CloudSeeding
-    +ProjectCard<Vin, Hand>: SolarLogistics, InterstellarColonyShip, Sabotage
-    +ProjectCard<Vin, Hand>: GeneRepair, Thermophiles
-    +ProjectCard<Vin, Hand>: VenusGovernor
-    +ProjectCard<Vin, Hand>: TundraFarming, VenusianAnimals
-    +ProjectCard<Vin, Hand>: AtalantaPlanitiaLab
-    +ProjectCard<Vin, Hand>: InventorsGuild
-    +ProjectCard<Vin, Hand>: Gyropolis
-    +ProjectCard<Vin, Hand>: WaterSplittingPlant, Algae
-    +ProjectCard<Vin, Hand>: NoctisCity
-    +ProjectCard<Vin, Hand>: IshtarExpedition, AdvancedAlloys
-    +ProjectCard<Vin, Hand>: FreyjaBiodomes, GhgImportFromVenus
-    +ProjectCard<Vin, Hand>: RestrictedArea
-    +ProjectCard<Vin, Hand>: CorporateStronghold
-    +ProjectCard<Vin, Hand>: MagneticFieldDome
-    +ProjectCard<Vin, Hand>: Teslaract
-    -ProjectCard<Nor, Hand>: ExtractorBalloons, UndergroundCity, SfMemorial
-    -ProjectCard<Nor, Hand>: AquiferPumping
-    -ProjectCard<Nor, Hand>: StaticHarvesting
-    -ProjectCard<Nor, Hand>: AerialMappers
-    -ProjectCard<Nor, Hand>: LocalShading
-    -ProjectCard<Nor, Hand>: DesignedMicroorganisms
-    -ProjectCard<Nor, Hand>: EcologicalZone
-    -ProjectCard<Nor, Hand>: ResearchCoordination
-    -ProjectCard<Nor, Hand>: Plantation
-    -ProjectCard<Nor, Hand>: IshtarMining
-    -ProjectCard<Nor, Hand>: InterplanetaryTrade
-    -ProjectCard<Nor, Hand>: RoverConstruction
-    -ProjectCard<Nor, Hand>: ResearchOutpost
-    -ProjectCard<Nor, Hand>: Research
-    -ProjectCard<Nor, Hand>: Supermarkets
-    -ProjectCard<Nor, Hand>: PowerPlant
-    -ProjectCard<Nor, Hand>: DuskLaserMining
-    -ProjectCard<Nor, Hand>: Greenhouses
-    -ProjectCard<Nor, Hand>: Trees
-    -ProjectCard<Nor, Hand>: RobotPollinators
-    -ProjectCard<Nor, Hand>: IndenturedWorkers
-    -ProjectCard<Nor, Hand>: GiantSolarShade
-    -ProjectCard<Nor, Hand>: LandClaim
-    -ProjectCard<Nor, Hand>: FakeFloydContinuum
-    -ProjectCard<Nor, Hand>: DeepWellHeating
-    -ProjectCard<Nor, Hand>: RadSuits
-    -ProjectCard<Nor, Hand>: OlympusConference
-    -ProjectCard<Nor, Hand>: GhgProducingBacteria
-    -ProjectCard<Nor, Hand>: MoholeLake
-    -ProjectCard<Nor, Hand>: WeatherBalloons
-    -ProjectCard<Nor, Hand>: StanfordTorus
-    -ProjectCard<Nor, Hand>: GiantIceAsteroid
-    -ProjectCard<Nor, Hand>: HeatTrappers
-    -ProjectCard<Nor, Hand>: TitaniumMine
-    -ProjectCard<Vin, Hand>: FuelFactory
-    -ProjectCard<Vin, Hand>: CarbonateProcessing
-    -ProjectCard<Vin, Hand>: CloudTourism
-    -ProjectCard<Vin, Hand>: SisterPlanetSupport
-    -ProjectCard<Vin, Hand>: Omnicourt
-    -ProjectCard<Vin, Hand>: VenusShuttles
-    -ProjectCard<Vin, Hand>: RoboticWorkforce
-    -ProjectCard<Vin, Hand>: OptimalAerobraking
-    -ProjectCard<Vin, Hand>: SpinInducingAsteroid
-    -ProjectCard<Vin, Hand>: NuclearZone
-    -ProjectCard<Vin, Hand>: EnergyTapping
-    -ProjectCard<Vin, Hand>: Cartel
-    -ProjectCard<Vin, Hand>: SmallAnimals
-    -ProjectCard<Vin, Hand>: ProtectedHabitats
-    -ProjectCard<Vin, Hand>: Sabotage
-    -ProjectCard<Vin, Hand>: SolarLogistics
-    -ProjectCard<Vin, Hand>: MethaneFromTitan
-    -ProjectCard<Vin, Hand>: Thermophiles
-    -ProjectCard<Vin, Hand>: MarsUniversity
-    -ProjectCard<Vin, Hand>: PhysicsComplex
-    -ProjectCard<Vin, Hand>: VenusGovernor
-    -ProjectCard<Vin, Hand>: Bushes
-    -ProjectCard<Vin, Hand>: VenusianAnimals
-    -ProjectCard<Vin, Hand>: CloudSeeding
-    -ProjectCard<Vin, Hand>: AtalantaPlanitiaLab
-    -ProjectCard<Vin, Hand>: WaterSplittingPlant
-    -ProjectCard<Vin, Hand>: Algae
-    -ProjectCard<Vin, Hand>: IshtarExpedition
-    -ProjectCard<Vin, Hand>: GhgImportFromVenus
-    -ProjectCard<Vin, Hand>: FreyjaBiodomes
-    -ProjectCard<Vin, Hand>: InterstellarColonyShip
-    -ProjectCard<Vin, Hand>: NoctisCity
-    -ProjectCard<Vin, Hand>: Gyropolis
-    -ProjectCard<Vin, Hand>: AdvancedAlloys
-    -ProjectCard<Vin, Hand>: RestrictedArea
-    -ProjectCard<Vin, Hand>: TundraFarming
-    -ProjectCard<Vin, Hand>: GeneRepair
-    -ProjectCard<Vin, Hand>: MagneticFieldDome
-    -ProjectCard<Vin, Hand>: InventorsGuild, CorporateStronghold, Teslaract
-}
-
-Nor: Setup {
-    20 TerraformRating
-    CorporationCard
-    10 ProjectCard<Selecting> VIA Nor
-    2 PreludeCard
-    -4 ProjectCard<Selecting>
+    10 ProjectCard<Selecting> VIA Nor // cards: Insulation, DesignedMicroorganisms, ResearchOutpost, RedShips, UndergroundCity, ExtractorBalloons, Supermarkets, FoodFactory, AquiferPumping, PowerSupplyConsortium
+    4 PreludeCard // cards: ProjectEden, EcologyExperts, AlbedoPlants, AppliedScience
+    -2 PreludeCard // cards: EcologyExperts, AppliedScience
+    -4 ProjectCard<Selecting> // cards: Insulation, RedShips, FoodFactory, PowerSupplyConsortium
 }
 
 Vin: Setup {
     20 TerraformRating
-    CorporationCard
-    10 ProjectCard<Selecting> VIA Vin
-    2 PreludeCard
-    -6 ProjectCard<Selecting>
+    2 CorporationCard // cards: CheungShingMars, Viron
+    -CorporationCard // cards: Viron
+    // Setup
+    10 ProjectCard<Selecting> VIA Vin // cards: Decomposers, CarbonateProcessing, StJosephOfCupertinoMission, OptimalAerobraking, CloudTourism, FuelFactory, BreathingFilters, IoSulphurResearch, OrbitalCleanup, Tardigrades
+    4 PreludeCard // cards: GalileanMining, Supplier, ResearchNetwork, FloatingTradeHub
+    -2 PreludeCard // cards: GalileanMining, FloatingTradeHub
+    -6 ProjectCard<Selecting> // cards: Decomposers, StJosephOfCupertinoMission, BreathingFilters, IoSulphurResearch, OrbitalCleanup, Tardigrades
 }
 
 // Generation 1
@@ -278,14 +50,14 @@ Nor: playCard(Ecoline) {
     3 Plant
     PROD[2 Plant]
     pay(18 MC)
-    6 ProjectCard<Hand FROM Selecting>
+    6 ProjectCard<Hand FROM Selecting> // cards: DesignedMicroorganisms, ResearchOutpost, AquiferPumping, UndergroundCity, ExtractorBalloons, Supermarkets
 }
 
 Vin: playCard(CheungShingMars) {
     44 MC VIA CheungShingMars
     PROD[3 MC]
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: FuelFactory, CarbonateProcessing, OptimalAerobraking, CloudTourism
 }
 
 Nor: playCard(AlbedoPlants) {
@@ -299,7 +71,7 @@ Nor: playCard(ProjectEden) {
     TerraformRating
     // Project Eden opens all three placement choices together.
     NormalCityTile<Tharsis_4_7>
-    2 ProjectCard VIA Tharsis_2_6
+    2 ProjectCard VIA Tharsis_2_6 // cards: SfMemorial, EcologicalZone
     Plant
     // Save 6 identifies Project Eden's three discarded cards.
     GreeneryTile<Tharsis_3_7>
@@ -307,7 +79,7 @@ Nor: playCard(ProjectEden) {
     Steel
     2 MC
     TerraformRating
-    -3 ProjectCard
+    -3 ProjectCard // cards: ExtractorBalloons, UndergroundCity, SfMemorial
 }
 
 Vin: playCard(Supplier) {
@@ -316,7 +88,7 @@ Vin: playCard(Supplier) {
 }
 Vin: playCard(ResearchNetwork) {
     PROD[MC]
-    3 ProjectCard
+    3 ProjectCard // cards: ProtectedHabitats, SisterPlanetSupport, PhysicsComplex
 }
 
 Nor: pass
@@ -353,17 +125,19 @@ Nor: WorldGovernment {
 
 // Generation 2
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 2
+    4 ProjectCard<Selecting> // cards: EquatorialMagnetizer, AerialMappers, AerosportTournament, StaticHarvesting
+    -2 ProjectCard<Selecting> // cards: EquatorialMagnetizer, AerosportTournament
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: StaticHarvesting, AerialMappers
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 2
+    4 ProjectCard<Selecting> // cards: VenusShuttles, LightningHarvest, Omnicourt, OpenCity
+    -2 ProjectCard<Selecting> // cards: LightningHarvest, OpenCity
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: Omnicourt, VenusShuttles
 }
 
 Nor: assert(=36 MC, =1 Steel, =0 Titanium, =8 Plant, =0 Energy, =6 Heat, =7 ProjectCard, =22 TerraformRating)
@@ -442,17 +216,19 @@ Vin: WorldGovernment {
 
 // Generation 3
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 3
+    4 ProjectCard<Selecting> // cards: Research, LocalShading, PublicPlans, Satellites
+    -2 ProjectCard<Selecting> // cards: PublicPlans, Satellites
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: LocalShading, Research
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 3
+    4 ProjectCard<Selecting> // cards: RoboticWorkforce, SoilEnrichment, SmallAnimals, Meltworks
+    -2 ProjectCard<Selecting> // cards: SoilEnrichment, Meltworks
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: RoboticWorkforce, SmallAnimals
 }
 
 Nor: assert(=32 MC, =0 Steel, =0 Titanium, =5 Plant, =0 Energy, =6 Heat, =8 ProjectCard, =24 TerraformRating)
@@ -528,19 +304,21 @@ Nor: WorldGovernment {
 
 // Generation 4
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -3 ProjectCard<Selecting>
+    // Generation 4
+    4 ProjectCard<Selecting> // cards: StratosphericExpedition, Comet, ResearchCoordination, AdaptationTechnology
+    -3 ProjectCard<Selecting> // cards: StratosphericExpedition, Comet, AdaptationTechnology
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: ResearchCoordination
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
+    // Generation 4
+    4 ProjectCard<Selecting> // cards: NuclearZone, MarsUniversity, SpinInducingAsteroid, Bushes
 
     // discard no research cards
     -0 ProjectCard<Selecting>
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: NuclearZone, MarsUniversity, SpinInducingAsteroid, Bushes
 }
 
 Nor: assert(=30 MC, =0 Steel, =0 Titanium, =9 Plant, =1 Energy, =6 Heat, =6 ProjectCard, =25 TerraformRating)
@@ -560,7 +338,7 @@ Vin: playCard(SpinInducingAsteroid) {
     3 MC
     3 Heat
     2 TerraformRating
-    ProjectCard
+    ProjectCard // cards: EnergyTapping
 }
 
 Nor: useAction1(AquiferPumping) {
@@ -664,17 +442,19 @@ Vin: WorldGovernment {
 
 // Generation 5
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Generation 5
+    4 ProjectCard<Selecting> // cards: RobotPollinators, InterplanetaryTrade, Plantation, Shuttles
+    -ProjectCard<Selecting> // cards: Shuttles
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: RobotPollinators, Plantation, InterplanetaryTrade
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Generation 5
+    4 ProjectCard<Selecting> // cards: Cartel, MethaneFromTitan, CloudSeeding, LuxuryFoods
+    -ProjectCard<Selecting> // cards: LuxuryFoods
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: Cartel, MethaneFromTitan, CloudSeeding
 }
 
 Nor: assert(=27 MC, =0 Steel, =0 Titanium, =6 Plant, =0 Energy, =10 Heat, =7 ProjectCard, =28 TerraformRating)
@@ -782,17 +562,19 @@ Nor: WorldGovernment {
 
 // Generation 6
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 6
+    4 ProjectCard<Selecting> // cards: IshtarMining, Greenhouses, LavaFlows, Zeppelins
+    -2 ProjectCard<Selecting> // cards: LavaFlows, Zeppelins
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: IshtarMining, Greenhouses
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Generation 6
+    4 ProjectCard<Selecting> // cards: InterstellarColonyShip, SolarLogistics, Sabotage, NaturalPreserve
+    -ProjectCard<Selecting> // cards: NaturalPreserve
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: SolarLogistics, InterstellarColonyShip, Sabotage
 }
 
 Nor: assert(=31 MC, =0 Steel, =0 Titanium, =6 Plant, =0 Energy, =2 Heat, =9 ProjectCard, =31 TerraformRating)
@@ -898,15 +680,17 @@ Vin: WorldGovernment {
 
 // Generation 7
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -4 ProjectCard<Selecting>
+    // Generation 7
+    4 ProjectCard<Selecting> // cards: ProjectInspection, VestaShipyard, VenusSoils, HermeticOrderOfMars
+    -4 ProjectCard<Selecting> // cards: ProjectInspection, VestaShipyard, VenusSoils, HermeticOrderOfMars
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 7
+    4 ProjectCard<Selecting> // cards: Thermophiles, GeneRepair, MagneticFieldGeneratorsPromo, OreProcessor
+    -2 ProjectCard<Selecting> // cards: MagneticFieldGeneratorsPromo, OreProcessor
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: GeneRepair, Thermophiles
 }
 
 Nor: assert(=38 MC, =0 Steel, =1 Titanium, =6 Plant, =0 Energy, =5 Heat, =6 ProjectCard, =35 TerraformRating)
@@ -937,7 +721,7 @@ Vin: playCard(MethaneFromTitan) {
 
 Nor: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: TitaniumMine
 }
 
 Vin: useAction1(SmallAnimals) {
@@ -991,8 +775,8 @@ Vin: action(ConvertHeatAction) {
 Vin: playCard(MarsUniversity) {
     pay(6 MC)
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: PhysicsComplex
+    ProjectCard // cards: VenusGovernor
 }
 Vin: playCard(VenusGovernor) {
     pay(4 MC)
@@ -1021,17 +805,19 @@ Nor: WorldGovernment {
 
 // Generation 8
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 8
+    4 ProjectCard<Selecting> // cards: Trees, MoholeArea, RoverConstruction, IceCapMelting
+    -2 ProjectCard<Selecting> // cards: MoholeArea, IceCapMelting
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: RoverConstruction, Trees
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 8
+    4 ProjectCard<Selecting> // cards: VenusianAnimals, TundraFarming, PowerGrid, Hospitals
+    -2 ProjectCard<Selecting> // cards: PowerGrid, Hospitals
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: TundraFarming, VenusianAnimals
 }
 
 Nor: assert(=45 MC, =0 Steel, =1 Titanium, =5 Plant, =0 Energy, =5 Heat, =8 ProjectCard, =37 TerraformRating)
@@ -1087,7 +873,7 @@ Vin: useAction1(Thermophiles) {
 
 Nor: playCard(Research) {
     pay(10 MC)
-    2 ProjectCard
+    2 ProjectCard // cards: StanfordTorus, PowerPlant
 }
 
 Vin: useAction1(SmallAnimals) {
@@ -1134,17 +920,19 @@ Vin: WorldGovernment {
 
 // Generation 9
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 9
+    4 ProjectCard<Selecting> // cards: IndenturedWorkers, GiantSolarShade, SelfReplicatingRobots, DomedCrater
+    -2 ProjectCard<Selecting> // cards: SelfReplicatingRobots, DomedCrater
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: IndenturedWorkers, GiantSolarShade
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -3 ProjectCard<Selecting>
+    // Generation 9
+    4 ProjectCard<Selecting> // cards: AtalantaPlanitiaLab, MiningArea, CrashSiteCleanup, ArtificialLake
+    -3 ProjectCard<Selecting> // cards: MiningArea, CrashSiteCleanup, ArtificialLake
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: AtalantaPlanitiaLab
 }
 
 Nor: assert(=47 MC, =0 Steel, =2 Titanium, =10 Plant, =1 Energy, =5 Heat, =7 ProjectCard, =37 TerraformRating)
@@ -1166,7 +954,7 @@ Nor: action(ConvertPlantsAction) {
     pay(7 Plant)
     GreeneryTile<Tharsis_3_1>
     OxygenStep
-    ProjectCard
+    ProjectCard // cards: DuskLaserMining
     TerraformRating
 }
 
@@ -1177,7 +965,7 @@ Vin: action(FundAwardAction) {
 
 Nor: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: HeatTrappers
 }
 
 Vin: action(ConvertHeatAction) {
@@ -1320,19 +1108,21 @@ Nor: WorldGovernment {
 // Generation 10
 // Source Floyd Continuum is represented by FakeFloydContinuum here.
 Nor: Research {
-    4 ProjectCard<Selecting>
+    // Generation 10
+    4 ProjectCard<Selecting> // cards: FakeFloydContinuum, RadSuits, DeepWellHeating, LandClaim
 
     // discard no research cards
     -0 ProjectCard<Selecting>
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: LandClaim, FakeFloydContinuum, RadSuits, DeepWellHeating
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -3 ProjectCard<Selecting>
+    // Generation 10
+    4 ProjectCard<Selecting> // cards: InventorsGuild, SpaceStation, CallistoPenalMines, ProtectedGrowth
+    -3 ProjectCard<Selecting> // cards: SpaceStation, CallistoPenalMines, ProtectedGrowth
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: InventorsGuild
 }
 
 Nor: assert(=53 MC, =0 Steel, =2 Titanium, =9 Plant, =0 Energy, =4 Heat, =7 ProjectCard, =44 TerraformRating)
@@ -1385,8 +1175,8 @@ Vin: playCard(VenusianAnimals) {
     pay(15 MC)
     Animal<VenusianAnimals>
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: CloudSeeding
+    ProjectCard // cards: Gyropolis
 }
 
 Nor: playCard(FakeFloydContinuum) {
@@ -1397,10 +1187,10 @@ Nor: playCard(FakeFloydContinuum) {
 Vin: playCard(AtalantaPlanitiaLab) {
     pay(10 MC)
     Animal<VenusianAnimals>
-    2 ProjectCard VIA AtalantaPlanitiaLab
+    2 ProjectCard VIA AtalantaPlanitiaLab // cards: WaterSplittingPlant, Algae
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: WaterSplittingPlant
+    ProjectCard // cards: NoctisCity
 }
 
 Nor: useAction1(AerialMappers) {
@@ -1481,17 +1271,19 @@ Vin: WorldGovernment {
 
 // Generation 11
 Nor: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 11
+    4 ProjectCard<Selecting> // cards: OlympusConference, GhgProducingBacteria, FloatingHabs, ColonizerTrainingCamp
+    -2 ProjectCard<Selecting> // cards: FloatingHabs, ColonizerTrainingCamp
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: GhgProducingBacteria, OlympusConference
 }
 
 Vin: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 11
+    4 ProjectCard<Selecting> // cards: IshtarExpedition, AdvancedAlloys, BlackPolarDust, Advertising
+    -2 ProjectCard<Selecting> // cards: BlackPolarDust, Advertising
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: IshtarExpedition, AdvancedAlloys
 }
 
 Nor: assert(=64 MC, =0 Steel, =4 Titanium, =14 Plant, =1 Energy, =4 Heat, =5 ProjectCard, =45 TerraformRating)
@@ -1503,7 +1295,7 @@ Nor: assert(=11 Generation, =16 TemperatureStep, =14 OxygenStep, =9 OceanTile, =
 // Database save 417: immediately after both Research purchases in generation 11.
 Nor: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: WeatherBalloons
 }
 Nor: playCard(OlympusConference) {
     pay(9 MC)
@@ -1518,12 +1310,12 @@ Vin: action(ConvertHeatAction) {
 Vin: playCard(IshtarExpedition) {
     pay(6 MC)
     3 Titanium
-    2 SearchForCard<TagFilter<Class<VenusTag>>>
+    2 SearchForCard<TagFilter<Class<VenusTag>>> // cards: FreyjaBiodomes, GhgImportFromVenus
 }
 
 Nor: playCard(GhgProducingBacteria) {
     pay(7 MC)
-    ProjectCard FROM Science<OlympusConference>
+    ProjectCard FROM Science<OlympusConference> // cards: MoholeLake
 }
 Nor: playCard(MoholeLake) {
     pay(30 MC)
@@ -1559,7 +1351,7 @@ Vin: useAction1(Thermophiles) {
 Nor: playCard(WeatherBalloons) {
     pay(10 MC)
     Science<OlympusConference>
-    ProjectCard
+    ProjectCard // cards: GiantIceAsteroid
 }
 
 Vin: useAction1(CloudTourism) {
@@ -1581,7 +1373,7 @@ Nor: action(ConvertPlantsAction) {
 }
 
 Vin: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: GhgImportFromVenus
 }
 
 Nor: useAction2(LocalShading) {
@@ -1605,7 +1397,7 @@ Vin: playCard(InterstellarColonyShip) {
     pay(7 Titanium, 1 MC)
     3 MC
     3 Heat
-    ProjectCard
+    ProjectCard // cards: RestrictedArea
 }
 
 Nor: useAction1(WeatherBalloons) {
@@ -1635,19 +1427,19 @@ Vin: playCard(NoctisCity) {
 }
 
 Nor: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: GiantIceAsteroid
 }
 
 Vin: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: Gyropolis
 }
 
 Nor: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: HeatTrappers
 }
 
 Vin: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: AdvancedAlloys
 }
 
 Nor: useAction1(MoholeLake) {
@@ -1661,17 +1453,17 @@ Vin: playCard(RestrictedArea) {
     Plant
     4 MC
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: TundraFarming
+    ProjectCard // cards: CorporateStronghold
 }
 
 Nor: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: TitaniumMine
 }
 
 Vin: useAction1(RestrictedArea) {
     pay(2 MC)
-    ProjectCard
+    ProjectCard // cards: MagneticFieldDome
 }
 
 Nor: pass
@@ -1681,11 +1473,11 @@ Vin: playCard(GeneRepair) {
     PROD[2 MC]
     Animal<VenusianAnimals>
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: MagneticFieldDome
+    ProjectCard // cards: Teslaract
 }
 Vin: useStandardProject(SellPatentsProject) {
-    3 MC FROM ProjectCard
+    3 MC FROM ProjectCard // cards: InventorsGuild, CorporateStronghold, Teslaract
 }
 Vin: pass
 

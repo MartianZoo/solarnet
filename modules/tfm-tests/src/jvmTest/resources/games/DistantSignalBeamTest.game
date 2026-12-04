@@ -1,3 +1,4 @@
+// track-cards: Hand, Selecting
 // Replay: DistantSignalBeamTest
 // Kotlin scenario: test/jvm/dev/martianzoo/tfm/tests/replays/DistantSignalBeamTest.kt
 // Comments retain the source replay's evidence, corrections, and uncertainties.
@@ -19,82 +20,27 @@ Config {
 GlobalEventDeck {
 }
 
-Cards {
+Pink: Setup {
+    20 TerraformRating
     // Source save 0: the third corporation offers were PolderTECH Dutch for Pink and
     // Point Luna for Purple.
     // Source setup saves and saves 41-42, 73-74 identify these modeled offers.
-    +CorporationCard<Pink, Hand>: Vitor, MorningStarInc
-    -CorporationCard<Pink, Hand>: Vitor
-    -CorporationCard<Pink, Hand>: MorningStarInc
-    +ProjectCard<Pink, Selecting>: HousePrinting, CloudSeeding, MicroMills, Pets, LagrangeObservatory, GhgImportFromVenus, IoSulphurResearch, Insects, EcologyResearch, SecurityFleet
-    +ProjectCard<Pink, Selecting>: GeothermalPower, HeatTrappers, PhobosSpaceHaven, DirectedHeatUsage
-    +ProjectCard<Pink, Selecting>: TerraformingContract, ElectroCatapult, UndergroundCity, Shuttles
-    +PreludeCard<Pink, Hand>: PolarIndustries, AtmosphericEnhancers, Loan, PowerGeneration
-    -PreludeCard<Pink, Hand>: Loan, PowerGeneration
-    -PreludeCard<Pink, Hand>: AtmosphericEnhancers
-    -PreludeCard<Pink, Hand>: PolarIndustries
-    -ProjectCard<Pink, Selecting>: Insects, EcologyResearch, SecurityFleet
-    -ProjectCard<Pink, Selecting>: HousePrinting, CloudSeeding, MicroMills, Pets, LagrangeObservatory, GhgImportFromVenus, IoSulphurResearch
-    -ProjectCard<Pink, Selecting>: GeothermalPower, PhobosSpaceHaven, DirectedHeatUsage
-    -ProjectCard<Pink, Selecting>: HeatTrappers
-    -ProjectCard<Pink, Selecting>: ElectroCatapult, UndergroundCity, Shuttles
-    -ProjectCard<Pink, Selecting>: TerraformingContract
-    +CorporationCard<Purple, Hand>: Aridor, Ecoline
-    -CorporationCard<Purple, Hand>: Ecoline
-    -CorporationCard<Purple, Hand>: Aridor
-    +ProjectCard<Purple, Selecting>: RotatorImpacts, PowerSupplyConsortium, Tardigrades, InterplanetaryTrade, Casinos, AdaptationTechnology, FusionPower, BreathingFilters, PeroxidePower, NeutralizerFactory
-    +ProjectCard<Purple, Selecting>: Omnicourt, SolarReflectors, SoilFactory, BactoviralResearch
-    +ProjectCard<Purple, Selecting>: RedSpotObservatory, MiningColony, OutdoorSports, SoilEnrichment
-    +PreludeCard<Purple, Hand>: BiosphereSupport, FocusedOrganization, ProjectEden, AlliedBank
-    -PreludeCard<Purple, Hand>: BiosphereSupport, FocusedOrganization
-    -PreludeCard<Purple, Hand>: ProjectEden
-    -PreludeCard<Purple, Hand>: AlliedBank
-    +ProjectCard<Pink, Hand>: HousePrinting, CloudSeeding, MicroMills, Pets, LagrangeObservatory, GhgImportFromVenus, IoSulphurResearch
-    +ProjectCard<Pink, Hand>: TitanShuttles, AtmoCollectors
-    +ProjectCard<Pink, Hand>: Cartel
-    +ProjectCard<Pink, Hand>: VenusSoils, SulphurEatingBacteria, StratosphericExpedition
-    +ProjectCard<Pink, Hand>: HeatTrappers
-    +ProjectCard<Pink, Hand>: StaticHarvesting
-    +ProjectCard<Pink, Hand>: TerraformingContract
-    +ProjectCard<Purple, Hand>: RotatorImpacts, PowerSupplyConsortium, Tardigrades, InterplanetaryTrade, Casinos, AdaptationTechnology, FusionPower, BreathingFilters, PeroxidePower, NeutralizerFactory
-    +ProjectCard<Purple, Hand>: Omnicourt, BactoviralResearch, SolarReflectors
-    +ProjectCard<Purple, Hand>: LocalShading
-    +ProjectCard<Purple, Hand>: MiningColony
-    -ProjectCard<Purple, Selecting>: RotatorImpacts, PowerSupplyConsortium, Tardigrades, InterplanetaryTrade, Casinos, AdaptationTechnology, FusionPower, BreathingFilters, PeroxidePower, NeutralizerFactory
-    -ProjectCard<Purple, Selecting>: SoilFactory
-    -ProjectCard<Purple, Selecting>: Omnicourt, BactoviralResearch, SolarReflectors
-    -ProjectCard<Purple, Selecting>: RedSpotObservatory, OutdoorSports, SoilEnrichment
-    -ProjectCard<Purple, Selecting>: MiningColony
-    -ProjectCard<Purple, Hand>: PowerSupplyConsortium, AdaptationTechnology, BreathingFilters
-    -ProjectCard<Purple, Hand>: PeroxidePower
-    -ProjectCard<Purple, Hand>: Casinos
-    -ProjectCard<Purple, Hand>: Tardigrades
-    -ProjectCard<Purple, Hand>: RotatorImpacts
-    -ProjectCard<Purple, Hand>: BactoviralResearch
-    -ProjectCard<Purple, Hand>: LocalShading
-    -ProjectCard<Purple, Hand>: InterplanetaryTrade
-    -ProjectCard<Pink, Hand>: TitanShuttles
-    -ProjectCard<Pink, Hand>: SulphurEatingBacteria
-    -ProjectCard<Pink, Hand>: LagrangeObservatory
-    -ProjectCard<Pink, Hand>: HousePrinting
-    -ProjectCard<Pink, Hand>: StaticHarvesting
-    -ProjectCard<Pink, Hand>: MicroMills
-}
-
-Pink: Setup {
-    20 TerraformRating
-    CorporationCard
-    10 ProjectCard<Selecting> VIA Pink
-    2 PreludeCard
-    -3 ProjectCard<Selecting>
+    2 CorporationCard // cards: Vitor, MorningStarInc
+    -CorporationCard // cards: Vitor
+    10 ProjectCard<Selecting> VIA Pink // cards: HousePrinting, CloudSeeding, MicroMills, Pets, LagrangeObservatory, GhgImportFromVenus, IoSulphurResearch, Insects, EcologyResearch, SecurityFleet
+    4 PreludeCard // cards: PolarIndustries, AtmosphericEnhancers, Loan, PowerGeneration
+    -2 PreludeCard // cards: Loan, PowerGeneration
+    -3 ProjectCard<Selecting> // cards: Insects, EcologyResearch, SecurityFleet
 }
 
 Purple: Setup {
     20 TerraformRating
     // Keep all ten starting project cards.
-    CorporationCard
-    10 ProjectCard<Selecting> VIA Purple
-    2 PreludeCard
+    2 CorporationCard // cards: Aridor, Ecoline
+    -CorporationCard // cards: Ecoline
+    10 ProjectCard<Selecting> VIA Purple // cards: RotatorImpacts, PowerSupplyConsortium, Tardigrades, InterplanetaryTrade, Casinos, AdaptationTechnology, FusionPower, BreathingFilters, PeroxidePower, NeutralizerFactory
+    4 PreludeCard // cards: BiosphereSupport, FocusedOrganization, ProjectEden, AlliedBank
+    -2 PreludeCard // cards: BiosphereSupport, FocusedOrganization
     -0 ProjectCard<Selecting>
 }
 
@@ -102,29 +48,29 @@ Purple: Setup {
 Pink: playCard(MorningStarInc) {
     50 MC VIA MorningStarInc
     pay(21 MC)
-    7 ProjectCard<Hand FROM Selecting>
+    7 ProjectCard<Hand FROM Selecting> // cards: HousePrinting, CloudSeeding, MicroMills, Pets, LagrangeObservatory, GhgImportFromVenus, IoSulphurResearch
 }
 
 Purple: playCard(Aridor) {
     40 MC VIA Aridor
     pay(30 MC)
-    10 ProjectCard<Hand FROM Selecting>
+    10 ProjectCard<Hand FROM Selecting> // cards: RotatorImpacts, PowerSupplyConsortium, Tardigrades, InterplanetaryTrade, Casinos, AdaptationTechnology, FusionPower, BreathingFilters, PeroxidePower, NeutralizerFactory
 }
 
 Pink: playCard(AtmosphericEnhancers) {
     VenusStep*, VenusStep*
     2 TerraformRating
-    2 SearchForCard<ReferenceFilter<Class<Floater>>>
+    2 SearchForCard<ReferenceFilter<Class<Floater>>> // cards: TitanShuttles, AtmoCollectors
 }
 Pink: playCard(PolarIndustries) {
     OceanTile<Hellas_5_6>
     TerraformRating
     PROD[2 Heat]
-    ProjectCard
+    ProjectCard // cards: Cartel
 }
 
 Purple: playCard(ProjectEden) {
-    -3 ProjectCard
+    -3 ProjectCard // cards: PowerSupplyConsortium, AdaptationTechnology, BreathingFilters
     PROD[2 MC]
     OceanTile<Hellas_4_6>
     GreeneryTile<Hellas_4_5>
@@ -146,7 +92,7 @@ Purple: playCard(AlliedBank) {
 
 // Database save 5: Allied Bank introduced Purple's first Earth tag.
 Pink: doRequiredActions {
-    3 SearchForCard<TagFilter<Class<VenusTag>>>
+    3 SearchForCard<TagFilter<Class<VenusTag>>> // cards: VenusSoils, SulphurEatingBacteria, StratosphericExpedition
 }
 Pink: playCard(TitanShuttles) {
     pay(23 MC)
@@ -216,17 +162,17 @@ Pink: WorldGovernment {
 
 // Generation 2
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -3 ProjectCard<Selecting>
+    4 ProjectCard<Selecting> // cards: GeothermalPower, HeatTrappers, PhobosSpaceHaven, DirectedHeatUsage
+    -3 ProjectCard<Selecting> // cards: GeothermalPower, PhobosSpaceHaven, DirectedHeatUsage
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: HeatTrappers
 }
 
 Purple: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    4 ProjectCard<Selecting> // cards: Omnicourt, SolarReflectors, SoilFactory, BactoviralResearch
+    -ProjectCard<Selecting> // cards: SoilFactory
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: Omnicourt, BactoviralResearch, SolarReflectors
 }
 
 Pink: assert(=20 MC, =0 Steel, =0 Titanium, =0 Plant, =0 Energy, =2 Heat)
@@ -249,12 +195,12 @@ Pink: useAction2(TitanShuttles) {
 }
 Pink: playCard(LagrangeObservatory) {
     pay(2 Titanium, 3 MC)
-    ProjectCard
+    ProjectCard // cards: StaticHarvesting
 }
 
 Purple: playCard(BactoviralResearch) {
     pay(10 MC)
-    ProjectCard
+    ProjectCard // cards: LocalShading
     Microbe<Tardigrades>
     PROD[MC]
 }
@@ -318,17 +264,17 @@ Purple: WorldGovernment {
 
 // Generation 3
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -3 ProjectCard<Selecting>
+    4 ProjectCard<Selecting> // cards: TerraformingContract, ElectroCatapult, UndergroundCity, Shuttles
+    -3 ProjectCard<Selecting> // cards: ElectroCatapult, UndergroundCity, Shuttles
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: TerraformingContract
 }
 
 Purple: Research {
-    4 ProjectCard<Selecting>
-    -3 ProjectCard<Selecting>
+    4 ProjectCard<Selecting> // cards: RedSpotObservatory, MiningColony, OutdoorSports, SoilEnrichment
+    -3 ProjectCard<Selecting> // cards: RedSpotObservatory, OutdoorSports, SoilEnrichment
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: MiningColony
 }
 
 Pink: assert(=21 MC, =1 Steel, =0 Titanium, =0 Plant, =1 Energy, =5 Heat)

@@ -1,3 +1,4 @@
+// track-cards: Hand, Selecting
 // Replay: ActiveProtonFlowTest
 // Kotlin scenario: test/jvm/dev/martianzoo/tfm/tests/replays/ActiveProtonFlowTest.kt
 // Comments retain the source replay's evidence, corrections, and uncertainties.
@@ -16,39 +17,6 @@ Config {
 GlobalEventDeck {
 }
 
-Cards {
-    // Source save 0 and saves 27-28 identify these modeled setup and Research offers.
-    +CorporationCard<ER, Hand>: ThorGate, MiningGuild
-    +ProjectCard<ER, Selecting>: ArcticAlgae, ReleaseOfInertGases, Flooding, LavaFlows, RadChemFactory, PowerPlant, RegolithEaters, Greenhouses, AsteroidMining, CupolaCity
-    +ProjectCard<ER, Selecting>: BlackPolarDust, NitrophilicMoss, HeatTrappers, Farming
-    -CorporationCard<ER, Hand>: ThorGate
-    -CorporationCard<ER, Hand>: MiningGuild
-    -ProjectCard<ER, Selecting>: ReleaseOfInertGases, RadChemFactory, RegolithEaters, Greenhouses, AsteroidMining
-    -ProjectCard<ER, Selecting>: PowerPlant, Flooding, ArcticAlgae, LavaFlows, CupolaCity
-    -ProjectCard<ER, Selecting>: Farming
-    -ProjectCard<ER, Selecting>: HeatTrappers, NitrophilicMoss, BlackPolarDust
-    +BeginnerCard<KB, Hand>: BeginnerCorporation1
-    +ProjectCard<KB, Selecting>: GreatDam, GeothermalPower, IceCapMelting, OptimalAerobraking, Predators, NuclearPower, EquatorialMagnetizer, ConvoyFromEuropa, SpaceMirrors, PermafrostExtraction
-    +ProjectCard<KB, Selecting>: ImmigrantCity, MagneticFieldGenerators, Ants, LargeConvoy
-    -BeginnerCard<KB, Hand>: BeginnerCorporation1
-    +ProjectCard<KB, Hand>: GreatDam, GeothermalPower, IceCapMelting, OptimalAerobraking, Predators, NuclearPower, EquatorialMagnetizer, ConvoyFromEuropa, SpaceMirrors, PermafrostExtraction
-    +ProjectCard<KB, Hand>: OreProcessor
-    +ProjectCard<KB, Hand>: ImportedHydrogen, ResearchOutpost
-    +ProjectCard<KB, Hand>: MagneticFieldGenerators, ImmigrantCity
-    -ProjectCard<KB, Selecting>: GreatDam, GeothermalPower, IceCapMelting, OptimalAerobraking, Predators, NuclearPower, EquatorialMagnetizer, ConvoyFromEuropa, SpaceMirrors, PermafrostExtraction
-    -ProjectCard<KB, Selecting>: Ants, LargeConvoy
-    -ProjectCard<KB, Selecting>: MagneticFieldGenerators, ImmigrantCity
-    +ProjectCard<ER, Hand>: PowerPlant, Flooding, ArcticAlgae, LavaFlows, CupolaCity
-    +ProjectCard<ER, Hand>: HeatTrappers, NitrophilicMoss, BlackPolarDust
-    -ProjectCard<KB, Hand>: SpaceMirrors
-    -ProjectCard<KB, Hand>: OptimalAerobraking
-    -ProjectCard<KB, Hand>: ConvoyFromEuropa
-    -ProjectCard<KB, Hand>: GeothermalPower
-    -ProjectCard<ER, Hand>: ArcticAlgae
-    -ProjectCard<ER, Hand>: PowerPlant
-    -ProjectCard<ER, Hand>: BlackPolarDust
-}
-
 ER: Setup {
     StandardOption
     20 TerraformRating
@@ -60,21 +28,22 @@ KB: Setup {
 }
 
 ER: Setup {
-    2 CorporationCard
-    10 ProjectCard<Selecting> VIA ER
-    -CorporationCard
-    -5 ProjectCard<Selecting>
+    // Source save 0 and saves 27-28 identify these modeled setup and Research offers.
+    2 CorporationCard // cards: ThorGate, MiningGuild
+    10 ProjectCard<Selecting> VIA ER // cards: ArcticAlgae, ReleaseOfInertGases, Flooding, LavaFlows, RadChemFactory, PowerPlant, RegolithEaters, Greenhouses, AsteroidMining, CupolaCity
+    -CorporationCard // cards: ThorGate
+    -5 ProjectCard<Selecting> // cards: ReleaseOfInertGases, RadChemFactory, RegolithEaters, Greenhouses, AsteroidMining
 }
 
 KB: Setup {
-    BeginnerCard
-    10 ProjectCard<Selecting>
+    BeginnerCard // cards: BeginnerCorporation1
+    10 ProjectCard<Selecting> // cards: GreatDam, GeothermalPower, IceCapMelting, OptimalAerobraking, Predators, NuclearPower, EquatorialMagnetizer, ConvoyFromEuropa, SpaceMirrors, PermafrostExtraction
 }
 
 // Generation 1
 KB: playCard(BeginnerCorporation1) {
     42 MC
-    10 ProjectCard<Hand FROM Selecting>
+    10 ProjectCard<Hand FROM Selecting> // cards: GreatDam, GeothermalPower, IceCapMelting, OptimalAerobraking, Predators, NuclearPower, EquatorialMagnetizer, ConvoyFromEuropa, SpaceMirrors, PermafrostExtraction
 }
 
 ER: playCard(MiningGuild) {
@@ -82,7 +51,7 @@ ER: playCard(MiningGuild) {
     5 Steel
     PROD[Steel]
     pay(15 MC)
-    5 ProjectCard<Hand FROM Selecting>
+    5 ProjectCard<Hand FROM Selecting> // cards: PowerPlant, Flooding, ArcticAlgae, LavaFlows, CupolaCity
 }
 
 KB: playCard(SpaceMirrors) {
@@ -99,13 +68,13 @@ KB: playCard(OptimalAerobraking) {
 }
 KB: playCard(ConvoyFromEuropa) {
     pay(15 MC)
-    ProjectCard
+    ProjectCard // cards: OreProcessor
     3 MC
     3 Heat
     OceanTile<Tharsis_2_6>
     TerraformRating
     ER: 2 Plant
-    2 ProjectCard
+    2 ProjectCard // cards: ImportedHydrogen, ResearchOutpost
 }
 
 // no mc paid
@@ -147,17 +116,17 @@ ER: Production {
 }
 
 ER: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    4 ProjectCard<Selecting> // cards: BlackPolarDust, NitrophilicMoss, HeatTrappers, Farming
+    -ProjectCard<Selecting> // cards: Farming
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: HeatTrappers, NitrophilicMoss, BlackPolarDust
 }
 
 KB: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    4 ProjectCard<Selecting> // cards: ImmigrantCity, MagneticFieldGenerators, Ants, LargeConvoy
+    -2 ProjectCard<Selecting> // cards: Ants, LargeConvoy
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: MagneticFieldGenerators, ImmigrantCity
 }
 
 // Database save 28: immediately after both generation 2 Research purchases.

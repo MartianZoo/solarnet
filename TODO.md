@@ -53,6 +53,8 @@ imports and fresh export/re-import. See [archive verification](docs/agents/EXPOR
 
 - Low priority: consider optional exporter-generated assertion stanzas at generation breaks.
   Define the observations and exact checkpoint first; preserve reviewed assertions in authored files.
+- Preserve the selected card-tracking mode before its first named movement, including Selecting
+  tracking before its first named Selecting offer. Export currently infers modes from card notes.
 - Pursue the [arithmetic inventory direction](docs/agents/EXPORT.md#arithmetic-inventory-direction):
   move all six ruling bonuses to explicit player tasks, preserving Reds' eligibility before chairman
   TR; also audit annual TR loss, chairman TR, immediate delegate changes, and constructed card tags.

@@ -1,3 +1,4 @@
+// track-cards: Hand, Selecting
 // Replay: StinaGameTest
 // Kotlin scenario: test/jvm/dev/martianzoo/tfm/tests/replays/StinaGameTest.kt
 // Comments retain the source replay's evidence, corrections, and uncertainties.
@@ -16,73 +17,17 @@ SetupRules {
     CLASS SoloTileLocations : PlaceNeutralTiles<Elysium_5_6, Elysium_5_5, Elysium_7_7, Elysium_7_6>
 }
 
-Cards {
-    // Test inference: the source names only the selected cards. CrediCor, Allied Bank, and
-    // Business Empire are invented identities for the three rejected setup cards, not source facts.
-    // Test assignments: the source does not name the Invention Contest or Business Contacts
-    // rejects. These four late-game cards do not help terraform the planet in generation 1.
-    +CorporationCard<Me, Hand>: SaturnSystems, CrediCor
-    -CorporationCard<Me, Hand>: CrediCor
-    -CorporationCard<Me, Hand>: SaturnSystems
-    +ProjectCard<Me, Selecting>: EarthOffice, MediaGroup, InvestmentLoan, IndenturedWorkers, EarthCatapult, HiredRaiders, OlympusConference, AdvancedAlloys, MineralDeposit, ResearchOutpost
-    // Invention Contest
-    +ProjectCard<Me, Selecting>: MassConverter, SecurityFleet, Penguins
-    // Business Contacts
-    +ProjectCard<Me, Selecting>: TowingAComet, AdaptationTechnology, Herbivores, Predators
-    +PreludeCard<Me, Hand>: Biolab, AcquiredSpaceAgency, AlliedBank, BusinessEmpire
-    -PreludeCard<Me, Hand>: AlliedBank, BusinessEmpire
-    -PreludeCard<Me, Hand>: Biolab
-    -PreludeCard<Me, Hand>: AcquiredSpaceAgency
-    +ProjectCard<Me, Hand>: EarthOffice, MediaGroup, InvestmentLoan, IndenturedWorkers, EarthCatapult, HiredRaiders, OlympusConference, AdvancedAlloys, MineralDeposit, ResearchOutpost
-    +ProjectCard<Me, Hand>: InventionContest, BusinessContacts, QuantumExtractor
-    +ProjectCard<Me, Hand>: SpaceStation, OptimalAerobraking
-    +ProjectCard<Me, Hand>: TechnologyDemonstration
-    +ProjectCard<Me, Hand>: ImportOfAdvancedGhg
-    +ProjectCard<Me, Hand>: ImportedGhg
-    +ProjectCard<Me, Hand>: MassConverter
-    +ProjectCard<Me, Hand>: TowingAComet, AdaptationTechnology
-    +ProjectCard<Me, Hand>: SpecialDesign, Shuttles
-    +ProjectCard<Me, Hand>: LagrangeObservatory
-    +ProjectCard<Me, Hand>: ConvoyFromEuropa
-    -ProjectCard<Me, Selecting>: EarthOffice, MediaGroup, InvestmentLoan, IndenturedWorkers, EarthCatapult, HiredRaiders, OlympusConference, AdvancedAlloys, MineralDeposit, ResearchOutpost
-    -ProjectCard<Me, Selecting>: MassConverter
-    -ProjectCard<Me, Selecting>: SecurityFleet
-    -ProjectCard<Me, Selecting>: Penguins
-    -ProjectCard<Me, Selecting>: TowingAComet, AdaptationTechnology
-    -ProjectCard<Me, Selecting>: Herbivores
-    -ProjectCard<Me, Selecting>: Predators
-    -ProjectCard<Me, Hand>: EarthOffice
-    -ProjectCard<Me, Hand>: MediaGroup
-    -ProjectCard<Me, Hand>: InvestmentLoan
-    -ProjectCard<Me, Hand>: IndenturedWorkers
-    -ProjectCard<Me, Hand>: EarthCatapult
-    -ProjectCard<Me, Hand>: HiredRaiders
-    -ProjectCard<Me, Hand>: OlympusConference
-    -ProjectCard<Me, Hand>: AdvancedAlloys
-    -ProjectCard<Me, Hand>: MineralDeposit
-    -ProjectCard<Me, Hand>: ResearchOutpost
-    -ProjectCard<Me, Hand>: InventionContest
-    -ProjectCard<Me, Hand>: BusinessContacts
-    -ProjectCard<Me, Hand>: QuantumExtractor
-    -ProjectCard<Me, Hand>: SpaceStation
-    -ProjectCard<Me, Hand>: OptimalAerobraking
-    -ProjectCard<Me, Hand>: TechnologyDemonstration
-    -ProjectCard<Me, Hand>: ImportOfAdvancedGhg
-    -ProjectCard<Me, Hand>: ImportedGhg
-    -ProjectCard<Me, Hand>: MassConverter
-    -ProjectCard<Me, Hand>: TowingAComet
-    -ProjectCard<Me, Hand>: AdaptationTechnology
-    -ProjectCard<Me, Hand>: SpecialDesign
-    -ProjectCard<Me, Hand>: Shuttles
-}
-
 // Test inference: unnamed draws are assigned in the order the cards are later played.
 // keep all ten project cards
 Me: Setup {
     14 TerraformRating
-    CorporationCard
-    10 ProjectCard<Selecting> VIA Me
-    2 PreludeCard
+    // Test inference: the source names only the selected cards. CrediCor, Allied Bank, and
+    // Business Empire are invented identities for the three rejected setup cards, not source facts.
+    2 CorporationCard // cards: SaturnSystems, CrediCor
+    -CorporationCard // cards: CrediCor
+    10 ProjectCard<Selecting> VIA Me // cards: EarthOffice, MediaGroup, InvestmentLoan, IndenturedWorkers, EarthCatapult, HiredRaiders, OlympusConference, AdvancedAlloys, MineralDeposit, ResearchOutpost
+    4 PreludeCard // cards: Biolab, AcquiredSpaceAgency, AlliedBank, BusinessEmpire
+    -2 PreludeCard // cards: AlliedBank, BusinessEmpire
     -0 ProjectCard<Selecting>
 }
 
@@ -91,16 +36,16 @@ Me: playCard(SaturnSystems) {
     PROD[Titanium]
     PROD[MC]
     pay(30 MC)
-    10 ProjectCard<Hand FROM Selecting>
+    10 ProjectCard<Hand FROM Selecting> // cards: EarthOffice, MediaGroup, InvestmentLoan, IndenturedWorkers, EarthCatapult, HiredRaiders, OlympusConference, AdvancedAlloys, MineralDeposit, ResearchOutpost
 }
 
 Me: playCard(Biolab) {
     PROD[Plant]
-    3 ProjectCard
+    3 ProjectCard // cards: InventionContest, BusinessContacts, QuantumExtractor
 }
 Me: playCard(AcquiredSpaceAgency) {
     6 Titanium
-    2 SearchForCard<TagFilter<Class<SpaceTag>>>
+    2 SearchForCard<TagFilter<Class<SpaceTag>>> // cards: SpaceStation, OptimalAerobraking
 }
 
 Me: playCard(EarthOffice) {
@@ -130,7 +75,7 @@ Me: playCard(OlympusConference) {
 }
 Me: playCard(AdvancedAlloys) {
     pay(7 MC)
-    ProjectCard FROM Science<OlympusConference>
+    ProjectCard FROM Science<OlympusConference> // cards: TechnologyDemonstration
 }
 Me: playCard(MineralDeposit) {
     pay(3 MC)
@@ -141,18 +86,22 @@ Me: playCard(ResearchOutpost) {
     pay(5 Steel, 1 MC)
     NormalCityTile<Elysium_9_7>
     Science<OlympusConference>
-    ProjectCard
+    ProjectCard // cards: ImportOfAdvancedGhg
 }
 Me: playCard(InventionContest) {
-    ProjectCard FROM Science<OlympusConference> VIA OlympusConference
-    3 ProjectCard<Selecting>
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard FROM Science<OlympusConference> VIA OlympusConference // cards: ImportedGhg
+    // Test assignments: the source does not name the Invention Contest or Business Contacts
+    // rejects. These four late-game cards do not help terraform the planet in generation 1.
+    // Invention Contest
+    3 ProjectCard<Selecting> // cards: MassConverter, SecurityFleet, Penguins
+    ProjectCard<Hand FROM Selecting> // cards: MassConverter
     3 MC
 }
 Me: playCard(BusinessContacts) {
     pay(1 MC)
-    4 ProjectCard<Selecting>
-    2 ProjectCard<Hand FROM Selecting>
+    // Business Contacts
+    4 ProjectCard<Selecting> // cards: TowingAComet, AdaptationTechnology, Herbivores, Predators
+    2 ProjectCard<Hand FROM Selecting> // cards: TowingAComet, AdaptationTechnology
     3 MC
 }
 Me: playCard(QuantumExtractor) {
@@ -169,8 +118,8 @@ Me: playCard(OptimalAerobraking) {
 // draws twice with Olympus Conference. Convoy from Europa costs 3 M€, rebates 6 M€, draws a
 // replacement card, and places an ocean.
 Me: playCard(TechnologyDemonstration) {
-    2 ProjectCard VIA TechnologyDemonstration
-    ProjectCard FROM Science<OlympusConference>
+    2 ProjectCard VIA TechnologyDemonstration // cards: SpecialDesign, Shuttles
+    ProjectCard FROM Science<OlympusConference> // cards: LagrangeObservatory
     6 MC
     3 Heat
 }
@@ -206,7 +155,7 @@ Me: playCard(AdaptationTechnology) {
 }
 Me: playCard(SpecialDesign) {
     pay(1 MC)
-    ProjectCard FROM Science<OlympusConference>
+    ProjectCard FROM Science<OlympusConference> // cards: ConvoyFromEuropa
     3 MC
     SpecialDesign_NextCardEffect
 }

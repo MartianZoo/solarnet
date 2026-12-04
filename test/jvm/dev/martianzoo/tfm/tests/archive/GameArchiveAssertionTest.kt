@@ -15,12 +15,8 @@ internal class GameArchiveAssertionTest {
   private val source
     get() = requireNotNull(javaClass.getResource("/games/ActiveProtonFlowTest.game")).readText()
 
-  // A truncated scenario cannot retain the complete game's card-movement ledger.
-  private val untrackedSource
-    get() = source.replace(Regex("""(?ms)^Cards \{\n.*?^}\n"""), "")
-
   private val beforeResearchChecks
-    get() = untrackedSource.substringBefore("// Database save 28:")
+    get() = source.substringBefore("// Database save 28:")
 
   @Test
   fun importsAScenarioWhoseStateChecksAreWrittenInTheFile() {
@@ -29,7 +25,7 @@ internal class GameArchiveAssertionTest {
 
   @Test
   fun assertionsPreserveProductionTasksAndHistoryEvenWithAutomaticExecutionConfigured() {
-    val importer = GameArchiveImporter(untrackedSource.substringBefore("KB: Production"))
+    val importer = GameArchiveImporter(source.substringBefore("KB: Production"))
     importer.run()
     val agents = Agents(importer.agents.world, TfmRoutines.registered) { EAGER }
     val player = agents[agents.world.actors.filterIsInstance<Player>().first()]

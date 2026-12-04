@@ -1,3 +1,4 @@
+// track-cards: Hand
 // Replay: BinaryVectorStreamTest
 // Kotlin scenario: test/jvm/dev/martianzoo/tfm/tests/replays/BinaryVectorStreamTest.kt
 // Comments retain the source replay's evidence, corrections, and uncertainties.
@@ -34,108 +35,13 @@ SetupRules {
     CLASS SoloTileLocations : PlaceNeutralTiles<Amazonis_02_05, Amazonis_01_04, Amazonis_10_11, Amazonis_10_10>
 }
 
-Cards {
-    +CorporationCard<Pink, Hand>: InterplanetaryCinematics, LakefrontResorts, PointLuna
-    -CorporationCard<Pink, Hand>: InterplanetaryCinematics, PointLuna
-    -CorporationCard<Pink, Hand>: LakefrontResorts
-    +PreludeCard<Pink, Hand>: SelfSufficientSettlement, HighCircles, SpaceLanes, GreatAquifer
-    -PreludeCard<Pink, Hand>: SelfSufficientSettlement, SpaceLanes
-    -PreludeCard<Pink, Hand>: HighCircles
-    -PreludeCard<Pink, Hand>: GreatAquifer
-    +ProjectCard<Pink, Hand>: OptimalAerobraking, SponsoredAcademies, EnergyTapping, AerobrakedAmmoniaAsteroid, SubterraneanReservoir
-    +ProjectCard<Pink, Hand>: EventAnalysts
-    +ProjectCard<Pink, Hand>: CorporateStronghold, EnergySaving
-    +ProjectCard<Pink, Hand>: AerialMappers, TowingAComet
-    +ProjectCard<Pink, Hand>: RedShips
-    +ProjectCard<Pink, Hand>: SymbioticFungus
-    +ProjectCard<Pink, Hand>: RotatorImpacts, AstraMechanica, Archaebacteria
-    +ProjectCard<Pink, Hand>: SupportedResearch, NitriteReducingBacteria, SpinInducingAsteroid
-    +ProjectCard<Pink, Hand>: FrontierTown
-    +ProjectCard<Pink, Hand>: StratosphericBirds, HydrogenToVenus
-    +ProjectCard<Pink, Hand>: IshtarMining, TitaniumMine, CommercialDistrict, EarthCatapult
-    +ProjectCard<Pink, Hand>: GhgProducingBacteria, MirandaResort
-    +ProjectCard<Pink, Hand>: WgProject
-    +ProjectCard<Pink, Hand>: WeatherBalloons
-    +ProjectCard<Pink, Hand>: Psychrophiles, Worms
-    +ProjectCard<Pink, Hand>: WaterImportFromEuropa
-    +ProjectCard<Pink, Hand>: TowingAComet
-    +ProjectCard<Pink, Hand>: AerobrakedAmmoniaAsteroid
-    +ProjectCard<Pink, Hand>: Recruitment, SpaceMirrors, RadChemFactory, ImportedNitrogen
-    +ProjectCard<Pink, Hand>: Heather
-    +ProjectCard<Pink, Hand>: EarthOffice
-    +ProjectCard<Pink, Hand>: Flooding
-    +ProjectCard<Pink, Hand>: Supermarkets, LunaMetropolis, InterplanetaryTrade
-    +ProjectCard<Pink, Hand>: VenusShuttles, ConvoyFromEuropa
-    +ProjectCard<Pink, Hand>: SearchForLife
-    +ProjectCard<Pink, Hand>: MediaArchives, InventorsGuild, AirScrappingExpedition
-    +ProjectCard<Pink, Hand>: SnowAlgae
-    +ProjectCard<Pink, Hand>: SolarLogistics, BigAsteroid
-    +ProjectCard<Pink, Hand>: PowerSupplyConsortium
-    +ProjectCard<Pink, Hand>: SmallAnimals
-    +ProjectCard<Pink, Hand>: OutdoorSports, NoctisFarming, Atmoscoop
-    +ProjectCard<Pink, Hand>: Sabotage
-    -ProjectCard<Pink, Hand>: EnergyTapping
-    -ProjectCard<Pink, Hand>: CorporateStronghold
-    -ProjectCard<Pink, Hand>: OptimalAerobraking
-    -ProjectCard<Pink, Hand>: AerobrakedAmmoniaAsteroid
-    -ProjectCard<Pink, Hand>: EnergySaving
-    -ProjectCard<Pink, Hand>: TowingAComet
-    -ProjectCard<Pink, Hand>: SubterraneanReservoir
-    -ProjectCard<Pink, Hand>: SponsoredAcademies
-    -ProjectCard<Pink, Hand>: SymbioticFungus
-    -ProjectCard<Pink, Hand>: RotatorImpacts
-    -ProjectCard<Pink, Hand>: Archaebacteria
-    -ProjectCard<Pink, Hand>: AerialMappers
-    -ProjectCard<Pink, Hand>: EventAnalysts
-    -ProjectCard<Pink, Hand>: SupportedResearch
-    -ProjectCard<Pink, Hand>: NitriteReducingBacteria
-    -ProjectCard<Pink, Hand>: FrontierTown
-    -ProjectCard<Pink, Hand>: EarthCatapult
-    -ProjectCard<Pink, Hand>: RedShips
-    -ProjectCard<Pink, Hand>: TitaniumMine
-    -ProjectCard<Pink, Hand>: WgProject
-    -ProjectCard<Pink, Hand>: MirandaResort
-    -ProjectCard<Pink, Hand>: GhgProducingBacteria
-    -ProjectCard<Pink, Hand>: SpinInducingAsteroid
-    -ProjectCard<Pink, Hand>: HydrogenToVenus
-    -ProjectCard<Pink, Hand>: StratosphericBirds
-    -ProjectCard<Pink, Hand>: Psychrophiles
-    -ProjectCard<Pink, Hand>: AstraMechanica
-    -ProjectCard<Pink, Hand>: AerobrakedAmmoniaAsteroid
-    -ProjectCard<Pink, Hand>: Worms
-    -ProjectCard<Pink, Hand>: IshtarMining
-    -ProjectCard<Pink, Hand>: TowingAComet
-    -ProjectCard<Pink, Hand>: Heather
-    -ProjectCard<Pink, Hand>: SpaceMirrors
-    -ProjectCard<Pink, Hand>: WeatherBalloons
-    -ProjectCard<Pink, Hand>: Flooding
-    -ProjectCard<Pink, Hand>: VenusShuttles
-    -ProjectCard<Pink, Hand>: EarthOffice
-    -ProjectCard<Pink, Hand>: LunaMetropolis
-    -ProjectCard<Pink, Hand>: CommercialDistrict
-    -ProjectCard<Pink, Hand>: InterplanetaryTrade
-    -ProjectCard<Pink, Hand>: InventorsGuild
-    -ProjectCard<Pink, Hand>: ImportedNitrogen
-    -ProjectCard<Pink, Hand>: AirScrappingExpedition
-    -ProjectCard<Pink, Hand>: RadChemFactory
-    -ProjectCard<Pink, Hand>: MediaArchives
-    -ProjectCard<Pink, Hand>: Supermarkets
-    -ProjectCard<Pink, Hand>: SnowAlgae
-    -ProjectCard<Pink, Hand>: WaterImportFromEuropa, Recruitment, ConvoyFromEuropa, SearchForLife
-    -ProjectCard<Pink, Hand>: SolarLogistics
-    -ProjectCard<Pink, Hand>: BigAsteroid
-    -ProjectCard<Pink, Hand>: SmallAnimals
-    -ProjectCard<Pink, Hand>: PowerSupplyConsortium, Sabotage
-    -ProjectCard<Pink, Hand>: NoctisFarming
-    -ProjectCard<Pink, Hand>: Atmoscoop
-    -ProjectCard<Pink, Hand>: OutdoorSports
-}
-
 Pink: Setup {
     14 TerraformRating
-    CorporationCard
+    3 CorporationCard // cards: InterplanetaryCinematics, LakefrontResorts, PointLuna
+    -2 CorporationCard // cards: InterplanetaryCinematics, PointLuna
     10 ProjectCard<Selecting> VIA Pink
-    2 PreludeCard
+    4 PreludeCard // cards: SelfSufficientSettlement, HighCircles, SpaceLanes, GreatAquifer
+    -2 PreludeCard // cards: SelfSufficientSettlement, SpaceLanes
     // Database save 0: neutral greenery/city at source spaces 06/13 and 86/87.
     -5 ProjectCard<Selecting>
 }
@@ -144,12 +50,12 @@ Pink: Setup {
 Pink: playCard(LakefrontResorts) {
     54 MC VIA LakefrontResorts
     pay(15 MC)
-    5 ProjectCard<Hand FROM Selecting>
+    5 ProjectCard<Hand FROM Selecting> // cards: OptimalAerobraking, SponsoredAcademies, EnergyTapping, AerobrakedAmmoniaAsteroid, SubterraneanReservoir
 }
 
 Pink: playCard(HighCircles) {
     TerraformRating
-    SearchForCard<ReferenceFilter<Class<Ruling>>>
+    SearchForCard<ReferenceFilter<Class<Ruling>>> // cards: EventAnalysts
     selectTask(PartyFollower<MarsFirst>! THEN PartyDelegate<MarsFirst>!)
     PartyFollower<MarsFirst>
     PartyLeader<MarsFirst>
@@ -161,7 +67,7 @@ Pink: playCard(GreatAquifer) {
     PROD[MC]
     0 MC
     OceanTile<Amazonis_08_04>
-    2 ProjectCard
+    2 ProjectCard // cards: CorporateStronghold, EnergySaving
     3 MC
     TerraformRating
     PROD[MC]
@@ -223,12 +129,12 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: AerialMappers, TowingAComet
 }
 
 // Database saves 11-12 identify Energy Saving as the sold patent.
 Pink: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: EnergySaving
 }
 Pink: playCard(TowingAComet) {
     pay(23 MC)
@@ -288,7 +194,7 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -3 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: RedShips
 }
 
 Pink: action(ConvertPlantsAction) {
@@ -302,7 +208,7 @@ Pink: action(ConvertPlantsAction) {
 Pink: playCard(SubterraneanReservoir) {
     pay(11 MC)
     OceanTile<Amazonis_05_05>
-    ProjectCard
+    ProjectCard // cards: SymbioticFungus
     3 MC
     TerraformRating
     PROD[MC]
@@ -310,8 +216,8 @@ Pink: playCard(SubterraneanReservoir) {
 // Database saves 21-22: Sponsored Academies discards Symbiotic Fungus.
 Pink: playCard(SponsoredAcademies) {
     pay(9 MC)
-    -ProjectCard
-    3 ProjectCard
+    -ProjectCard // cards: SymbioticFungus
+    3 ProjectCard // cards: RotatorImpacts, AstraMechanica, Archaebacteria
     EACH Other@Player(NOT Pink) { ProjectCard<Other@Player>! }
 }
 // No other player draws from Sponsored Academies.
@@ -368,12 +274,12 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: SupportedResearch, NitriteReducingBacteria, SpinInducingAsteroid
 }
 
 Pink: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: FrontierTown
 }
 Pink: useAction2(RotatorImpacts) {
     -Asteroid<RotatorImpacts>
@@ -385,7 +291,7 @@ Pink: playCard(EventAnalysts) {
 }
 Pink: playCard(SupportedResearch) {
     pay(3 MC)
-    2 ProjectCard
+    2 ProjectCard // cards: StratosphericBirds, HydrogenToVenus
 }
 Pink: playCard(NitriteReducingBacteria) {
     pay(11 MC)
@@ -429,7 +335,7 @@ Pink: Research {
     // Keep all four Research cards.
     -0 ProjectCard<Selecting>
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: IshtarMining, TitaniumMine, CommercialDistrict, EarthCatapult
 }
 
 Pink: useAction1(AerialMappers) {
@@ -532,18 +438,18 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: GhgProducingBacteria, MirandaResort
 }
 
 Pink: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: WgProject
 }
 Pink: playCard(WgProject) {
     pay(7 MC)
     3 PreludeCard<Selecting> VIA WgProject
     playCard(UnmiContractor, Selecting)
-    ProjectCard
+    ProjectCard // cards: WeatherBalloons
     3 TerraformRating
     -9 MC
 }
@@ -603,7 +509,7 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: Psychrophiles, Worms
 }
 
 Pink: useAction2(RotatorImpacts) {
@@ -616,7 +522,7 @@ Pink: playCard(SpinInducingAsteroid) {
     VenusStep
     VenusStep
     2 TerraformRating
-    ProjectCard
+    ProjectCard // cards: WaterImportFromEuropa
     3 MC
     3 Heat
 }
@@ -723,7 +629,7 @@ Pink: Research {
     // Keep four.
     -0 ProjectCard<Selecting>
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: Recruitment, SpaceMirrors, RadChemFactory, ImportedNitrogen
 }
 
 Pink: useAction2(NitriteReducingBacteria) {
@@ -737,7 +643,7 @@ Pink: useAction2(RotatorImpacts) {
 }
 Pink: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: Heather
 }
 Pink: playCard(TowingAComet) {
     pay(2 Titanium, 15 MC)
@@ -787,7 +693,7 @@ Pink: action(ConvertPlantsAction) {
     4 MC
     OxygenStep
     TerraformRating
-    ProjectCard
+    ProjectCard // cards: EarthOffice
 }
 // The 4 MC total also consumed the zero ocean bonus at space 44.
 Pink: action(LobbyAction) {
@@ -806,7 +712,7 @@ Pink: useAction1(SpaceMirrors) {
 }
 Pink: playCard(WeatherBalloons) {
     pay(9 MC)
-    ProjectCard
+    ProjectCard // cards: Flooding
 }
 Pink: useAction1(WeatherBalloons) {
     Floater<WeatherBalloons>
@@ -869,13 +775,13 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: Supermarkets, LunaMetropolis, InterplanetaryTrade
 }
 
 Pink: action(ConvertPlantsAction) {
     pay(8 Plant)
     GreeneryTile<Amazonis_03_03>
-    2 ProjectCard
+    2 ProjectCard // cards: VenusShuttles, ConvoyFromEuropa
     OxygenStep
     TerraformRating
     // Mars First policy after the greenery placement.
@@ -889,7 +795,7 @@ Pink: playCard(VenusShuttles) {
 }
 Pink: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: SearchForLife
 }
 Pink: useAction1(StratosphericBirds) {
     Animal<StratosphericBirds>
@@ -988,7 +894,7 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: MediaArchives, InventorsGuild, AirScrappingExpedition
 }
 
 Pink: playCard(InventorsGuild) {
@@ -1000,7 +906,7 @@ Pink: useAction1(InventorsGuild) {
 }
 Pink: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: SnowAlgae
 }
 Pink: action(ConvertHeatAction) {
     pay(8 Heat)
@@ -1096,7 +1002,7 @@ Pink: action(LobbyAction) {
     PartyLeader<Unity> FROM LobbyDelegate
 }
 Pink: useStandardProject(SellPatentsProject) {
-    4 MC FROM ProjectCard
+    4 MC FROM ProjectCard // cards: WaterImportFromEuropa, Recruitment, ConvoyFromEuropa, SearchForLife
 }
 
 Pink: assert(=9 MC, =0 Steel, =0 Titanium, =13 Plant, =0 Energy, =4 Heat, =55 TerraformRating)
@@ -1130,7 +1036,7 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: SolarLogistics, BigAsteroid
 }
 
 Pink: useAction1(InventorsGuild) {
@@ -1142,7 +1048,7 @@ Pink: useAction1(Psychrophiles) {
 }
 Pink: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: PowerSupplyConsortium
 }
 // Two from the ocean, four from Greens, one from Lakefront Resorts.
 Pink: action(ConvertPlantsAction) {
@@ -1201,7 +1107,7 @@ Pink: playCard(BigAsteroid) {
     2 TerraformRating
     3 MC
     3 Heat
-    ProjectCard
+    ProjectCard // cards: SmallAnimals
     -0 Plant<Anyone>
 }
 Pink: action(ConvertHeatAction) {
@@ -1309,7 +1215,7 @@ Pink: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: OutdoorSports, NoctisFarming, Atmoscoop
 }
 
 Pink: useAction1(InventorsGuild) {
@@ -1318,7 +1224,7 @@ Pink: useAction1(InventorsGuild) {
 }
 Pink: useAction2(AerialMappers) {
     -Floater<AerialMappers>
-    ProjectCard
+    ProjectCard // cards: Sabotage
 }
 Pink: action(ConvertHeatAction) {
     pay(8 Heat)
@@ -1343,7 +1249,7 @@ Pink: useAction2(RotatorImpacts) {
     TerraformRating
 }
 Pink: useStandardProject(SellPatentsProject) {
-    2 MC FROM ProjectCard
+    2 MC FROM ProjectCard // cards: PowerSupplyConsortium, Sabotage
 }
 Pink: useAction1(SmallAnimals) {
     Animal<SmallAnimals>
@@ -1453,7 +1359,7 @@ Pink: action(PaidLobbyAction) {
     PartyLeader<Kelvinists>
 }
 Pink: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: OutdoorSports
 }
 
 Pink: assert(=1 MC, =4 Steel, =0 Titanium, =1 Plant, =0 Energy, =3 Heat, =77 TerraformRating)

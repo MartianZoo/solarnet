@@ -54,12 +54,6 @@ internal class StinaGameTest : CardTrackingFullGameTest() {
                       ),
               ),
       )
-  override val selectingDepartureOrder =
-      mapOf(
-          cn("ProjectCard") to
-              mapOf(cn("Me") to listOf(SecurityFleet, Penguins, Herbivores, Predators)),
-      )
-
   private val me
     get() = p1
 

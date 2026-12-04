@@ -68,8 +68,13 @@ mode, the tracker compares named Selecting holdings with modeled counts, checks 
 writes `Cards:` notes for Selecting changes. Transfers to `Hand` use the required hand-arrival names,
 and direct plays carry the face in their type. Use `location = cn("Selecting")` with the same
 `expectArrivals`, `expectDepartures`, and `replacePending...` methods used for Hand. Supply names
-just before the matching operation or in exact event order; queued names always belong to the next
-matching event. Cards rejected from `Selecting` are named in the enabled mode. Cards only passed
+just before the matching operation or in exact event order. Queued departure names describe explicit
+Player choices; automatic Admin cleanup never consumes them. Cards rejected from `Selecting` are
+named in the enabled mode. When Admin's concrete removal tasks discard the entire holding, the
+tracker derives departure names, including cleanup split across multiple removals. It checks the
+remaining recorded and pending removals with the same cause and component, and fails if they do not
+determine the discarded holding. Partial Player discards still require supplied names.
+This is tracking of automatic work, not Player execution or a new discard choice. Cards only passed
 over during a deck search and deck flips remain outside it.
 
 `hand(player, back, location)` reads a detached set at the current timeline position; Hand is the

@@ -5,101 +5,91 @@ import dev.martianzoo.pets.Parsing.parse
 import dev.martianzoo.pets.ast.ClassName
 import dev.martianzoo.pets.ast.ClassName.Companion.cn
 import dev.martianzoo.pets.ast.Expression
-import dev.martianzoo.state.Component
+import dev.martianzoo.pets.types.ClassTable
+import dev.martianzoo.state.Actor.Companion.ADMIN
 import dev.martianzoo.state.GameEvent.ChangeEvent
-import dev.martianzoo.state.GameRecording
-import dev.martianzoo.state.Player
 
-/** Named movements in a Cards header. Absent headers leave ordinary play untracked. */
-internal class ArchiveCards(lines: List<String>) {
-  private val movements = linkedMapOf<String, MutableList<List<ClassName>>>()
-
-  init {
-    for (line in lines) {
-      val (movement, names) = line.split(": ", limit = 2).also { require(it.size == 2) }
-      require(movement.first() in "+-") { "Cards entries need a movement sign" }
-      parse<Expression>(movement.drop(1))
-      val cards = names.split(",").map { parse<ClassName>(it.trim()) }
-      require(cards.isNotEmpty())
-      movements.getOrPut(movement) { mutableListOf() }.add(cards)
-    }
-  }
-
-  private val selecting = movements.keys.any { "Selecting" in it }
-
-  private lateinit var tracker: CardTracking
-
-  fun start(agents: Agents) {
-    tracker =
-        CardTracking.start(agents, requireSelectingNames = selecting) { missing ->
-          val component =
-              if (missing.arriving) missing.event.change.gaining else missing.event.change.removing
-          val key = key(checkNotNull(component), missing.arriving)
-          val occurrence =
-              agents.world.events
-                  .changesSinceSetup()
-                  .takeWhile { it.ordinal <= missing.event.ordinal }
-                  .count {
-                    val candidate = if (missing.arriving) it.change.gaining else it.change.removing
-                    candidate != null && key(candidate, missing.arriving) == key
-                  } - 1
-          val cards =
-              movements[key]?.getOrNull(occurrence)
-                  ?: error("Missing Cards entry for $key at occurrence ${occurrence + 1}")
-          require(cards.size == missing.event.change.count) { "Wrong card count for $key" }
-          cards.takeLast(missing.count)
+/** Card identities belong to the current archive command, never to a later matching movement. */
+internal class ArchiveCards(private val agents: Agents, private val selecting: Boolean) {
+  private var start = 0
+  private var supplied = emptyList<ClassName>()
+  private val tracker =
+      CardTracking.start(agents, requireSelectingNames = selecting) { missing ->
+        val offset =
+            agents.world.events
+                .changesSince(start)
+                .takeWhile { it.ordinal < missing.event.ordinal }
+                .filter { needsNames(it, selecting, agents.world.classTable) }
+                .sumOf { it.change.count } + missing.event.change.count - missing.count
+        supplied.drop(offset).take(missing.count).also {
+          require(it.size == missing.count) {
+            "Missing // cards: names for ${missing.event.change}"
+          }
         }
-  }
+      }
 
-  fun finish(agents: Agents) {
-    tracker.requireComplete()
-    check(movements == fromEvents(agents.world.events.changesSinceSetup(), selecting)) {
-      "Cards header does not match the played card movements"
+  fun perform(cards: List<ClassName>, block: () -> Unit) {
+    start = agents.world.events.nextOrdinal
+    supplied = cards
+    try {
+      agents.world.timeline.atomic {
+        block()
+        val actual =
+            agents.world.events
+                .changesSince(start)
+                .filter { needsNames(it, selecting, agents.world.classTable) }
+                .flatMap(::names)
+        require(actual == cards) { "// cards: expected $cards, moved $actual" }
+      }
+    } finally {
+      supplied = emptyList()
     }
   }
+
+  fun finish() = tracker.requireComplete()
 
   companion object {
-    private fun key(component: Component, arriving: Boolean): String =
-        (if (arriving) "+" else "-") + component.expressionFull.toString()
+    fun names(event: ChangeEvent): List<ClassName> =
+        event.notes
+            ?.lineSequence()
+            ?.singleOrNull { it.startsWith("Cards: ") }
+            ?.removePrefix("Cards: ")
+            ?.split(", ")
+            ?.map { parse<ClassName>(it) }
+            .orEmpty()
 
-    fun export(recording: GameRecording): List<String> {
-      val events = recording.events.filterIsInstance<ChangeEvent>()
-      val selecting = events.any {
-        it.change.gaining?.expressionFull?.arguments?.any { it.className == cn("Selecting") } ==
-            true && it.change.removing == null && it.notes?.contains("Cards: ") == true
-      }
-      return fromEvents(events, selecting).flatMap { (key, entries) ->
-        entries.map { "$key: ${it.joinToString()}" }
-      }
-    }
-
-    private fun fromEvents(
-        events: List<ChangeEvent>,
-        selecting: Boolean,
-    ): Map<String, MutableList<List<ClassName>>> {
-      val result = linkedMapOf<String, MutableList<List<ClassName>>>()
-      for (event in events) {
-        val names =
-            event.notes
-                ?.lineSequence()
-                ?.singleOrNull { it.startsWith("Cards: ") }
-                ?.removePrefix("Cards: ")
-                ?.split(", ")
-                ?.map { parse<ClassName>(it) } ?: continue
-        for ((component, arriving) in
-            listOf(event.change.gaining to true, event.change.removing to false)) {
-          if (component == null || component.owningPlayer !is Player) continue
-          val args = component.expressionFull.arguments
-          if (
-              args.none {
+    fun needsNames(event: ChangeEvent, selecting: Boolean, classes: ClassTable): Boolean {
+      val gain = event.change.gaining
+      val loss = event.change.removing
+      fun tracked(expression: Expression?): Boolean =
+          expression != null &&
+              classes
+                  .getClass(expression.className)
+                  .isSubtypeOf(classes.getClass(cn("CardBack"))) &&
+              expression.arguments.any {
                 it.className == cn("Hand") || (selecting && it.className == cn("Selecting"))
               }
-          )
-              continue
-          result.getOrPut(key(component, arriving)) { mutableListOf() }.add(names)
-        }
-      }
-      return result
+      val gaining = tracked(gain?.expressionFull)
+      val removing = tracked(loss?.expressionFull)
+      if (!gaining && !removing) return false
+      if (event.actor == ADMIN && gain == null) return false
+      // Plays, staging, and returns of played events already carry the face in their types.
+      if (
+          removing &&
+              gain?.expressionFull?.descendantsOfType<ClassName>()?.any {
+                classes.getClass(it).isSubtypeOf(classes.getClass(cn("CardFront")))
+              } == true
+      )
+          return false
+      if (gaining && loss?.className == cn("PlayedEvent")) return false
+      // Public Plans returns the same revealed holding; the tracker already knows its names.
+      if (
+          gaining &&
+              gain?.expressionFull?.arguments?.any { it.className == cn("Hand") } == true &&
+              loss?.expressionFull?.arguments?.any { it.className == cn("Revealed") } == true
+      )
+          return false
+      return true
     }
   }
 }

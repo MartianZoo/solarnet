@@ -1214,9 +1214,10 @@ Replay file export is disabled by default, including in browser tests.
 Complete replays check scores and Victory. Intentionally partial games retain their source-position
 checks and may leave work pending. The shared queue-count check has been removed.
 `ReplayExportExtension` imports each successful JVM replay's checked-in `.game` fixture through
-its catalog and compares final components and pending tasks. Missing fixtures fail the test.
-With `-PreplayExports`, it additionally exports and imports a fresh uncommented archive. Authored
-fixtures preserve source comments; generated output never replaces them automatically.
+its catalog and compares final components, pending tasks, and each named card's movements. Missing
+fixtures fail the test. With `-PreplayExports`, it also exports and imports a fresh archive with card
+annotations but no source commentary. Authored fixtures preserve source comments; generated output
+never replaces them automatically.
 It reads the engine's existing event history; no task-log switch or second input stream is needed.
 The importer uses explicit player requests with autoexecution disabled. Replays must follow the
 normal game flow and use ordinary task submissions instead of injecting operations. Partial games

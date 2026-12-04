@@ -1759,9 +1759,6 @@ internal class ErraticCarbonCurrentTest : CardTrackingFullGameTest() {
                           // Generation 9
                           MiningExpedition,
                           Livestock,
-                          // Invention Contest
-                          Herbivores,
-                          Predators,
                           // Generation 10
                           ProtectedValley,
                           AcquiredCompany,

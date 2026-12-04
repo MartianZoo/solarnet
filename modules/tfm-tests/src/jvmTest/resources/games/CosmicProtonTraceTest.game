@@ -1,3 +1,4 @@
+// track-cards: Hand
 // Replay: CosmicProtonTraceTest
 // Kotlin scenario: test/jvm/dev/martianzoo/tfm/tests/replays/CosmicProtonTraceTest.kt
 // Comments retain the source replay's evidence, corrections, and uncertainties.
@@ -34,201 +35,43 @@ SetupRules {
     }
 }
 
-Cards {
-    +CorporationCard<Blue, Hand>: UtopiaInvest, Inventrix, Ecoline
-    -CorporationCard<Blue, Hand>: UtopiaInvest, Inventrix
-    -CorporationCard<Blue, Hand>: Ecoline
-    +PreludeCard<Blue, Hand>: SelfSufficientSettlement, HugeAsteroid, EcologyExperts, PolarIndustries
-    -PreludeCard<Blue, Hand>: SelfSufficientSettlement, PolarIndustries
-    -PreludeCard<Blue, Hand>: EcologyExperts
-    -PreludeCard<Blue, Hand>: HugeAsteroid
-    +CorporationCard<Yellow, Hand>: PhoboLog, Recyclon, CrediCor
-    -CorporationCard<Yellow, Hand>: PhoboLog, Recyclon
-    -CorporationCard<Yellow, Hand>: CrediCor
-    +PreludeCard<Yellow, Hand>: GiantSolarCollector, SocietySupport, AcquiredSpaceAgency, GreatAquifer
-    -PreludeCard<Yellow, Hand>: GiantSolarCollector, AcquiredSpaceAgency
-    -PreludeCard<Yellow, Hand>: GreatAquifer
-    -PreludeCard<Yellow, Hand>: SocietySupport
-    +CorporationCard<Green, Hand>: AstroDrill, Viron, ThorGate
-    -CorporationCard<Green, Hand>: Viron, ThorGate
-    -CorporationCard<Green, Hand>: AstroDrill
-    +PreludeCard<Green, Hand>: EarlySettlement, ExperimentalForest, MiningOperations, MetalRichAsteroid
-    -PreludeCard<Green, Hand>: EarlySettlement, ExperimentalForest
-    -PreludeCard<Green, Hand>: MetalRichAsteroid
-    -PreludeCard<Green, Hand>: MiningOperations
-    +CorporationCard<Purple, Hand>: RobinsonIndustries, Vitor, TychoMagnetics
-    -CorporationCard<Purple, Hand>: Vitor, TychoMagnetics
-    -CorporationCard<Purple, Hand>: RobinsonIndustries
-    +PreludeCard<Purple, Hand>: AntiDesertificationTechniques, EstablishedMethods, UnmiContractor, Biofuels
-    -PreludeCard<Purple, Hand>: EstablishedMethods, Biofuels
-    -PreludeCard<Purple, Hand>: UnmiContractor
-    -PreludeCard<Purple, Hand>: AntiDesertificationTechniques
-    +ProjectCard<Blue, Hand>: MarsNomads, AdvancedAlloys, Algae, ArtificialPhotosynthesis
-    +ProjectCard<Blue, Hand>: FuelFactory, GeothermalPower, Bushes
-    +ProjectCard<Blue, Hand>: ProjectInspection, VestaShipyard
-    +ProjectCard<Blue, Hand>: BigAsteroid, RegoPlastics, MiningArea
-    +ProjectCard<Blue, Hand>: AsteroidDeflectionSystem, BribedCommittee, RobotPollinators
-    +ProjectCard<Yellow, Hand>: ReleaseOfInertGases, MoholeArea, ProtectedValley, GhgImportFromVenus
-    +ProjectCard<Yellow, Hand>: Capital, PublicBaths
-    +ProjectCard<Yellow, Hand>: NuclearPower, AquiferPumping
-    +ProjectCard<Yellow, Hand>: LocalShading, DirectedImpactors
-    +ProjectCard<Yellow, Hand>: MarsUniversity, IceAsteroid
-    +ProjectCard<Yellow, Hand>: CarbonNanosystems
-    +ProjectCard<Yellow, Hand>: InventionContest
-    +ProjectCard<Yellow, Hand>: UrbanizedArea, CuttingEdgeTechnology, DomedCrater, Cartel
-    +ProjectCard<Yellow, Hand>: LandClaim, SpaceStation
-    +ProjectCard<Yellow, Hand>: Casinos
-    +ProjectCard<Yellow, Hand>: StandardTechnology
-    +ProjectCard<Yellow, Hand>: EnergyMarket
-    +ProjectCard<Yellow, Hand>: Pets
-    +ProjectCard<Yellow, Hand>: Tardigrades
-    +ProjectCard<Yellow, Hand>: LavaTubeSettlement
-    +ProjectCard<Green, Hand>: HomeostasisBureau, IndustrialCenter, FieldCappedCity, ExtractorBalloons, OreProcessor, MercurianAlloys
-    +ProjectCard<Green, Hand>: AsteroidCard, Research
-    +ProjectCard<Green, Hand>: EosChasmaNationalPark, Omnicourt
-    +ProjectCard<Green, Hand>: ImportedNutrients, ArcticAlgae
-    +ProjectCard<Green, Hand>: QuantumExtractor, IoMiningIndustries
-    +ProjectCard<Green, Hand>: FueledGenerators, GiantIceAsteroid
-    +ProjectCard<Green, Hand>: TundraFarming
-    +ProjectCard<Green, Hand>: Shuttles
-    +ProjectCard<Green, Hand>: PowerInfrastructure
-    +ProjectCard<Green, Hand>: KelpFarming, ImportedNitrogen, SolarLogistics
-    +ProjectCard<Green, Hand>: DustSeals
-    +ProjectCard<Green, Hand>: NeutralizerFactory
-    +ProjectCard<Green, Hand>: AqueductSystems
-    +ProjectCard<Green, Hand>: HiTechLab, Steelworks, UndergroundCity
-    +ProjectCard<Purple, Hand>: ColonizerTrainingCamp, StaticHarvesting, TransNeptuneProbe, ConvoyFromEuropa, Lichen, ForcedPrecipitation, FoodFactory
-    +ProjectCard<Purple, Hand>: SpaceMirrors
-    +ProjectCard<Purple, Hand>: BusinessNetwork, Fish, Grass
-    +ProjectCard<Purple, Hand>: Comet, WaterSplittingPlant
-    +ProjectCard<Purple, Hand>: NaturalPreserve, SubCrustMeasurements
-    +ProjectCard<Purple, Hand>: DeimosDownPromo
-    +ProjectCard<Purple, Hand>: CarbonateProcessing
-    +ProjectCard<Purple, Hand>: TerraformingContract, CeosFavoriteProject, Hackers
-    +ProjectCard<Purple, Hand>: RedShips, IshtarMining
-    +ProjectCard<Purple, Hand>: AdvancedEcosystems, Dirigibles, MartianLumberCorp
-    +ProjectCard<Purple, Hand>: CityParks
-    +ProjectCard<Purple, Hand>: CallistoPenalMines
-    +ProjectCard<Purple, Hand>: Meltworks
-    -ProjectCard<Blue, Hand>: Algae
-    -ProjectCard<Blue, Hand>: MarsNomads
-    -ProjectCard<Blue, Hand>: GeothermalPower
-    -ProjectCard<Blue, Hand>: FuelFactory
-    -ProjectCard<Blue, Hand>: AdvancedAlloys
-    -ProjectCard<Blue, Hand>: VestaShipyard
-    -ProjectCard<Blue, Hand>: BigAsteroid
-    -ProjectCard<Blue, Hand>: RegoPlastics
-    -ProjectCard<Blue, Hand>: AsteroidDeflectionSystem
-    -ProjectCard<Blue, Hand>: Bushes
-    -ProjectCard<Blue, Hand>: RobotPollinators
-    -ProjectCard<Blue, Hand>: BribedCommittee
-    -ProjectCard<Blue, Hand>: ArtificialPhotosynthesis
-    -ProjectCard<Blue, Hand>: ProjectInspection
-    -ProjectCard<Yellow, Hand>: MoholeArea
-    -ProjectCard<Yellow, Hand>: ProtectedValley
-    -ProjectCard<Yellow, Hand>: ReleaseOfInertGases
-    -ProjectCard<Yellow, Hand>: DirectedImpactors
-    -ProjectCard<Yellow, Hand>: LocalShading
-    -ProjectCard<Yellow, Hand>: GhgImportFromVenus
-    -ProjectCard<Yellow, Hand>: NuclearPower
-    -ProjectCard<Yellow, Hand>: Capital
-    -ProjectCard<Yellow, Hand>: IceAsteroid
-    -ProjectCard<Yellow, Hand>: LandClaim
-    -ProjectCard<Yellow, Hand>: CarbonNanosystems
-    -ProjectCard<Yellow, Hand>: MarsUniversity
-    -ProjectCard<Yellow, Hand>: DomedCrater
-    -ProjectCard<Yellow, Hand>: UrbanizedArea
-    -ProjectCard<Yellow, Hand>: InventionContest
-    -ProjectCard<Yellow, Hand>: Casinos
-    -ProjectCard<Yellow, Hand>: CuttingEdgeTechnology
-    -ProjectCard<Yellow, Hand>: AquiferPumping
-    -ProjectCard<Yellow, Hand>: PublicBaths
-    -ProjectCard<Yellow, Hand>: StandardTechnology
-    -ProjectCard<Yellow, Hand>: Cartel
-    -ProjectCard<Yellow, Hand>: EnergyMarket
-    -ProjectCard<Yellow, Hand>: Pets
-    -ProjectCard<Yellow, Hand>: Tardigrades
-    -ProjectCard<Yellow, Hand>: SpaceStation
-    -ProjectCard<Yellow, Hand>: LavaTubeSettlement
-    -ProjectCard<Green, Hand>: HomeostasisBureau
-    -ProjectCard<Green, Hand>: Research
-    -ProjectCard<Green, Hand>: MercurianAlloys
-    -ProjectCard<Green, Hand>: AsteroidCard
-    -ProjectCard<Green, Hand>: ArcticAlgae
-    -ProjectCard<Green, Hand>: FieldCappedCity
-    -ProjectCard<Green, Hand>: IndustrialCenter
-    -ProjectCard<Green, Hand>: IoMiningIndustries
-    -ProjectCard<Green, Hand>: GiantIceAsteroid
-    -ProjectCard<Green, Hand>: EosChasmaNationalPark
-    -ProjectCard<Green, Hand>: ImportedNutrients
-    -ProjectCard<Green, Hand>: FueledGenerators
-    -ProjectCard<Green, Hand>: Shuttles
-    -ProjectCard<Green, Hand>: SolarLogistics
-    -ProjectCard<Green, Hand>: PowerInfrastructure
-    -ProjectCard<Green, Hand>: KelpFarming
-    -ProjectCard<Green, Hand>: ImportedNitrogen
-    -ProjectCard<Green, Hand>: AqueductSystems
-    -ProjectCard<Green, Hand>: UndergroundCity
-    -ProjectCard<Green, Hand>: NeutralizerFactory
-    -ProjectCard<Green, Hand>: ExtractorBalloons, OreProcessor, QuantumExtractor, TundraFarming, DustSeals, HiTechLab, Steelworks
-    -ProjectCard<Green, Hand>: Omnicourt
-    -ProjectCard<Purple, Hand>: FoodFactory
-    -ProjectCard<Purple, Hand>: ColonizerTrainingCamp
-    -ProjectCard<Purple, Hand>: StaticHarvesting
-    -ProjectCard<Purple, Hand>: ForcedPrecipitation
-    -ProjectCard<Purple, Hand>: Lichen
-    -ProjectCard<Purple, Hand>: SpaceMirrors
-    -ProjectCard<Purple, Hand>: Comet
-    -ProjectCard<Purple, Hand>: BusinessNetwork
-    -ProjectCard<Purple, Hand>: NaturalPreserve
-    -ProjectCard<Purple, Hand>: TransNeptuneProbe
-    -ProjectCard<Purple, Hand>: ConvoyFromEuropa
-    -ProjectCard<Purple, Hand>: Grass
-    -ProjectCard<Purple, Hand>: CeosFavoriteProject
-    -ProjectCard<Purple, Hand>: Fish
-    -ProjectCard<Purple, Hand>: RedShips
-    -ProjectCard<Purple, Hand>: IshtarMining
-    -ProjectCard<Purple, Hand>: TerraformingContract
-    -ProjectCard<Purple, Hand>: MartianLumberCorp
-    -ProjectCard<Purple, Hand>: SubCrustMeasurements
-    -ProjectCard<Purple, Hand>: DeimosDownPromo, CarbonateProcessing
-    -ProjectCard<Purple, Hand>: Hackers
-    -ProjectCard<Purple, Hand>: CallistoPenalMines
-    -ProjectCard<Purple, Hand>: WaterSplittingPlant, Meltworks
-    -ProjectCard<Purple, Hand>: AdvancedEcosystems
-    -ProjectCard<Purple, Hand>: Dirigibles
-    -ProjectCard<Purple, Hand>: CityParks
-}
-
 Blue: Setup {
     23 TerraformRating
-    CorporationCard
+    3 CorporationCard // cards: UtopiaInvest, Inventrix, Ecoline
+    -2 CorporationCard // cards: UtopiaInvest, Inventrix
     10 ProjectCard<Selecting> VIA Blue
-    2 PreludeCard
+    4 PreludeCard // cards: SelfSufficientSettlement, HugeAsteroid, EcologyExperts, PolarIndustries
+    -2 PreludeCard // cards: SelfSufficientSettlement, PolarIndustries
     -6 ProjectCard<Selecting>
 }
 
 Yellow: Setup {
     20 TerraformRating
-    CorporationCard
+    3 CorporationCard // cards: PhoboLog, Recyclon, CrediCor
+    -2 CorporationCard // cards: PhoboLog, Recyclon
     10 ProjectCard<Selecting> VIA Yellow
-    2 PreludeCard
+    4 PreludeCard // cards: GiantSolarCollector, SocietySupport, AcquiredSpaceAgency, GreatAquifer
+    -2 PreludeCard // cards: GiantSolarCollector, AcquiredSpaceAgency
     -6 ProjectCard<Selecting>
 }
 
 Green: Setup {
     21 TerraformRating
-    CorporationCard
+    3 CorporationCard // cards: AstroDrill, Viron, ThorGate
+    -2 CorporationCard // cards: Viron, ThorGate
     10 ProjectCard<Selecting> VIA Green
-    2 PreludeCard
+    4 PreludeCard // cards: EarlySettlement, ExperimentalForest, MiningOperations, MetalRichAsteroid
+    -2 PreludeCard // cards: EarlySettlement, ExperimentalForest
     -4 ProjectCard<Selecting>
 }
 
 Purple: Setup {
     25 TerraformRating
-    CorporationCard
+    3 CorporationCard // cards: RobinsonIndustries, Vitor, TychoMagnetics
+    -2 CorporationCard // cards: Vitor, TychoMagnetics
     10 ProjectCard<Selecting> VIA Purple
-    2 PreludeCard
+    4 PreludeCard // cards: AntiDesertificationTechniques, EstablishedMethods, UnmiContractor, Biofuels
+    -2 PreludeCard // cards: EstablishedMethods, Biofuels
     -3 ProjectCard<Selecting>
 }
 
@@ -237,26 +80,26 @@ Blue: playCard(Ecoline) {
     PROD[2 Plant]
     3 Plant
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: MarsNomads, AdvancedAlloys, Algae, ArtificialPhotosynthesis
 }
 
 Yellow: playCard(CrediCor) {
     57 MC VIA CrediCor
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: ReleaseOfInertGases, MoholeArea, ProtectedValley, GhgImportFromVenus
 }
 
 Green: playCard(AstroDrill) {
     35 MC VIA AstroDrill
     3 Asteroid<AstroDrill>
     pay(18 MC)
-    6 ProjectCard<Hand FROM Selecting>
+    6 ProjectCard<Hand FROM Selecting> // cards: HomeostasisBureau, IndustrialCenter, FieldCappedCity, ExtractorBalloons, OreProcessor, MercurianAlloys
 }
 
 Purple: playCard(RobinsonIndustries) {
     47 MC VIA RobinsonIndustries
     pay(21 MC)
-    7 ProjectCard<Hand FROM Selecting>
+    7 ProjectCard<Hand FROM Selecting> // cards: ColonizerTrainingCamp, StaticHarvesting, TransNeptuneProbe, ConvoyFromEuropa, Lichen, ForcedPrecipitation, FoodFactory
 }
 
 Blue: playCard(EcologyExperts) {
@@ -279,7 +122,7 @@ Blue: playCard(HugeAsteroid) {
 
 Yellow: playCard(GreatAquifer) {
     OceanTile<Amazonis_08_04>
-    2 ProjectCard
+    2 ProjectCard // cards: Capital, PublicBaths
     TerraformRating
     OceanTile<Amazonis_07_04>
     2 Plant
@@ -306,7 +149,7 @@ Green: playCard(MiningOperations) {
 }
 
 Purple: playCard(UnmiContractor) {
-    ProjectCard
+    ProjectCard // cards: SpaceMirrors
     3 TerraformRating
 }
 Purple: playCard(AntiDesertificationTechniques) {
@@ -416,28 +259,28 @@ Yellow: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: NuclearPower, AquiferPumping
 }
 
 Green: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: AsteroidCard, Research
 }
 
 Purple: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: BusinessNetwork, Fish, Grass
 }
 
 Blue: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: FuelFactory, GeothermalPower, Bushes
 }
 
 Yellow: playCard(ReleaseOfInertGases) {
@@ -447,7 +290,7 @@ Yellow: playCard(ReleaseOfInertGases) {
 
 Green: playCard(Research) {
     pay(11 MC)
-    2 ProjectCard
+    2 ProjectCard // cards: EosChasmaNationalPark, Omnicourt
 }
 
 Purple: playCard(ForcedPrecipitation) {
@@ -465,7 +308,6 @@ Blue: action(ConvertPlantsAction) {
 
 Yellow: pass
 
-// no MC paid
 // no MC paid
 Green: playCard(MercurianAlloys) {
     pay(1 Titanium)
@@ -506,7 +348,6 @@ Blue: playCard(GeothermalPower) {
 }
 
 // no MC paid
-// no MC paid
 Green: playCard(AsteroidCard) {
     pay(4 Titanium)
     TemperatureStep
@@ -517,7 +358,6 @@ Green: playCard(AsteroidCard) {
     ThawerCredit
 }
 
-// no MC paid
 // no MC paid
 Purple: playCard(SpaceMirrors) {
     pay(1 Titanium)
@@ -586,28 +426,28 @@ Yellow: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: LocalShading, DirectedImpactors
 }
 
 Blue: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: ProjectInspection, VestaShipyard
 }
 
 Green: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: ImportedNutrients, ArcticAlgae
 }
 
 Purple: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: Comet, WaterSplittingPlant
 }
 
 Green: playCard(ArcticAlgae) {
@@ -772,28 +612,28 @@ Yellow: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: MarsUniversity, IceAsteroid
 }
 
 Green: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: QuantumExtractor, IoMiningIndustries
 }
 
 Blue: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: BigAsteroid, RegoPlastics, MiningArea
 }
 
 Purple: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: NaturalPreserve, SubCrustMeasurements
 }
 
 Purple: useAction2(ForcedPrecipitation) {
@@ -806,7 +646,7 @@ Purple: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
     -0 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: DeimosDownPromo
 }
 
 Blue: playCard(BigAsteroid) {
@@ -828,7 +668,7 @@ Yellow: playCard(GhgImportFromVenus) {
     pay(23 MC)
     PROD[3 Heat]
     VenusStep
-    ProjectCard
+    ProjectCard // cards: CarbonNanosystems
     TerraformRating
     4 MC
 }
@@ -871,7 +711,6 @@ Purple: useAction1(RobinsonIndustries) {
     PROD[Steel]
 }
 // no MC paid
-// no MC paid
 Purple: playCard(TransNeptuneProbe) {
     pay(2 Titanium)
 }
@@ -899,7 +738,7 @@ Green: action(ClaimMilestoneAction) {
 
 Purple: playCard(ConvoyFromEuropa) {
     pay(15 MC)
-    ProjectCard
+    ProjectCard // cards: CarbonateProcessing
     OceanTile<Amazonis_06_06>
     2 Plant VIA Amazonis_06_06
     2 MC
@@ -991,28 +830,28 @@ Yellow: Research {
     4 ProjectCard<Selecting>
     -3 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: InventionContest
 }
 
 Purple: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: TerraformingContract, CeosFavoriteProject, Hackers
 }
 
 Blue: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: AsteroidDeflectionSystem, BribedCommittee, RobotPollinators
 }
 
 Green: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: FueledGenerators, GiantIceAsteroid
 }
 
 Blue: playCard(RegoPlastics) {
@@ -1047,13 +886,13 @@ Green: playCard(GiantIceAsteroid) {
     2 TerraformRating
     6 MC
     OceanTile<Amazonis_05_05> VIA GiantIceAsteroid
-    ProjectCard
+    ProjectCard // cards: TundraFarming
     4 MC
     OceanTile<Amazonis_03_01> VIA GiantIceAsteroid
     2 Steel
     2 MC
     OceanTile<Amazonis_06_11>
-    ProjectCard
+    ProjectCard // cards: Shuttles
     -6 Plant<Yellow> VIA GiantIceAsteroid
     6 Plant
     3 TerraformRating
@@ -1100,7 +939,6 @@ Green: playCard(EosChasmaNationalPark) {
     PROD[2 MC]
 }
 // no microbe holder
-// no microbe holder
 Green: playCard(ImportedNutrients) {
     pay(14 MC)
     4 Plant
@@ -1142,7 +980,7 @@ Green: action(ConvertPlantsAction) {
     Plant
     OxygenStep
     TerraformRating
-    ProjectCard
+    ProjectCard // cards: PowerInfrastructure
 }
 
 Purple: useAction1(SpaceMirrors) {
@@ -1262,12 +1100,11 @@ Purple: assert(=4 (PROD[MC] - ProdOffset<Class<MC>>), PROD[=2 Steel, =2 Titanium
 // _local/replays/CosmicProtonTrace/game-g26b33667e4ba.sqlite; source save 315.
 // Database save 315: generation 6, before Research purchases.
 // no cards discarded
-// no cards discarded
 Yellow: Research {
     4 ProjectCard<Selecting>
     -0 ProjectCard<Selecting>
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: UrbanizedArea, CuttingEdgeTechnology, DomedCrater, Cartel
 }
 
 Blue: Research {
@@ -1279,14 +1116,14 @@ Green: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: KelpFarming, ImportedNitrogen, SolarLogistics
 }
 
 Purple: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: RedShips, IshtarMining
 }
 
 Yellow: action(ConvertHeatAction) {
@@ -1396,7 +1233,6 @@ Yellow: action(FundAwardAction) {
     Thermalist
 }
 
-// no MC paid
 // no MC paid
 Green: playCard(PowerInfrastructure) {
     pay(2 Steel)
@@ -1523,14 +1359,14 @@ Green: Research {
     4 ProjectCard<Selecting>
     -3 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: DustSeals
 }
 
 Yellow: Research {
     4 ProjectCard<Selecting>
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: LandClaim, SpaceStation
 }
 
 Blue: Research {
@@ -1542,7 +1378,7 @@ Purple: Research {
     4 ProjectCard<Selecting>
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: AdvancedEcosystems, Dirigibles, MartianLumberCorp
 }
 
 Green: action(ConvertPlantsAction) {
@@ -1617,8 +1453,8 @@ Yellow: playCard(MarsUniversity) {
     pay(8 MC)
     Graphene<CarbonNanosystems>
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: DomedCrater
+    ProjectCard // cards: Casinos
 }
 Yellow: playCard(UrbanizedArea) {
     pay(2 Graphene<CarbonNanosystems>, 2 MC)
@@ -1664,34 +1500,32 @@ Blue: playCard(ProjectInspection) {
 Yellow: playCard(InventionContest) {
     pay(2 MC)
     3 ProjectCard<Selecting> VIA InventionContest
-    ProjectCard<Hand FROM Selecting> VIA InventionContest
+    ProjectCard<Hand FROM Selecting> VIA InventionContest // cards: StandardTechnology
     Graphene<CarbonNanosystems>
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: Casinos
+    ProjectCard // cards: EnergyMarket
 }
 Yellow: playCard(CuttingEdgeTechnology) {
     pay(12 MC)
     Graphene<CarbonNanosystems>
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: AquiferPumping
+    ProjectCard // cards: Pets
 }
 
-// no MC paid
 // no MC paid
 Green: playCard(ImportedNitrogen) {
     pay(5 Titanium)
     TerraformRating
     4 Plant
-    ProjectCard
+    ProjectCard // cards: NeutralizerFactory
     // no eligible holder
     3* Microbe
     // no eligible holder
     2* Animal
 }
 
-// no MC paid
 // no MC paid
 Purple: playCard(MartianLumberCorp) {
     pay(3 Steel)
@@ -1730,10 +1564,10 @@ Green: action(ConvertPlantsAction) {
 }
 
 Purple: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: CityParks
 }
 Purple: useStandardProject(SellPatentsProject) {
-    2 MC FROM ProjectCard
+    2 MC FROM ProjectCard // cards: DeimosDownPromo, CarbonateProcessing
 }
 
 Blue: pass
@@ -1774,8 +1608,8 @@ Yellow: playCard(StandardTechnology) {
     pay(6 MC)
     Graphene<CarbonNanosystems>
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: Cartel
+    ProjectCard // cards: Tardigrades
 }
 Yellow: playCard(EnergyMarket) {
     pay(3 MC)
@@ -1844,25 +1678,25 @@ Yellow: Research {
     4 ProjectCard<Selecting>
     -3 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: LavaTubeSettlement
 }
 
 Green: Research {
     4 ProjectCard<Selecting>
     -3 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: AqueductSystems
 }
 
 Purple: Research {
     4 ProjectCard<Selecting>
     -3 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: CallistoPenalMines
 }
 
 Purple: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: Meltworks
 }
 Purple: useAction1(Fish) {
     Animal<Fish>
@@ -1895,14 +1729,13 @@ Yellow: playCard(Pets) {
 
 Green: playCard(AqueductSystems) {
     pay(4 Steel, 1 MC)
-    3 SearchForCard<TagFilter<Class<BuildingTag>>>
+    3 SearchForCard<TagFilter<Class<BuildingTag>>> // cards: HiTechLab, Steelworks, UndergroundCity
 }
 Green: useStandardProject(PowerPlantProject) {
     pay(11 MC)
     PROD[Energy]
 }
 
-// no MC paid
 // no MC paid
 Purple: playCard(CallistoPenalMines) {
     pay(8 Titanium)
@@ -1929,7 +1762,6 @@ Yellow: useAction2(LocalShading) {
 }
 
 // no MC paid
-// no MC paid
 Green: playCard(UndergroundCity) {
     pay(9 Steel)
     NormalCityTile<Amazonis_03_07>
@@ -1940,7 +1772,7 @@ Green: playCard(UndergroundCity) {
 }
 
 Purple: useStandardProject(SellPatentsProject) {
-    2 MC FROM ProjectCard
+    2 MC FROM ProjectCard // cards: WaterSplittingPlant, Meltworks
 }
 Purple: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
@@ -2008,11 +1840,11 @@ Purple: playCard(AdvancedEcosystems) {
 Blue: pass
 
 Yellow: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: Tardigrades
 }
 
 Green: useStandardProject(SellPatentsProject) {
-    7 MC FROM ProjectCard
+    7 MC FROM ProjectCard // cards: ExtractorBalloons, OreProcessor, QuantumExtractor, TundraFarming, DustSeals, HiTechLab, Steelworks
 }
 Green: playCard(Omnicourt) {
     pay(11 MC)
@@ -2053,7 +1885,7 @@ Yellow: playCard(SpaceStation) {
 Green: pass
 
 Purple: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: CityParks
 }
 
 Yellow: playCard(LavaTubeSettlement) {

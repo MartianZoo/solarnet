@@ -1,3 +1,4 @@
+// track-cards: Hand, Selecting
 // Replay: ErraticCarbonCurrentTest
 // Kotlin scenario: test/jvm/dev/martianzoo/tfm/tests/replays/ErraticCarbonCurrentTest.kt
 // Comments retain the source replay's evidence, corrections, and uncertainties.
@@ -16,277 +17,38 @@ Config {
 GlobalEventDeck {
 }
 
-Cards {
+Blue: Setup {
+    20 TerraformRating
     // Source save 0: Blue's third corporation was Splice, Pink's was Mons Insurance.
     // Source save 0 and the final Research drafts in saves 22, 47, 68, 97, 132, 172, 213,
     // 256, and 306 identify the setup and Research offers. The source also identifies the
     // Business Network offers. Test assignments: Herbivores and Predators are invented
     // Invention Contest rejects; the archive names only the retained Media Archives.
-    +CorporationCard<Blue, Hand>: Viron, CrediCor
-    -CorporationCard<Blue, Hand>: Viron
-    -CorporationCard<Blue, Hand>: CrediCor
+    2 CorporationCard // cards: Viron, CrediCor
+    -CorporationCard // cards: Viron
     // Setup
-    +ProjectCard<Blue, Selecting>: Hackers, Lichen, NeutralizerFactory, OrbitalCleanup, Potatoes, Trees, Supermarkets, CityParks, SpaceHotels, ExtractorBalloons
-    // Generation 2
-    +ProjectCard<Blue, Selecting>: SmallAsteroid, HermeticOrderOfMars, CallistoPenalMines, EnergyMarket
-    // Generation 3
-    +ProjectCard<Blue, Selecting>: ResearchCoordination, GreatEscarpmentConsortium, Worms, CaretakerContract
-    // Generation 4
-    +ProjectCard<Blue, Selecting>: AdaptedLichen, EnergyTapping, ResearchOutpost, OutdoorSports
-    // Generation 5
-    +ProjectCard<Blue, Selecting>: NitrogenRichAsteroid, DeuteriumExport, ElectroCatapult, BeamFromAThoriumAsteroid
-    // Generation 6
-    +ProjectCard<Blue, Selecting>: Insects, PowerGrid, JovianEmbassy, SoilFactory
-    // Generation 7
-    +ProjectCard<Blue, Selecting>: IoSulphurResearch, AiCentral, SpaceElevator, IndustrialCenter
-    // Generation 8
-    +ProjectCard<Blue, Selecting>: OlympusConference, NoctisFarming, AqueductSystems, VenusSoils
-    // Generation 9
-    +ProjectCard<Blue, Selecting>: HiredRaiders, Algae, MiningExpedition, Livestock
-    // Invention Contest
-    +ProjectCard<Blue, Selecting>: MediaArchives, Herbivores, Predators
-    // Generation 10
-    +ProjectCard<Blue, Selecting>: AirScrappingExpedition, TropicalResort, ProtectedValley, AcquiredCompany
-    +PreludeCard<Blue, Hand>: UnmiContractor, AlbedoPlants, NewPartner, ResearchNetwork
-    -PreludeCard<Blue, Hand>: UnmiContractor, NewPartner
-    -PreludeCard<Blue, Hand>: AlbedoPlants
-    -PreludeCard<Blue, Hand>: ResearchNetwork
-    +CorporationCard<Pink, Hand>: Ecoline, Inventrix
-    -CorporationCard<Pink, Hand>: Inventrix
-    -CorporationCard<Pink, Hand>: Ecoline
-    // Setup
-    +ProjectCard<Pink, Selecting>: DustSeals, RadSuits, Shuttles, MiningRights, BuildingIndustries, Penguins, VestaShipyard, BactoviralResearch, UrbanizedArea, Ants
-    // Generation 2
-    +ProjectCard<Pink, Selecting>: BigAsteroid, MarsUniversity, ExtremeColdFungus, Bushes
-    // Generation 3
-    +ProjectCard<Pink, Selecting>: Casinos, NitrophilicMoss, QuantumExtractor, ArtificialLake
-    // Generation 4
-    +ProjectCard<Pink, Selecting>: EarthOffice, LargeConvoy, EquatorialMagnetizer, SulphurExports
-    // Generation 5
-    +ProjectCard<Pink, Selecting>: ReleaseOfInertGases, BusinessNetwork, MarsNomads, BioPrintingFacility
-    // Generation 6
-    +ProjectCard<Pink, Selecting>: LavaTubeSettlement, KelpFarming, ImportedGhg, Ironworks
-    // Generation 7
-    +ProjectCard<Pink, Selecting>: EcologicalZone, CarbonNanosystems, CeosFavoriteProject, VenusWaystation
-    // Business Network, generation 7
-    +ProjectCard<Pink, Selecting>: ImportOfAdvancedGhg
-    // Generation 8
-    +ProjectCard<Pink, Selecting>: AsteroidCard, Pets, FreyjaBiodomes, WaterImportFromEuropa
-    // Business Network, generation 8
-    +ProjectCard<Pink, Selecting>: LawSuit
-    // Generation 9
-    +ProjectCard<Pink, Selecting>: Comet, PeroxidePower, Virus, DesignedMicroorganisms
-    // Business Network, generation 9
-    +ProjectCard<Pink, Selecting>: MiningQuota
-    // Generation 10
-    +ProjectCard<Pink, Selecting>: PublicBaths, InvestmentLoan, OreProcessor, LightningHarvest
-    // Business Network, generation 10
-    +ProjectCard<Pink, Selecting>: AerialMappers
-    +PreludeCard<Pink, Hand>: MetalsCompany, BiosphereSupport, GiantSolarCollector, Biolab
-    -PreludeCard<Pink, Hand>: MetalsCompany, GiantSolarCollector
-    -PreludeCard<Pink, Hand>: BiosphereSupport
-    -PreludeCard<Pink, Hand>: Biolab
-    // Setup
-    -ProjectCard<Blue, Selecting>: OrbitalCleanup, Trees, Supermarkets, CityParks
-    -ProjectCard<Blue, Selecting>: Potatoes, Hackers, Lichen, NeutralizerFactory, SpaceHotels, ExtractorBalloons
-    // Generation 2
-    -ProjectCard<Blue, Selecting>: CallistoPenalMines, EnergyMarket
-    -ProjectCard<Blue, Selecting>: SmallAsteroid, HermeticOrderOfMars
-    // Generation 3
-    -ProjectCard<Blue, Selecting>: CaretakerContract
-    -ProjectCard<Blue, Selecting>: ResearchCoordination, GreatEscarpmentConsortium, Worms
-    // Generation 4
-    -ProjectCard<Blue, Selecting>: EnergyTapping, OutdoorSports
-    -ProjectCard<Blue, Selecting>: AdaptedLichen, ResearchOutpost
-    // Generation 5
-    -ProjectCard<Blue, Selecting>: DeuteriumExport, ElectroCatapult, BeamFromAThoriumAsteroid
-    -ProjectCard<Blue, Selecting>: NitrogenRichAsteroid
-    // Generation 6
-    -ProjectCard<Blue, Selecting>: JovianEmbassy, SoilFactory
-    -ProjectCard<Blue, Selecting>: Insects, PowerGrid
-    // Generation 7
-    -ProjectCard<Blue, Selecting>: SpaceElevator, IndustrialCenter
-    -ProjectCard<Blue, Selecting>: IoSulphurResearch, AiCentral
-    -ProjectCard<Blue, Selecting>: AqueductSystems, OlympusConference, NoctisFarming, VenusSoils
-    // Generation 9
-    -ProjectCard<Blue, Selecting>: MiningExpedition, Livestock
-    -ProjectCard<Blue, Selecting>: HiredRaiders, Algae
-    -ProjectCard<Blue, Selecting>: MediaArchives
-    // Invention Contest
-    -ProjectCard<Blue, Selecting>: Herbivores
-    -ProjectCard<Blue, Selecting>: Predators
-    // Generation 10
-    -ProjectCard<Blue, Selecting>: ProtectedValley, AcquiredCompany
-    -ProjectCard<Blue, Selecting>: AirScrappingExpedition, TropicalResort
-    // Setup
-    -ProjectCard<Pink, Selecting>: DustSeals, RadSuits, Shuttles, Penguins, BactoviralResearch, UrbanizedArea
-    -ProjectCard<Pink, Selecting>: VestaShipyard, MiningRights, BuildingIndustries, Ants
-    // Generation 2
-    -ProjectCard<Pink, Selecting>: Bushes
-    -ProjectCard<Pink, Selecting>: ExtremeColdFungus, MarsUniversity, BigAsteroid
-    // Generation 3
-    -ProjectCard<Pink, Selecting>: Casinos, QuantumExtractor, ArtificialLake
-    -ProjectCard<Pink, Selecting>: NitrophilicMoss
-    // Generation 4
-    -ProjectCard<Pink, Selecting>: EquatorialMagnetizer, SulphurExports
-    -ProjectCard<Pink, Selecting>: EarthOffice, LargeConvoy
-    // Generation 5
-    -ProjectCard<Pink, Selecting>: BioPrintingFacility
-    -ProjectCard<Pink, Selecting>: MarsNomads, BusinessNetwork, ReleaseOfInertGases
-    // Generation 6
-    -ProjectCard<Pink, Selecting>: Ironworks
-    -ProjectCard<Pink, Selecting>: ImportedGhg, KelpFarming, LavaTubeSettlement
-    // Generation 7
-    -ProjectCard<Pink, Selecting>: CeosFavoriteProject, VenusWaystation
-    -ProjectCard<Pink, Selecting>: CarbonNanosystems, EcologicalZone
-    -ProjectCard<Pink, Selecting>: ImportOfAdvancedGhg
-    // Generation 8
-    -ProjectCard<Pink, Selecting>: FreyjaBiodomes, WaterImportFromEuropa
-    -ProjectCard<Pink, Selecting>: Pets, AsteroidCard
-    // Business Network, generation 8
-    -ProjectCard<Pink, Selecting>: LawSuit
-    // Generation 9
-    -ProjectCard<Pink, Selecting>: PeroxidePower, DesignedMicroorganisms
-    -ProjectCard<Pink, Selecting>: Virus, Comet
-    // Business Network, generation 9
-    -ProjectCard<Pink, Selecting>: MiningQuota
-    // Generation 10
-    -ProjectCard<Pink, Selecting>: OreProcessor, LightningHarvest
-    -ProjectCard<Pink, Selecting>: InvestmentLoan, PublicBaths
-    // Business Network, generation 10
-    -ProjectCard<Pink, Selecting>: AerialMappers
-    +ProjectCard<Blue, Hand>: Potatoes, Hackers, Lichen, NeutralizerFactory, SpaceHotels, ExtractorBalloons
-    +ProjectCard<Blue, Hand>: Windmills, UndergroundCity, AerobrakedAmmoniaAsteroid
-    +ProjectCard<Blue, Hand>: SmallAsteroid, HermeticOrderOfMars
-    +ProjectCard<Blue, Hand>: ResearchCoordination, GreatEscarpmentConsortium, Worms
-    +ProjectCard<Blue, Hand>: AdaptedLichen, ResearchOutpost
-    +ProjectCard<Blue, Hand>: NitrogenRichAsteroid
-    +ProjectCard<Blue, Hand>: Insects, PowerGrid
-    +ProjectCard<Blue, Hand>: IoSulphurResearch, AiCentral
-    +ProjectCard<Blue, Hand>: AqueductSystems, OlympusConference, NoctisFarming, VenusSoils
-    +ProjectCard<Blue, Hand>: InterstellarColonyShip
-    +ProjectCard<Blue, Hand>: UndergroundDetonations, HeatTrappers, MagneticFieldGeneratorsPromo
-    +ProjectCard<Blue, Hand>: FloatingHabs, ArcticAlgae
-    +ProjectCard<Blue, Hand>: HiredRaiders, Algae
-    +ProjectCard<Blue, Hand>: InventionContest, Zeppelins
-    +ProjectCard<Blue, Hand>: MediaArchives
-    +ProjectCard<Blue, Hand>: AirScrappingExpedition, TropicalResort
-    +ProjectCard<Blue, Hand>: ConvoyFromEuropa, Grass
-    +ProjectCard<Blue, Hand>: Atmoscoop
-    +ProjectCard<Pink, Hand>: VestaShipyard, MiningRights, BuildingIndustries, Ants
-    +ProjectCard<Pink, Hand>: AstraMechanica, Moss, SymbioticFungus
-    +ProjectCard<Pink, Hand>: ExtremeColdFungus, MarsUniversity, BigAsteroid
-    +ProjectCard<Pink, Hand>: NitrophilicMoss
-    +ProjectCard<Pink, Hand>: EarthOffice, LargeConvoy
-    +ProjectCard<Pink, Hand>: NoctisCity, MartianSurvey
-    +ProjectCard<Pink, Hand>: Harvest
-    +ProjectCard<Pink, Hand>: Plantation
-    +ProjectCard<Pink, Hand>: MarsNomads, BusinessNetwork, ReleaseOfInertGases
-    +ProjectCard<Pink, Hand>: ImportedGhg, KelpFarming, LavaTubeSettlement
-    +ProjectCard<Pink, Hand>: CarbonNanosystems, EcologicalZone
-    +ProjectCard<Pink, Hand>: FieldCappedCity
-    +ProjectCard<Pink, Hand>: ImportOfAdvancedGhg
-    +ProjectCard<Pink, Hand>: Pets, AsteroidCard
-    +ProjectCard<Pink, Hand>: Virus, Comet
-    +ProjectCard<Pink, Hand>: EosChasmaNationalPark
-    +ProjectCard<Pink, Hand>: InvestmentLoan, PublicBaths
-    +ProjectCard<Pink, Hand>: Decomposers
-    +ProjectCard<Pink, Hand>: InvestmentLoan
-    +ProjectCard<Pink, Hand>: Harvest
-    +ProjectCard<Pink, Hand>: GreatDamPromo
-    +ProjectCard<Pink, Hand>: ColonizerTrainingCamp
-    -ProjectCard<Blue, Hand>: AerobrakedAmmoniaAsteroid
-    -ProjectCard<Blue, Hand>: Potatoes
-    -ProjectCard<Blue, Hand>: SmallAsteroid
-    -ProjectCard<Blue, Hand>: Lichen
-    -ProjectCard<Blue, Hand>: ResearchCoordination
-    -ProjectCard<Blue, Hand>: SpaceHotels
-    -ProjectCard<Blue, Hand>: ResearchOutpost
-    -ProjectCard<Blue, Hand>: HermeticOrderOfMars
-    -ProjectCard<Blue, Hand>: AdaptedLichen
-    -ProjectCard<Blue, Hand>: Hackers
-    -ProjectCard<Blue, Hand>: NitrogenRichAsteroid
-    -ProjectCard<Blue, Hand>: Windmills
-    -ProjectCard<Blue, Hand>: ExtractorBalloons
-    -ProjectCard<Blue, Hand>: Insects
-    -ProjectCard<Blue, Hand>: Worms
-    -ProjectCard<Blue, Hand>: PowerGrid
-    -ProjectCard<Blue, Hand>: UndergroundCity
-    -ProjectCard<Blue, Hand>: OlympusConference
-    -ProjectCard<Blue, Hand>: AiCentral
-    -ProjectCard<Blue, Hand>: AqueductSystems
-    -ProjectCard<Blue, Hand>: FloatingHabs
-    -ProjectCard<Blue, Hand>: UndergroundDetonations
-    -ProjectCard<Blue, Hand>: InventionContest
-    -ProjectCard<Blue, Hand>: InterstellarColonyShip
-    -ProjectCard<Blue, Hand>: HiredRaiders
-    -ProjectCard<Blue, Hand>: ArcticAlgae
-    -ProjectCard<Blue, Hand>: AirScrappingExpedition
-    -ProjectCard<Blue, Hand>: NoctisFarming
-    -ProjectCard<Blue, Hand>: Atmoscoop
-    -ProjectCard<Blue, Hand>: GreatEscarpmentConsortium
-    -ProjectCard<Blue, Hand>: MediaArchives
-    -ProjectCard<Blue, Hand>: TropicalResort
-    -ProjectCard<Blue, Hand>: Grass, MagneticFieldGeneratorsPromo, HeatTrappers, VenusSoils, IoSulphurResearch, ConvoyFromEuropa, Zeppelins, Algae
-    -ProjectCard<Blue, Hand>: NeutralizerFactory
-    -ProjectCard<Pink, Hand>: MiningRights
-    -ProjectCard<Pink, Hand>: VestaShipyard
-    -ProjectCard<Pink, Hand>: SymbioticFungus
-    -ProjectCard<Pink, Hand>: BigAsteroid
-    -ProjectCard<Pink, Hand>: EarthOffice
-    -ProjectCard<Pink, Hand>: LargeConvoy
-    -ProjectCard<Pink, Hand>: MarsUniversity
-    -ProjectCard<Pink, Hand>: NoctisCity
-    -ProjectCard<Pink, Hand>: Harvest
-    -ProjectCard<Pink, Hand>: MarsNomads
-    -ProjectCard<Pink, Hand>: LavaTubeSettlement
-    -ProjectCard<Pink, Hand>: ImportedGhg
-    -ProjectCard<Pink, Hand>: BuildingIndustries, MartianSurvey
-    -ProjectCard<Pink, Hand>: Moss
-    -ProjectCard<Pink, Hand>: EcologicalZone
-    -ProjectCard<Pink, Hand>: BusinessNetwork
-    -ProjectCard<Pink, Hand>: ImportOfAdvancedGhg
-    -ProjectCard<Pink, Hand>: Ants, ExtremeColdFungus
-    -ProjectCard<Pink, Hand>: NitrophilicMoss
-    -ProjectCard<Pink, Hand>: Pets
-    -ProjectCard<Pink, Hand>: KelpFarming
-    -ProjectCard<Pink, Hand>: AsteroidCard
-    -ProjectCard<Pink, Hand>: Comet
-    -ProjectCard<Pink, Hand>: Virus
-    -ProjectCard<Pink, Hand>: FieldCappedCity
-    -ProjectCard<Pink, Hand>: CarbonNanosystems
-    -ProjectCard<Pink, Hand>: Plantation
-    -ProjectCard<Pink, Hand>: InvestmentLoan
-    -ProjectCard<Pink, Hand>: AstraMechanica
-    -ProjectCard<Pink, Hand>: Decomposers
-    -ProjectCard<Pink, Hand>: Harvest
-    -ProjectCard<Pink, Hand>: InvestmentLoan
-    -ProjectCard<Pink, Hand>: PublicBaths
-    -ProjectCard<Pink, Hand>: EosChasmaNationalPark, GreatDamPromo, ColonizerTrainingCamp
-    -ProjectCard<Pink, Hand>: ReleaseOfInertGases
-}
-
-Blue: Setup {
-    20 TerraformRating
-    CorporationCard
-    10 ProjectCard<Selecting> VIA Blue
-    2 PreludeCard
-    -4 ProjectCard<Selecting>
+    10 ProjectCard<Selecting> VIA Blue // cards: Hackers, Lichen, NeutralizerFactory, OrbitalCleanup, Potatoes, Trees, Supermarkets, CityParks, SpaceHotels, ExtractorBalloons
+    4 PreludeCard // cards: UnmiContractor, AlbedoPlants, NewPartner, ResearchNetwork
+    -2 PreludeCard // cards: UnmiContractor, NewPartner
+    -4 ProjectCard<Selecting> // cards: OrbitalCleanup, Trees, Supermarkets, CityParks
 }
 
 Pink: Setup {
     20 TerraformRating
-    CorporationCard
-    10 ProjectCard<Selecting> VIA Pink
-    2 PreludeCard
-    -6 ProjectCard<Selecting>
+    2 CorporationCard // cards: Ecoline, Inventrix
+    -CorporationCard // cards: Inventrix
+    // Setup
+    10 ProjectCard<Selecting> VIA Pink // cards: DustSeals, RadSuits, Shuttles, MiningRights, BuildingIndustries, Penguins, VestaShipyard, BactoviralResearch, UrbanizedArea, Ants
+    4 PreludeCard // cards: MetalsCompany, BiosphereSupport, GiantSolarCollector, Biolab
+    -2 PreludeCard // cards: MetalsCompany, GiantSolarCollector
+    -6 ProjectCard<Selecting> // cards: DustSeals, RadSuits, Shuttles, Penguins, BactoviralResearch, UrbanizedArea
 }
 
 // Generation 1
 Blue: playCard(CrediCor) {
     57 MC VIA CrediCor
     pay(18 MC)
-    6 ProjectCard<Hand FROM Selecting>
+    6 ProjectCard<Hand FROM Selecting> // cards: Potatoes, Hackers, Lichen, NeutralizerFactory, SpaceHotels, ExtractorBalloons
 }
 
 Pink: playCard(Ecoline) {
@@ -294,7 +56,7 @@ Pink: playCard(Ecoline) {
     3 Plant
     PROD[2 Plant]
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: VestaShipyard, MiningRights, BuildingIndustries, Ants
 }
 
 Blue: playCard(AlbedoPlants) {
@@ -304,7 +66,7 @@ Blue: playCard(AlbedoPlants) {
 }
 Blue: playCard(ResearchNetwork) {
     PROD[MC]
-    3 ProjectCard
+    3 ProjectCard // cards: Windmills, UndergroundCity, AerobrakedAmmoniaAsteroid
 }
 
 Pink: playCard(BiosphereSupport) {
@@ -313,7 +75,7 @@ Pink: playCard(BiosphereSupport) {
 }
 Pink: playCard(Biolab) {
     PROD[Plant]
-    3 ProjectCard
+    3 ProjectCard // cards: AstraMechanica, Moss, SymbioticFungus
 }
 
 Blue: playCard(AerobrakedAmmoniaAsteroid) {
@@ -358,17 +120,19 @@ Blue: WorldGovernment {
 
 // Generation 2
 Blue: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 2
+    4 ProjectCard<Selecting> // cards: SmallAsteroid, HermeticOrderOfMars, CallistoPenalMines, EnergyMarket
+    -2 ProjectCard<Selecting> // cards: CallistoPenalMines, EnergyMarket
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: SmallAsteroid, HermeticOrderOfMars
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Generation 2
+    4 ProjectCard<Selecting> // cards: BigAsteroid, MarsUniversity, ExtremeColdFungus, Bushes
+    -ProjectCard<Selecting> // cards: Bushes
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: ExtremeColdFungus, MarsUniversity, BigAsteroid
 }
 
 Blue: assert(=32 MC, =0 Steel, =0 Titanium, =3 Plant, =0 Energy, =6 Heat)
@@ -394,7 +158,7 @@ Blue: playCard(Potatoes) {
 }
 
 Pink: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: SymbioticFungus
 }
 
 Blue: action(ConvertHeatAction) {
@@ -443,17 +207,19 @@ Pink: WorldGovernment {
 
 // Generation 3
 Blue: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Generation 3
+    4 ProjectCard<Selecting> // cards: ResearchCoordination, GreatEscarpmentConsortium, Worms, CaretakerContract
+    -ProjectCard<Selecting> // cards: CaretakerContract
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: ResearchCoordination, GreatEscarpmentConsortium, Worms
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -3 ProjectCard<Selecting>
+    // Generation 3
+    4 ProjectCard<Selecting> // cards: Casinos, NitrophilicMoss, QuantumExtractor, ArtificialLake
+    -3 ProjectCard<Selecting> // cards: Casinos, QuantumExtractor, ArtificialLake
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: NitrophilicMoss
 }
 
 Blue: assert(=21 MC, =0 Steel, =0 Titanium, =4 Plant, =0 Energy, =8 Heat)
@@ -512,17 +278,19 @@ Blue: WorldGovernment {
 
 // Generation 4
 Blue: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 4
+    4 ProjectCard<Selecting> // cards: AdaptedLichen, EnergyTapping, ResearchOutpost, OutdoorSports
+    -2 ProjectCard<Selecting> // cards: EnergyTapping, OutdoorSports
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: AdaptedLichen, ResearchOutpost
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 4
+    4 ProjectCard<Selecting> // cards: EarthOffice, LargeConvoy, EquatorialMagnetizer, SulphurExports
+    -2 ProjectCard<Selecting> // cards: EquatorialMagnetizer, SulphurExports
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: EarthOffice, LargeConvoy
 }
 
 Blue: assert(=29 MC, =0 Steel, =0 Titanium, =3 Plant, =0 Energy, =4 Heat)
@@ -545,10 +313,10 @@ Blue: playCard(ResearchOutpost) {
 Pink: playCard(LargeConvoy) {
     pay(5 Titanium, 18 MC)
     5 Plant
-    2 ProjectCard
+    2 ProjectCard // cards: NoctisCity, MartianSurvey
     OceanTile<Hellas_5_6>
     TerraformRating
-    ProjectCard
+    ProjectCard // cards: Harvest
 }
 Pink: action(ConvertPlantsAction) {
     pay(7 Plant)
@@ -568,8 +336,8 @@ Blue: playCard(HermeticOrderOfMars) {
 Pink: playCard(MarsUniversity) {
     pay(4 Steel)
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: NoctisCity
+    ProjectCard // cards: Plantation
 }
 
 Blue: playCard(AdaptedLichen) {
@@ -602,17 +370,19 @@ Pink: WorldGovernment {
 
 // Generation 5
 Blue: Research {
-    4 ProjectCard<Selecting>
-    -3 ProjectCard<Selecting>
+    // Generation 5
+    4 ProjectCard<Selecting> // cards: NitrogenRichAsteroid, DeuteriumExport, ElectroCatapult, BeamFromAThoriumAsteroid
+    -3 ProjectCard<Selecting> // cards: DeuteriumExport, ElectroCatapult, BeamFromAThoriumAsteroid
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: NitrogenRichAsteroid
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Generation 5
+    4 ProjectCard<Selecting> // cards: ReleaseOfInertGases, BusinessNetwork, MarsNomads, BioPrintingFacility
+    -ProjectCard<Selecting> // cards: BioPrintingFacility
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: MarsNomads, BusinessNetwork, ReleaseOfInertGases
 }
 
 Blue: assert(=29 MC, =0 Steel, =0 Titanium, =8 Plant, =0 Energy, =11 Heat)
@@ -623,7 +393,7 @@ Blue: assert(=5 Generation, =6 TemperatureStep, =4 OxygenStep, =2 OceanTile, =0 
 
 // Database save 98 evidence: after both research purchases.
 Blue: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: Hackers
 }
 Blue: playCard(NitrogenRichAsteroid) {
     pay(30 MC)
@@ -725,17 +495,19 @@ Blue: WorldGovernment {
 
 // Generation 6
 Blue: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 6
+    4 ProjectCard<Selecting> // cards: Insects, PowerGrid, JovianEmbassy, SoilFactory
+    -2 ProjectCard<Selecting> // cards: JovianEmbassy, SoilFactory
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: Insects, PowerGrid
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Generation 6
+    4 ProjectCard<Selecting> // cards: LavaTubeSettlement, KelpFarming, ImportedGhg, Ironworks
+    -ProjectCard<Selecting> // cards: Ironworks
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: ImportedGhg, KelpFarming, LavaTubeSettlement
 }
 
 Blue: assert(=32 MC, =0 Steel, =0 Titanium, =8 Plant, =1 Energy, =7 Heat)
@@ -793,7 +565,7 @@ Blue: playCard(Worms) {
 }
 
 Pink: useStandardProject(SellPatentsProject) {
-    2 MC FROM ProjectCard
+    2 MC FROM ProjectCard // cards: BuildingIndustries, MartianSurvey
 }
 
 Blue: useAction2(ExtractorBalloons) {
@@ -834,17 +606,19 @@ Pink: WorldGovernment {
 
 // Generation 7
 Blue: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 7
+    4 ProjectCard<Selecting> // cards: IoSulphurResearch, AiCentral, SpaceElevator, IndustrialCenter
+    -2 ProjectCard<Selecting> // cards: SpaceElevator, IndustrialCenter
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: IoSulphurResearch, AiCentral
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 7
+    4 ProjectCard<Selecting> // cards: EcologicalZone, CarbonNanosystems, CeosFavoriteProject, VenusWaystation
+    -2 ProjectCard<Selecting> // cards: CeosFavoriteProject, VenusWaystation
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: CarbonNanosystems, EcologicalZone
 }
 
 Blue: assert(=34 MC, =1 Steel, =0 Titanium, =17 Plant, =1 Energy, =12 Heat)
@@ -882,7 +656,7 @@ Pink: action(ConvertPlantsAction) {
     pay(7 Plant)
     GreeneryTile<Hellas_7_6>
     OxygenStep
-    ProjectCard
+    ProjectCard // cards: FieldCappedCity
     TerraformRating
 }
 
@@ -924,10 +698,11 @@ Pink: playCard(BusinessNetwork) {
 }
 // keep the offered Business Network card
 Pink: useAction1(BusinessNetwork) {
-    ProjectCard<Selecting>
+    // Business Network, generation 7
+    ProjectCard<Selecting> // cards: ImportOfAdvancedGhg
     -0 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: ImportOfAdvancedGhg
 }
 
 Blue: action(ConvertHeatAction) {
@@ -942,7 +717,7 @@ Pink: playCard(ImportOfAdvancedGhg) {
     PROD[2 Heat]
 }
 Pink: useStandardProject(SellPatentsProject) {
-    2 MC FROM ProjectCard
+    2 MC FROM ProjectCard // cards: Ants, ExtremeColdFungus
 }
 
 Blue: useAction1(ExtractorBalloons) {
@@ -983,19 +758,21 @@ Blue: WorldGovernment {
 
 // Generation 8
 Blue: Research {
-    4 ProjectCard<Selecting>
+    // Generation 8
+    4 ProjectCard<Selecting> // cards: OlympusConference, NoctisFarming, AqueductSystems, VenusSoils
 
     // discard no research cards
     -0 ProjectCard<Selecting>
     pay(12 MC)
-    4 ProjectCard<Hand FROM Selecting>
+    4 ProjectCard<Hand FROM Selecting> // cards: AqueductSystems, OlympusConference, NoctisFarming, VenusSoils
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 8
+    4 ProjectCard<Selecting> // cards: AsteroidCard, Pets, FreyjaBiodomes, WaterImportFromEuropa
+    -2 ProjectCard<Selecting> // cards: FreyjaBiodomes, WaterImportFromEuropa
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: Pets, AsteroidCard
 }
 
 Blue: assert(=30 MC, =2 Steel, =0 Titanium, =20 Plant, =3 Energy, =9 Heat)
@@ -1028,20 +805,21 @@ Blue: playCard(AiCentral) {
     pay(20 MC)
     PROD[-Energy]
     4 MC
-    ProjectCard FROM Science<OlympusConference>
+    ProjectCard FROM Science<OlympusConference> // cards: InterstellarColonyShip
 }
 
 Pink: useAction1(BusinessNetwork) {
-    ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Business Network, generation 8
+    ProjectCard<Selecting> // cards: LawSuit
+    -ProjectCard<Selecting> // cards: LawSuit
 }
 
 Blue: playCard(AqueductSystems) {
     pay(8 MC)
-    3 SearchForCard<TagFilter<Class<BuildingTag>>>
+    3 SearchForCard<TagFilter<Class<BuildingTag>>> // cards: UndergroundDetonations, HeatTrappers, MagneticFieldGeneratorsPromo
 }
 Blue: useAction1(AiCentral) {
-    2 ProjectCard
+    2 ProjectCard // cards: FloatingHabs, ArcticAlgae
 }
 
 Pink: useAction1(MarsNomads) {
@@ -1082,7 +860,7 @@ Pink: playCard(KelpFarming) {
 }
 
 Blue: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: UndergroundDetonations
 }
 Blue: useAction1(FloatingHabs) {
     pay(2 MC)
@@ -1126,17 +904,19 @@ Pink: WorldGovernment {
 
 // Generation 9
 Blue: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 9
+    4 ProjectCard<Selecting> // cards: HiredRaiders, Algae, MiningExpedition, Livestock
+    -2 ProjectCard<Selecting> // cards: MiningExpedition, Livestock
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: HiredRaiders, Algae
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 9
+    4 ProjectCard<Selecting> // cards: Comet, PeroxidePower, Virus, DesignedMicroorganisms
+    -2 ProjectCard<Selecting> // cards: PeroxidePower, DesignedMicroorganisms
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: Virus, Comet
 }
 
 Blue: assert(=38 MC, =2 Steel, =0 Titanium, =21 Plant, =2 Energy, =8 Heat)
@@ -1180,13 +960,14 @@ Pink: playCard(Comet) {
 }
 
 Blue: useAction1(AiCentral) {
-    2 ProjectCard
+    2 ProjectCard // cards: InventionContest, Zeppelins
 }
 Blue: playCard(InventionContest) {
     pay(1 MC)
-    3 ProjectCard<Selecting> VIA InventionContest
+    // Invention Contest
+    3 ProjectCard<Selecting> VIA InventionContest // cards: MediaArchives, Herbivores, Predators
     Science<OlympusConference>
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: MediaArchives
 }
 
 Pink: playCard(Virus) {
@@ -1233,7 +1014,7 @@ Blue: action(FundAwardAction) {
 }
 
 Pink: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: FieldCappedCity
 }
 
 Blue: action(ConvertPlantsAction) {
@@ -1244,20 +1025,21 @@ Blue: action(ConvertPlantsAction) {
 }
 
 Pink: useAction1(BusinessNetwork) {
-    ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Business Network, generation 9
+    ProjectCard<Selecting> // cards: MiningQuota
+    -ProjectCard<Selecting> // cards: MiningQuota
 }
 // no MC remainder
 Pink: playCard(CarbonNanosystems) {
     pay(7 Steel)
     Graphene<CarbonNanosystems>
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: Plantation
+    ProjectCard // cards: EosChasmaNationalPark
 }
 
 Blue: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: ArcticAlgae
 }
 
 Pink: pass
@@ -1296,17 +1078,19 @@ Blue: WorldGovernment {
 
 // Generation 10
 Blue: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 10
+    4 ProjectCard<Selecting> // cards: AirScrappingExpedition, TropicalResort, ProtectedValley, AcquiredCompany
+    -2 ProjectCard<Selecting> // cards: ProtectedValley, AcquiredCompany
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: AirScrappingExpedition, TropicalResort
 }
 
 Pink: Research {
-    4 ProjectCard<Selecting>
-    -2 ProjectCard<Selecting>
+    // Generation 10
+    4 ProjectCard<Selecting> // cards: PublicBaths, InvestmentLoan, OreProcessor, LightningHarvest
+    -2 ProjectCard<Selecting> // cards: OreProcessor, LightningHarvest
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: InvestmentLoan, PublicBaths
 }
 
 Blue: assert(=42 MC, =4 Steel, =1 Titanium, =20 Plant, =2 Energy, =6 Heat)
@@ -1320,15 +1104,16 @@ Pink: useStandardProject(AirScrappingProject) {
     pay(15 MC)
     VenusStep
     TerraformRating
-    ProjectCard
+    ProjectCard // cards: Decomposers
 }
 Pink: useAction1(BusinessNetwork) {
-    ProjectCard<Selecting>
-    -ProjectCard<Selecting>
+    // Business Network, generation 10
+    ProjectCard<Selecting> // cards: AerialMappers
+    -ProjectCard<Selecting> // cards: AerialMappers
 }
 
 Blue: useAction1(AiCentral) {
-    2 ProjectCard
+    2 ProjectCard // cards: ConvoyFromEuropa, Grass
 }
 
 // The source records an explicit unused second action.
@@ -1363,8 +1148,8 @@ Pink: playCard(AstraMechanica) {
     ProjectCard FROM PlayedEvent<Class<InvestmentLoan>> VIA TakeEventCard
     ProjectCard FROM PlayedEvent<Class<Harvest>> VIA TakeEventCard
     selectTask(-ProjectCard! THEN ProjectCard!)
-    -ProjectCard
-    ProjectCard
+    -ProjectCard // cards: Decomposers
+    ProjectCard // cards: GreatDamPromo
 }
 
 Blue: action(FundAwardAction) {
@@ -1380,7 +1165,7 @@ Pink: playCard(Harvest) {
 Pink: useAction1(MarsNomads) {
     selectTask(NomadsMarker<Hellas_8_5> FROM NomadsMarker<Hellas_8_6>! THEN Placement<Hellas_8_5>!)
     NomadsMarker<Hellas_8_5> FROM NomadsMarker<Hellas_8_6>
-    ProjectCard
+    ProjectCard // cards: ColonizerTrainingCamp
 }
 
 Blue: playCard(NoctisFarming) {
@@ -1410,7 +1195,7 @@ Blue: action(ConvertPlantsAction) {
     GreeneryTile<Hellas_3_7>
     0 OxygenStep
     Plant
-    ProjectCard
+    ProjectCard // cards: Atmoscoop
 }
 Blue: action(ConvertPlantsAction) {
     pay(8 Plant)
@@ -1445,7 +1230,7 @@ Blue: useAction2(ExtractorBalloons) {
 }
 
 Pink: useStandardProject(SellPatentsProject) {
-    3 MC FROM ProjectCard
+    3 MC FROM ProjectCard // cards: EosChasmaNationalPark, GreatDamPromo, ColonizerTrainingCamp
 }
 Pink: playCard(ReleaseOfInertGases) {
     pay(14 MC)
@@ -1453,7 +1238,7 @@ Pink: playCard(ReleaseOfInertGases) {
 }
 
 Blue: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: GreatEscarpmentConsortium
 }
 Blue: playCard(MediaArchives) {
     pay(7 MC)
@@ -1468,7 +1253,7 @@ Blue: playCard(TropicalResort) {
     PROD[3 MC]
 }
 Blue: useStandardProject(SellPatentsProject) {
-    8 MC FROM ProjectCard
+    8 MC FROM ProjectCard // cards: Grass, MagneticFieldGeneratorsPromo, HeatTrappers, VenusSoils, IoSulphurResearch, ConvoyFromEuropa, Zeppelins, Algae
 }
 Blue: useAction1(FloatingHabs) {
     pay(2 MC)

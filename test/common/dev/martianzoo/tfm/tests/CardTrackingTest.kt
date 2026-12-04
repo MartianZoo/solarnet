@@ -444,6 +444,67 @@ internal class CardTrackingTest : TfmSandboxTest() {
   }
 
   @Test
+  internal fun inventionContestPreservesLaterDiscardNamesAcrossCleanupAndRollback() {
+    val (tracking, player) = newTrackedGame(requireSelectingNames = true)
+    val agent = agents[player]
+    agents.runSystem("Generation")
+    tracking.expectArrivals(player, InventionContest)
+    agent.runOperation("ProjectCard, 2 MC")
+    tracking.expectArrivals(
+        player,
+        MassConverter,
+        SecurityFleet,
+        Penguins,
+        location = cn("Selecting"),
+    )
+    tracking.expectArrivals(player, MassConverter)
+    // These choices belong to a later offer, even though Security Fleet is also rejected now.
+    tracking.expectDepartures(player, AcquiredCompany, SecurityFleet, location = cn("Selecting"))
+    fun play() {
+      agent.runOperation("UseAction<PlayCardAction, Action1>") {
+        doTasks(
+            "PlayCard<Class<ProjectCard>, Class<$InventionContest>>",
+            "2 Pay<> FROM MC",
+            "3 ProjectCard<Selecting>",
+            "ProjectCard<Hand FROM Selecting>",
+        )
+      }
+    }
+    val before = game.timeline.checkpoint()
+    shouldThrow<IllegalStateException> {
+      game.timeline.atomic {
+        play()
+        tracking.hand(player, location = cn("Selecting")) shouldBe emptySet()
+        error("Later work failed")
+      }
+    }
+    tracking.hand(player) shouldBe setOf(InventionContest)
+    play()
+    val after = game.timeline.checkpoint()
+    tracking.hand(player) shouldBe setOf(MassConverter)
+    tracking.hand(player, location = cn("Selecting")) shouldBe emptySet()
+    game.timeline.seek(before)
+    tracking.hand(player) shouldBe setOf(InventionContest)
+    game.timeline.seek(after)
+    tracking.hand(player) shouldBe setOf(MassConverter)
+    tracking.hand(player, location = cn("Selecting")) shouldBe emptySet()
+    tracking.expectArrivals(
+        player,
+        AcquiredCompany,
+        SecurityFleet,
+        MicroMills,
+        location = cn("Selecting"),
+    )
+    agent.runOperation("3 ProjectCard<Selecting>")
+    agent.runOperation("-2 ProjectCard<Selecting>")
+    tracking.hand(player, location = cn("Selecting")) shouldBe setOf(MicroMills)
+    tracking.expectArrivals(player, MicroMills)
+    agent.runOperation("ProjectCard<Hand FROM Selecting>")
+    tracking.hand(player) shouldBe setOf(MassConverter, MicroMills)
+    tracking.requireComplete()
+  }
+
+  @Test
   internal fun trackedOfferRecordsItsChoicesAndChecksTheHandTransfer() {
     val (tracking, player) = newTrackedGame(requireSelectingNames = true)
     val agent = agents[player]

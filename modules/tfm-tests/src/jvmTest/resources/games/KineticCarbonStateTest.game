@@ -1,3 +1,4 @@
+// track-cards: Hand
 // Replay: KineticCarbonStateTest
 // Kotlin scenario: test/jvm/dev/martianzoo/tfm/tests/replays/KineticCarbonStateTest.kt
 // Comments retain the source replay's evidence, corrections, and uncertainties.
@@ -23,96 +24,13 @@ SetupRules {
     CLASS SoloTileLocations : PlaceNeutralTiles<Hellas_3_4, Hellas_2_4, Hellas_7_6, Hellas_7_7>
 }
 
-Cards {
-    +CorporationCard<Blue, Hand>: CheungShingMars, Inventrix, SaturnSystems
-    -CorporationCard<Blue, Hand>: Inventrix, SaturnSystems
-    -CorporationCard<Blue, Hand>: CheungShingMars
-    +PreludeCard<Blue, Hand>: FloatingTradeHub, AppliedScience, VenusContract, SpaceLanes
-    -PreludeCard<Blue, Hand>: FloatingTradeHub, SpaceLanes
-    -PreludeCard<Blue, Hand>: VenusContract
-    -PreludeCard<Blue, Hand>: AppliedScience
-    +ProjectCard<Blue, Hand>: EarthOffice, FloatingRefinery, AdaptedLichen, OptimalAerobraking, Lichen
-    +ProjectCard<Blue, Hand>: CorroderSuits
-    +ProjectCard<Blue, Hand>: FloaterTechnology, PioneerSettlement
-    +ProjectCard<Blue, Hand>: MartianSurvey, LunarMining, BusinessNetwork
-    +ProjectCard<Blue, Hand>: Capital
-    +ProjectCard<Blue, Hand>: Flooding, SkyDocks
-    +ProjectCard<Blue, Hand>: BribedCommittee, ArcticAlgae
-    +ProjectCard<Blue, Hand>: SulphurEatingBacteria
-    +ProjectCard<Blue, Hand>: Steelworks
-    +ProjectCard<Blue, Hand>: SubCrustMeasurements, GhgImportFromVenus
-    +ProjectCard<Blue, Hand>: WaterSplittingPlant
-    +ProjectCard<Blue, Hand>: AirRaid, TransNeptuneProbe
-    +ProjectCard<Blue, Hand>: LavaFlows
-    +ProjectCard<Blue, Hand>: Grass, RobotPollinators, FloaterPrototypes
-    +ProjectCard<Blue, Hand>: MiningColony
-    +ProjectCard<Blue, Hand>: ImportOfAdvancedGhg, ForcedPrecipitation
-    +ProjectCard<Blue, Hand>: VenusSoils
-    +ProjectCard<Blue, Hand>: OreProcessor
-    +ProjectCard<Blue, Hand>: Heather
-    +ProjectCard<Blue, Hand>: ResearchColony, TerraformingContract
-    +ProjectCard<Blue, Hand>: AerialMappers
-    +ProjectCard<Blue, Hand>: ResearchOutpost, DustSeals
-    +ProjectCard<Blue, Hand>: VenusOrbitalSurvey, Gyropolis, Pets
-    +ProjectCard<Blue, Hand>: InvestmentLoan
-    +ProjectCard<Blue, Hand>: Greenhouses, Comet, MiningExpedition
-    +ProjectCard<Blue, Hand>: NitrogenRichAsteroid
-    +ProjectCard<Blue, Hand>: SoilStudies
-    +ProjectCard<Blue, Hand>: BioPrintingFacility
-    +ProjectCard<Blue, Hand>: Teslaract
-    -ProjectCard<Blue, Hand>: EarthOffice
-    -ProjectCard<Blue, Hand>: CorroderSuits
-    -ProjectCard<Blue, Hand>: FloatingRefinery
-    -ProjectCard<Blue, Hand>: AdaptedLichen
-    -ProjectCard<Blue, Hand>: OptimalAerobraking
-    -ProjectCard<Blue, Hand>: FloaterTechnology
-    -ProjectCard<Blue, Hand>: BusinessNetwork
-    -ProjectCard<Blue, Hand>: MartianSurvey
-    -ProjectCard<Blue, Hand>: SkyDocks
-    -ProjectCard<Blue, Hand>: LunarMining
-    -ProjectCard<Blue, Hand>: Flooding
-    -ProjectCard<Blue, Hand>: PioneerSettlement
-    -ProjectCard<Blue, Hand>: BribedCommittee
-    -ProjectCard<Blue, Hand>: GhgImportFromVenus
-    -ProjectCard<Blue, Hand>: SubCrustMeasurements
-    -ProjectCard<Blue, Hand>: AirRaid
-    -ProjectCard<Blue, Hand>: SulphurEatingBacteria
-    -ProjectCard<Blue, Hand>: ArcticAlgae
-    -ProjectCard<Blue, Hand>: TransNeptuneProbe
-    -ProjectCard<Blue, Hand>: MiningColony
-    -ProjectCard<Blue, Hand>: Lichen
-    -ProjectCard<Blue, Hand>: Steelworks
-    -ProjectCard<Blue, Hand>: LavaFlows
-    -ProjectCard<Blue, Hand>: ForcedPrecipitation
-    -ProjectCard<Blue, Hand>: FloaterPrototypes
-    -ProjectCard<Blue, Hand>: ImportOfAdvancedGhg
-    -ProjectCard<Blue, Hand>: ResearchColony
-    -ProjectCard<Blue, Hand>: ResearchOutpost
-    -ProjectCard<Blue, Hand>: WaterSplittingPlant
-    -ProjectCard<Blue, Hand>: TerraformingContract
-    -ProjectCard<Blue, Hand>: InvestmentLoan
-    -ProjectCard<Blue, Hand>: Pets
-    -ProjectCard<Blue, Hand>: VenusSoils
-    -ProjectCard<Blue, Hand>: Grass
-    -ProjectCard<Blue, Hand>: Heather
-    -ProjectCard<Blue, Hand>: RobotPollinators
-    -ProjectCard<Blue, Hand>: Gyropolis
-    -ProjectCard<Blue, Hand>: Comet
-    -ProjectCard<Blue, Hand>: Greenhouses
-    -ProjectCard<Blue, Hand>: SoilStudies
-    -ProjectCard<Blue, Hand>: Capital
-    -ProjectCard<Blue, Hand>: OreProcessor, AerialMappers, DustSeals, VenusOrbitalSurvey
-    -ProjectCard<Blue, Hand>: MiningExpedition
-    -ProjectCard<Blue, Hand>: Teslaract
-    -ProjectCard<Blue, Hand>: NitrogenRichAsteroid
-    -ProjectCard<Blue, Hand>: BioPrintingFacility
-}
-
 Blue: Setup {
     14 TerraformRating
-    CorporationCard
+    3 CorporationCard // cards: CheungShingMars, Inventrix, SaturnSystems
+    -2 CorporationCard // cards: Inventrix, SaturnSystems
     10 ProjectCard<Selecting> VIA Blue
-    2 PreludeCard
+    4 PreludeCard // cards: FloatingTradeHub, AppliedScience, VenusContract, SpaceLanes
+    -2 PreludeCard // cards: FloatingTradeHub, SpaceLanes
     // Player-record evidence: neutral cities at 17 and 49, greenery at 11 and 50.
     -SelectedMiranda
     -5 ProjectCard<Selecting>
@@ -123,11 +41,11 @@ Blue: playCard(CheungShingMars) {
     44 MC VIA CheungShingMars
     PROD[3 MC]
     pay(15 MC)
-    5 ProjectCard<Hand FROM Selecting>
+    5 ProjectCard<Hand FROM Selecting> // cards: EarthOffice, FloatingRefinery, AdaptedLichen, OptimalAerobraking, Lichen
 }
 
 Blue: playCard(VenusContract) {
-    SearchForCard<TagFilter<Class<VenusTag>>>
+    SearchForCard<TagFilter<Class<VenusTag>>> // cards: CorroderSuits
     TerraformRating
 }
 Blue: playCard(AppliedScience) {
@@ -183,7 +101,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[0], after World Government.
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: FloaterTechnology, PioneerSettlement
 }
 
 Blue: useAction2(FloatingRefinery) {
@@ -221,7 +139,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[1], after World Government.
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: MartianSurvey, LunarMining, BusinessNetwork
 }
 
 Blue: playCard(BusinessNetwork) {
@@ -233,7 +151,7 @@ Blue: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
     -0 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: Capital
 }
 Blue: useAction1(FloaterTechnology) {
     Floater<FloatingRefinery>
@@ -249,7 +167,7 @@ Blue: useAction1(AppliedScience) {
 }
 Blue: playCard(MartianSurvey) {
     pay(9 MC)
-    2 ProjectCard
+    2 ProjectCard // cards: Flooding, SkyDocks
 }
 Blue: playCard(SkyDocks) {
     pay(4 Titanium, 3 MC)
@@ -280,7 +198,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[2], after World Government.
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: BribedCommittee, ArcticAlgae
 }
 
 // keep the Business Network card
@@ -288,7 +206,7 @@ Blue: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
     -0 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: SulphurEatingBacteria
 }
 Blue: useAction1(FloaterTechnology) {
     Floater<FloatingRefinery>
@@ -297,7 +215,7 @@ Blue: playCard(Flooding) {
     pay(6 MC)
     OceanTile<Hellas_5_6>
     TerraformRating
-    ProjectCard
+    ProjectCard // cards: Steelworks
     2 MC
 }
 Blue: useAction1(AppliedScience) {
@@ -340,7 +258,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[3], after World Government.
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: SubCrustMeasurements, GhgImportFromVenus
 }
 
 Blue: useAction1(BusinessNetwork) {
@@ -370,7 +288,7 @@ Blue: playCard(SubCrustMeasurements) {
     pay(14 MC)
 }
 Blue: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: WaterSplittingPlant
 }
 Blue: pass
 
@@ -394,14 +312,14 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[4], after World Government.
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: AirRaid, TransNeptuneProbe
 }
 
 Blue: useAction1(FloaterTechnology) {
     Floater<FloatingRefinery>
 }
 Blue: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: LavaFlows
 }
 Blue: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
@@ -469,7 +387,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[5], after World Government.
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: Grass, RobotPollinators, FloaterPrototypes
 }
 
 Blue: action(ConvertHeatAction) {
@@ -484,7 +402,7 @@ Blue: useAction2(FloatingRefinery) {
     2 MC
 }
 Blue: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: MiningColony
 }
 Blue: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
@@ -514,7 +432,7 @@ Blue: playCard(Lichen) {
 }
 // Test inference: the log gives the sale count, but omits the card identities.
 Blue: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: Steelworks
 }
 Blue: playCard(LavaFlows) {
     pay(17 MC)
@@ -552,7 +470,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[6], after World Government.
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: ImportOfAdvancedGhg, ForcedPrecipitation
 }
 
 Blue: useAction2(FloatingRefinery) {
@@ -571,7 +489,7 @@ Blue: useAction2(ForcedPrecipitation) {
     -2 Floater<ForcedPrecipitation>
     VenusStep
     TerraformRating
-    ProjectCard
+    ProjectCard // cards: VenusSoils
     3 MC
 }
 Blue: action(ConvertHeatAction) {
@@ -580,7 +498,7 @@ Blue: action(ConvertHeatAction) {
     TerraformRating
 }
 Blue: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: OreProcessor
 }
 Blue: useAction1(FloaterTechnology) {
     Floater<ForcedPrecipitation>
@@ -590,7 +508,7 @@ Blue: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
     -0 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: Heather
 }
 Blue: playCard(ImportOfAdvancedGhg) {
     pay(1 Titanium, 2 MC)
@@ -633,7 +551,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[7], after World Government.
     -2 ProjectCard<Selecting>
     pay(6 MC)
-    2 ProjectCard<Hand FROM Selecting>
+    2 ProjectCard<Hand FROM Selecting> // cards: ResearchColony, TerraformingContract
 }
 
 Blue: action(ConvertHeatAction) {
@@ -642,7 +560,7 @@ Blue: action(ConvertHeatAction) {
     TerraformRating
 }
 Blue: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: AerialMappers
 }
 Blue: useAction1(FloaterTechnology) {
     Floater<ForcedPrecipitation>
@@ -662,7 +580,7 @@ Blue: useAction1(BusinessNetwork) {
 }
 Blue: playCard(ResearchColony) {
     pay(6 Titanium, 1 MC)
-    2 ProjectCard
+    2 ProjectCard // cards: ResearchOutpost, DustSeals
     Colony<Titan>
     3 Floater<ForcedPrecipitation>
 }
@@ -687,7 +605,7 @@ Blue: action(ConvertPlantsAction) {
 }
 // Test inference: the log gives the sale count, but omits the card identities.
 Blue: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: WaterSplittingPlant
 }
 Blue: useAction1(SulphurEatingBacteria) {
     Microbe<SulphurEatingBacteria>
@@ -718,7 +636,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[8], after World Government.
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: VenusOrbitalSurvey, Gyropolis, Pets
 }
 
 Blue: action(ConvertHeatAction) {
@@ -727,7 +645,7 @@ Blue: action(ConvertHeatAction) {
     TerraformRating
 }
 Blue: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: InvestmentLoan
 }
 Blue: useAction2(FloatingRefinery) {
     -2 Floater<FloatingRefinery>
@@ -842,7 +760,7 @@ Blue: Research {
     // Player-record evidence: globalsPerGeneration[9], after World Government.
     -ProjectCard<Selecting>
     pay(9 MC)
-    3 ProjectCard<Hand FROM Selecting>
+    3 ProjectCard<Hand FROM Selecting> // cards: Greenhouses, Comet, MiningExpedition
 }
 
 Blue: action(ConvertHeatAction) {
@@ -851,14 +769,14 @@ Blue: action(ConvertHeatAction) {
     TerraformRating
 }
 Blue: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: NitrogenRichAsteroid
 }
 // keep the Business Network card
 Blue: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
     -0 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: SoilStudies
 }
 Blue: action(TradeAction, 3) {
     pay(3 Titanium)
@@ -963,18 +881,18 @@ Blue: action(ConvertHeatAction) {
     TerraformRating
 }
 Blue: useAction1(SubCrustMeasurements) {
-    ProjectCard
+    ProjectCard // cards: BioPrintingFacility
 }
 // keep the Business Network card
 Blue: useAction1(BusinessNetwork) {
     ProjectCard<Selecting>
     -0 ProjectCard<Selecting>
     pay(3 MC)
-    ProjectCard<Hand FROM Selecting>
+    ProjectCard<Hand FROM Selecting> // cards: Teslaract
 }
 // Test inference: the log gives the sale count, but omits the card identities.
 Blue: useStandardProject(SellPatentsProject) {
-    4 MC FROM ProjectCard
+    4 MC FROM ProjectCard // cards: OreProcessor, AerialMappers, DustSeals, VenusOrbitalSurvey
 }
 Blue: action(TradeAction, 3) {
     pay(3 Titanium)
@@ -1071,7 +989,7 @@ Blue: useAction1(FloatingRefinery) {
 }
 // Test inference: the log gives the sale count, but omits the card identities.
 Blue: useStandardProject(SellPatentsProject) {
-    MC FROM ProjectCard
+    MC FROM ProjectCard // cards: BioPrintingFacility
 }
 Blue: useStandardProject(AirScrappingProject) {
     pay(15 MC)

@@ -15,16 +15,27 @@ stream. `TaskLog`, `RecordedInput`, `GameFileImporter`, the full/short JSON code
 machinery have been removed. The engine still records events, and `GameRecording` still supports
 in-memory passive playback. It no longer has a separate game-file codec.
 
-Ordinary play is untracked. An optional `Cards` header records named movements and opts into
-CardTracking checks. It is not required for anonymous hands. `SetupRules` preserves premise-local
-Pets declarations, including custom player setup and solo neutral tile locations. The original
+Ordinary play is untracked. A leading `// track-cards: Hand` declaration opts into CardTracking;
+`// track-cards: Hand, Selecting` also tracks offers. Each command carries its own `// cards:` list,
+either at the end of the command line or on the immediately following comment line. The list names
+the cards moved by that command, including indirect draws such as SearchForCard, in movement order.
+Transfers use a single list; named plays, staging, returns of played events, and returns of the
+revealed holding need no repeated identity. Extra, missing, or inconsistent names fail at that
+command and restore its changes.
+Annotations cannot supply names for a later command. Annotations without a tracking declaration,
+or attached to headers or phase/player groups, are rejected. Ordinary comments remain ignored.
+Admin cleanup derives the identities when its concrete removals discard the entire holding;
+it needs no annotation. The old `Cards` ledger is no longer accepted. `SetupRules` preserves
+premise-local Pets declarations, including custom player setup and solo neutral tile locations. The original
 GameConfig keeps card pools compact rather than listing the entire resolved catalog.
 
 `FullGameTest.completedGameArchive()` exports `.game` text. Every JVM replay run imports its
 checked-in fixture through the same catalog and compares final inventory and pending tasks while
-ignoring task IDs and event ordinals. The opt-in export hook additionally writes and verifies a fresh
-uncommented export. `dumpEventlog` imports `.game` files before producing TSV. There is no JSON
-fallback. Active replay export tasks remove old JSON files from the export directory before running.
+ignoring task IDs and event ordinals. It also compares each named card's sequence of location changes,
+independently of other cards' ordering and amount grouping. The opt-in export hook writes and verifies
+a fresh export without source commentary; card annotations remain. `dumpEventlog` imports `.game`
+files before producing TSV. There is no JSON fallback. Active replay export tasks remove old JSON
+files from the export directory before running.
 
 Replay fixtures live under `modules/tfm-tests/src/jvmTest/resources/games/`, named for their
 Kotlin test class. `activeReplayClasses` in `modules/tfm-tests/build.gradle.kts` selects the ordinary

@@ -5,7 +5,9 @@ import java.nio.file.Path
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback
 import org.junit.jupiter.api.extension.ExtensionContext
 
-/** Verifies the checked-in archive and optionally exports a fresh uncommented copy. */
+/**
+ * Verifies the checked-in archive and optionally exports a fresh copy without source commentary.
+ */
 internal class ReplayExportExtension : AfterTestExecutionCallback {
   override fun afterTestExecution(context: ExtensionContext) {
     if (context.executionException.isPresent) return
@@ -54,6 +56,32 @@ internal class ReplayExportExtension : AfterTestExecutionCallback {
             .sorted()
     check(pending(imported.tasks) == pending(original.tasks)) {
       "Archive pending tasks differ: $label"
+    }
+    fun cardMovements(
+        events: List<dev.martianzoo.state.GameEvent.ChangeEvent>
+    ): Map<String, List<String>> {
+      val result = linkedMapOf<String, MutableList<String>>()
+      events.forEach { event ->
+        val names =
+            event.notes
+                ?.lineSequence()
+                ?.singleOrNull { it.startsWith("Cards: ") }
+                ?.removePrefix("Cards: ")
+                ?.split(", ")
+                .orEmpty()
+        names.forEach { name ->
+          result
+              .getOrPut(name) { mutableListOf() }
+              .add("${event.change.gaining} FROM ${event.change.removing}")
+        }
+      }
+      return result
+    }
+    check(
+        cardMovements(imported.events.changesSinceSetup()) ==
+            cardMovements(original.events.changesSinceSetup())
+    ) {
+      "Archive named card movements differ: $label"
     }
   }
 }

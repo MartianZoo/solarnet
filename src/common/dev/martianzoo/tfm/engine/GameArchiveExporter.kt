@@ -63,6 +63,7 @@ public class GameArchiveExporter(
       val context: ClassName? = null,
       val beforePreparation: GameWorld? = null,
       val executionStart: Int? = null,
+      val cards: List<ClassName> = emptyList(),
   )
 
   private data class Block(
@@ -70,11 +71,25 @@ public class GameArchiveExporter(
       var name: String,
       val turn: Int,
       val lines: MutableList<String> = mutableListOf(),
+      val cards: MutableList<ClassName> = mutableListOf(),
   )
 
   private val world = GameWorld(recording.premise, customClasses = TfmEngine.customClasses)
   private val classes = world.classTable
   private val events = recording.events
+  private val tracked =
+      events.filterIsInstance<ChangeEvent>().any { ArchiveCards.names(it).isNotEmpty() }
+  private val selecting =
+      events.filterIsInstance<ChangeEvent>().any {
+        it.change.removing == null &&
+            it.change.gaining?.expressionFull?.arguments?.any {
+              it.className == cn("Selecting")
+            } == true &&
+            ArchiveCards.names(it).isNotEmpty()
+      }
+
+  private fun annotation(cards: List<ClassName>): String =
+      if (cards.isEmpty()) "" else " // cards: ${cards.joinToString()}"
 
   /** Produces the human-readable archive; does not mutate or execute the source game. */
   public fun export(): String {
@@ -110,6 +125,7 @@ public class GameArchiveExporter(
         if (classes.findClass(cn("GlobalEventDrawn")) == null) 0
         else world.reader.count(world.reader.resolve(cn("GlobalEventDrawn").expression))
     return buildString {
+      if (tracked) appendLine("// track-cards: Hand${if (selecting) ", Selecting" else ""}")
       appendLine("Config {")
       appendLine("    ${config.playerNames.joinToString()}")
       val categories =
@@ -149,13 +165,6 @@ public class GameArchiveExporter(
         }
         appendLine("}")
       }
-      val cards = ArchiveCards.export(recording)
-      if (cards.isNotEmpty()) {
-        appendLine()
-        appendLine("Cards {")
-        cards.forEach { appendLine("    $it") }
-        appendLine("}")
-      }
       var previous: Block? = null
       for (block in blocks.filter { it.name.isNotEmpty() || it.lines.isNotEmpty() }) {
         if (
@@ -167,11 +176,16 @@ public class GameArchiveExporter(
             appendLine()
         if (block.name == "pass") {
           check(block.lines.isEmpty()) { "Unexpected effects following $block" }
-          appendLine("${block.actor}: ${block.name}")
+          appendLine("${block.actor}: ${block.name}" + annotation(block.cards))
         } else if (block.name == "exMachina") {
-          appendLine("${block.actor}: exMachina(${block.lines.joinToString()})")
+          appendLine(
+              "${block.actor}: exMachina(${block.lines.joinToString()})" + annotation(block.cards)
+          )
         } else {
-          appendLine("${block.actor}${if (block.name.isEmpty()) "" else ": ${block.name}"} {")
+          appendLine(
+              "${block.actor}${if (block.name.isEmpty()) "" else ": ${block.name}"} {" +
+                  annotation(block.cards)
+          )
           block.lines.forEach { appendLine("    $it") }
           appendLine("}")
         }
@@ -220,9 +234,12 @@ public class GameArchiveExporter(
     var scope: Int? = null
     var turn = 0
     val result = mutableListOf<Step>()
+    val cards = mutableListOf<ClassName>()
     for (event in events) {
-      if (event.ordinal == 0 || event.transaction != events[event.ordinal - 1].transaction)
-          transactionStart = event.ordinal
+      if (event.ordinal == 0 || event.transaction != events[event.ordinal - 1].transaction) {
+        check(cards.isEmpty()) { "Card identities have no command in their transaction: $cards" }
+        transactionStart = event.ordinal
+      }
       when (event) {
         is TaskAddedEvent -> {
           original[event.task.id] = event.task.instruction
@@ -400,6 +417,7 @@ public class GameArchiveExporter(
                     turn,
                     isGlobalEvent(event.task),
                     paymentOffer = paymentOffer,
+                    cards = cards.toList(),
                     beforePreparation =
                         beforeChoice[event.task.id].takeIf {
                           instruction is Instruction.Each || instruction is InstructionGroup
@@ -435,6 +453,7 @@ public class GameArchiveExporter(
                               change.removing == resolved.removing
                         },
                 )
+            cards.clear()
           }
           if (
               actor is Player &&
@@ -466,6 +485,10 @@ public class GameArchiveExporter(
           requests.remove(event.task.id)
         }
         is ChangeEvent -> {
+          val names =
+              if (tracked && ArchiveCards.needsNames(event, selecting, classes))
+                  ArchiveCards.names(event)
+              else emptyList()
           val gain = event.change.gaining
           val loss = event.change.removing
           if (gain != null && isSubtype(gain.expression, "Phase")) phase = gain.className.toString()
@@ -486,13 +509,15 @@ public class GameArchiveExporter(
                     turn,
                     false,
                     event.transaction!!.serial,
+                    cards = names,
                 )
-          }
+          } else cards += names
         }
       }
       world.apply(event)
     }
     check(scope == null) { "Cannot export an unfinished action" }
+    check(cards.isEmpty()) { "Card identities have no archive command: $cards" }
     check(world.reader.count(world.reader.resolve(parse<Expression>("PaymentScope"))) == 0) {
       "Cannot export an unfinished payment"
     }
@@ -542,21 +567,29 @@ public class GameArchiveExporter(
           else -> ""
         }
     val block = Block(first.actor, label, first.turn)
-    fun line(text: String) {
-      block.lines += text
+    fun line(text: String, cards: List<ClassName> = emptyList()) {
+      block.lines += text + annotation(cards)
     }
-    fun action(text: String) {
-      if (block.name.isEmpty()) block.name = text else line(text)
+    fun action(text: String, cards: List<ClassName> = emptyList()) {
+      if (block.name.isEmpty()) {
+        block.name = text
+        block.cards += cards
+      } else line(text, cards)
     }
     val payments = mutableListOf<Pair<String, Int>>()
+    val paymentCards = mutableListOf<ClassName>()
     var paymentActor = block.actor
     var zeroPayment: String? = null
     fun flushPayment() {
       if (payments.isNotEmpty()) {
         val prefix = if (paymentActor == block.actor) "" else "$paymentActor: "
-        line("${prefix}pay(${payments.joinToString { (resource, count) -> "$count $resource" }})")
+        line(
+            "${prefix}pay(${payments.joinToString { (resource, count) -> "$count $resource" }})",
+            paymentCards,
+        )
         payments.clear()
-      } else zeroPayment?.let(::line)
+      } else zeroPayment?.let { line(it, paymentCards) }
+      paymentCards.clear()
       zeroPayment = null
     }
     val correction = mutableListOf<Step>()
@@ -564,7 +597,10 @@ public class GameArchiveExporter(
       if (correction.isEmpty()) return
       val actor = correction.first().actor
       val prefix = if (actor == block.actor) "" else "$actor: "
-      line("${prefix}exMachina(${correction.joinToString { render(it.instruction, it.actor) }})")
+      line(
+          "${prefix}exMachina(${correction.joinToString { render(it.instruction, it.actor) }})",
+          correction.flatMap { it.cards },
+      )
       correction.clear()
     }
     for (step in combineAdjacentAmounts(steps, allSteps)) {
@@ -577,6 +613,7 @@ public class GameArchiveExporter(
       }
       if (block.name == "exMachina") {
         line(render(step.instruction, step.actor))
+        block.cards += step.cards
         continue
       }
       val instruction = step.instruction
@@ -584,13 +621,13 @@ public class GameArchiveExporter(
         flushPayment()
         val prefix = if (step.actor == block.actor) "" else "${step.actor}: "
         val source = step.context?.let { " VIA $it" } ?: ""
-        line("${prefix}exMachinaDropTask(${render(instruction, step.actor)})$source")
+        line("${prefix}exMachinaDropTask(${render(instruction, step.actor)})$source", step.cards)
         continue
       }
       if (step.selection) {
         flushPayment()
         val prefix = if (step.actor == block.actor) "" else "${step.actor}: "
-        line("${prefix}selectTask(${render(instruction, step.actor)})")
+        line("${prefix}selectTask(${render(instruction, step.actor)})", step.cards)
         continue
       }
       val change = instruction as? Change
@@ -605,6 +642,7 @@ public class GameArchiveExporter(
       if (gain != null && gain.className in setOf(cn("Pay"), cn("PayFromCard"))) {
         if (step.actor != paymentActor) flushPayment()
         paymentActor = step.actor
+        paymentCards += step.cards
         if (loss != null && change.count.toString().toInt() > 0) {
           payments +=
               render(Change.change(loss, null, 1, quantifier = null), step.actor) to
@@ -629,14 +667,17 @@ public class GameArchiveExporter(
                 action(
                     "action($action" +
                         (if (slot == "Action1") "" else ", " + slot.removePrefix("Action")) +
-                        ")"
+                        ")",
+                    step.cards,
                 )
-            isSubtype(provider, "StandardProject") -> action("useStandardProject($action)")
-            isSubtype(provider, "ActionCard") -> action("use" + slot + "($action)")
+            isSubtype(provider, "StandardProject") ->
+                action("useStandardProject($action)", step.cards)
+            isSubtype(provider, "ActionCard") -> action("use" + slot + "($action)", step.cards)
             else ->
                 action(
                     (if (step.actor == block.actor) "" else "${step.actor}: ") +
-                        render(instruction, step.actor)
+                        render(instruction, step.actor),
+                    step.cards,
                 )
           }
         }
@@ -644,16 +685,16 @@ public class GameArchiveExporter(
           val card = gain.arguments[2].arguments.single().className.toString()
           val location = gain.arguments[3].toString()
           val name = "playCard($card${if (location == "Hand") "" else ", $location"})"
-          action(name)
+          action(name, step.cards)
         }
         "Pass",
         "DoRequiredActions" -> {
           val name = target.replaceFirstChar { it.lowercase() }
-          if (block.name.isEmpty()) block.name = name else line(name)
+          action(name, step.cards)
         }
         else -> {
           val text = render(instruction, step.actor) + (step.context?.let { " VIA $it" } ?: "")
-          line(if (step.actor == block.actor) text else "${step.actor}: $text")
+          line(if (step.actor == block.actor) text else "${step.actor}: $text", step.cards)
         }
       }
     }
@@ -699,7 +740,7 @@ public class GameArchiveExporter(
   }
 
   private fun canInferPreparation(step: Step, next: Step?): Boolean {
-    if (step.skipped) return false
+    if (step.skipped || step.cards.isNotEmpty()) return false
     val before = step.beforePreparation ?: return false
     if (
         next == null ||
@@ -783,6 +824,8 @@ public class GameArchiveExporter(
           !(a.gaining != null && a.removing != null) &&
           !(b.gaining != null && b.removing != null) &&
           target(a) == target(b) &&
+          ((first.cards.isEmpty() && next.cards.isEmpty()) ||
+              (a.gaining == null) == (b.gaining == null)) &&
           a.quantifier == Instruction.Quantifier.MANDATORY &&
           a.quantifier == b.quantifier
     }
@@ -808,6 +851,7 @@ public class GameArchiveExporter(
         result +=
             first.copy(
                 context = null,
+                cards = group.flatMap { it.cards },
                 instruction =
                     Change.change(
                         count = kotlin.math.abs(sum),

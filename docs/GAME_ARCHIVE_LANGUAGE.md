@@ -100,7 +100,7 @@ Braces contain further archive entries: `playCard(Name) { ... }`, `Research { ..
 `Green { ... }`. Those bodies can contain commands with their own bodies. Commands without
 arguments omit parentheses, as in `pass` and `doRequiredActions { ... }`.
 
-Header sections such as `Config`, `GlobalEventDeck`, `Cards`, and `SetupRules` also use braces
+Header sections such as `Config`, `GlobalEventDeck`, and `SetupRules` also use braces
 for their contents; each header defines what it can contain. Embedded Pets expressions retain
 their own grammar, including `EACH ... { ... }`, `PROD[...]`, and expression parentheses.
 
@@ -237,10 +237,11 @@ to describe the resolved catalog. Nor should it require a complete unused deck. 
 outcomes that are actually needed, including observed global-event order and named draws where
 tracking is enabled. Do not invent unseen card identities or pad missing outcomes.
 
-Untracked cards are the default. A Cards header currently opts into tracked arrivals and departures.
-That header is an accepted interim representation. Future notation such as a named ProjectCard
-type, or Research arguments containing card names, remains a syntax question rather than a settled
-requirement. The file must not imply tracking just because a played card has a name.
+Untracked cards are the default. A leading `// track-cards: Hand` declaration enables hand tracking;
+`// track-cards: Hand, Selecting` also tracks offers. Commands carry identities in a `// cards:`
+comment on the same line or immediately following line. These reserved comments are checked archive
+data outside the core engine's rules. The file must not imply tracking just because a played card
+has a name.
 
 SetupRules carries local Pets declarations needed by a game. Archival independence remains a goal:
 a file that needs Kotlin-only catalog declarations is not yet self-contained. Whether it uses Canon,
@@ -250,8 +251,9 @@ invent missing card behavior. Format/rules versioning is deliberately not the pr
 ## Comments, corrections, and reading inventories
 
 Comments are essential. Hand-authored archives can preserve source observations, uncertainty,
-explanations, and corrections beside the relevant play. Ordinary exports omit comments. Regenerating
-commands must not erase commentary in checked-in authored files.
+explanations, and corrections beside the relevant play. Ordinary exports omit source commentary but
+retain reserved card annotations. Regenerating commands must not erase commentary in checked-in
+authored files.
 
 `exMachina(change, ...)` applies the comma-separated changes as a single correction. It can
 appear wherever the game needs it and does not consume an action. It takes no command body.

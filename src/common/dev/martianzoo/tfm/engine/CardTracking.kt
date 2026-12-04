@@ -7,6 +7,9 @@ import dev.martianzoo.engine.World
 import dev.martianzoo.pets.ast.ClassName
 import dev.martianzoo.pets.ast.ClassName.Companion.cn
 import dev.martianzoo.pets.ast.Expression
+import dev.martianzoo.pets.ast.Instruction.Change
+import dev.martianzoo.pets.ast.Instruction.Quantifier.MANDATORY
+import dev.martianzoo.state.Actor.Companion.ADMIN
 import dev.martianzoo.state.Component
 import dev.martianzoo.state.GameEvent.ChangeEvent
 import dev.martianzoo.state.Player
@@ -27,6 +30,9 @@ import dev.martianzoo.tfm.state.tfmCatalog
  * be concrete catalog CardFront classes with the matching CardBack. Each named change gets a
  * `Cards:` event note; wrong names or missing required names roll back the Agent request. Names
  * queued for a later change are consumed in that Player's per-back, per-location event order.
+ * Departure names describe explicit Player choices. Admin cleanup derives its names from the entire
+ * discarded holding, including cleanup split across several removal tasks, and never consumes
+ * queued names. Cleanup fails if its identities cannot be determined from that holding.
  *
  * The current event history and supplied name sequences are the sources of truth. Validation
  * processes new changes incrementally, rebuilding from surviving events after rollback. This tracks
@@ -82,8 +88,9 @@ private constructor(
   }
 
   /**
-   * Supplies names for upcoming anonymous departures of [back] from [player]'s [location]. Omit
-   * [back] for project cards and [location] for Hand.
+   * Supplies names for upcoming explicit Player departures of [back] from [player]'s [location].
+   * Automatic Admin cleanup does not consume these names. Omit [back] for project cards and
+   * [location] for Hand.
    */
   public fun expectDepartures(
       player: Player,
@@ -235,6 +242,40 @@ private constructor(
         source: Set<ClassName>?,
         filter: Expression? = null,
     ): List<ClassName> {
+      // Admin cleanup must determine its own identities before consulting Player choices.
+      // Several concrete removals may together discard the entire holding.
+      if (supplied === departures && event.actor == ADMIN && event.change.gaining == null) {
+        val following =
+            changes
+                .filter {
+                  it.ordinal > event.ordinal &&
+                      it.actor == ADMIN &&
+                      it.cause == event.cause &&
+                      it.change.gaining == null &&
+                      it.change.removing == event.change.removing
+                }
+                .sumOf { it.change.count }
+        val pending =
+            world.tasks
+                .extract { it }
+                .filter {
+                  it.assignee == ADMIN && it.cause == event.cause && it.then == null && !it.deferred
+                }
+                .sumOf {
+                  val change = it.instruction as? Change
+                  if (
+                      change?.gaining == null &&
+                          change?.removing == event.change.removing?.expressionFull &&
+                          change?.quantifier == MANDATORY
+                  )
+                      change.count.toString().toInt()
+                  else 0
+                }
+        check(source != null && source.size == count + following + pending) {
+          "Cannot determine automatic discard identities for $player's $back in $location at $event"
+        }
+        return source.take(count)
+      }
       val key = Triple(player, back, location)
       val names = supplied[key].orEmpty()
       val start = offsets[key] ?: 0
