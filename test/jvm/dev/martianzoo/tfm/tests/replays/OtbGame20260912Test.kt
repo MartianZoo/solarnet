@@ -3254,7 +3254,7 @@ internal class OtbGame20260912Test : FullGameTest() {
 
     green.doTask("89 VictoryPoint")
     yellow.doTask("109 VictoryPoint")
-    blue.doTask("74 VictoryPoint")
+    blue.doTask("75 VictoryPoint")
 
     assertEquals(
         """
@@ -3298,6 +3298,7 @@ internal class OtbGame20260912Test : FullGameTest() {
     // Landscaper. The table gave Yellow second place; rule-correct scoring is therefore 109 rather
     // than the spoken 106.
     yellow.assertCounts(109 to "VictoryPoint", 1 to "Victory")
-    blue.assertCounts(74 to "VictoryPoint", 0 to "Victory")
+    // Outdoor Sports contributes a point; the transcript reports Blue manually totaling 74.
+    blue.assertCounts(75 to "VictoryPoint", 0 to "Victory")
   }
 }

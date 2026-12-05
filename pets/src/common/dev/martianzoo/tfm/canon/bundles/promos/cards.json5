@@ -519,6 +519,7 @@
           "requirement": "Adjacency<CityTile<Anyone>, OceanTile>",
           "cost": 8,
           "direct": "PROD[2 MC]",
+          "effects": [ "End: VictoryPoint" ],
         },
         {
           "name": "Penguins",

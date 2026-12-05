@@ -2910,13 +2910,13 @@ Yellow {
 }
 
 Blue {
-    74 VictoryPoint
+    75 VictoryPoint
 }
 
 Yellow: assert(=15 CardResource<Decomposers>, =12 CardResource<EcologicalZone>, =12 CardResource<SecurityFleet>, =1 CardResource<SearchForLife>)
 Yellow: assert(=109 VictoryPoint, =1 Victory)
 Green: assert(=89 VictoryPoint, =0 Victory)
-Blue: assert(=74 VictoryPoint, =0 Victory)
+Blue: assert(=75 VictoryPoint, =0 Victory)
 // The photograph gives Green eight greeneries and nine city points, and assigns the
 // Decomposers tableau to Yellow. Those rule-correct categories total 89, not the spoken 90.
 // Green and Yellow each have a six-tile largest group in the final photograph, so both win
